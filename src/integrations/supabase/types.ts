@@ -14,16 +14,321 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      order_items: {
+        Row: {
+          id: string
+          order_id: string
+          product_name: string
+          quantity: number
+          size_label: string
+          unit_price_paise: number
+          variant_id: string | null
+        }
+        Insert: {
+          id?: string
+          order_id: string
+          product_name: string
+          quantity: number
+          size_label: string
+          unit_price_paise: number
+          variant_id?: string | null
+        }
+        Update: {
+          id?: string
+          order_id?: string
+          product_name?: string
+          quantity?: number
+          size_label?: string
+          unit_price_paise?: number
+          variant_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          address_line1: string
+          address_line2: string
+          city: string
+          created_at: string
+          email: string
+          failure_reason: string
+          fulfilment_status: string
+          full_name: string
+          id: string
+          order_number: string
+          paid_at: string | null
+          phone: string
+          pincode: string
+          razorpay_order_id: string | null
+          razorpay_payment_id: string | null
+          shipping_paise: number
+          state: string
+          status: string
+          subtotal_paise: number
+          tax_paise: number
+          total_paise: number
+          updated_at: string
+        }
+        Insert: {
+          address_line1: string
+          address_line2?: string
+          city: string
+          created_at?: string
+          email: string
+          failure_reason?: string
+          fulfilment_status?: string
+          full_name: string
+          id?: string
+          order_number?: string
+          paid_at?: string | null
+          phone: string
+          pincode: string
+          razorpay_order_id?: string | null
+          razorpay_payment_id?: string | null
+          shipping_paise: number
+          state: string
+          status?: string
+          subtotal_paise: number
+          tax_paise: number
+          total_paise: number
+          updated_at?: string
+        }
+        Update: {
+          address_line1?: string
+          address_line2?: string
+          city?: string
+          created_at?: string
+          email?: string
+          failure_reason?: string
+          fulfilment_status?: string
+          full_name?: string
+          id?: string
+          order_number?: string
+          paid_at?: string | null
+          phone?: string
+          pincode?: string
+          razorpay_order_id?: string | null
+          razorpay_payment_id?: string | null
+          shipping_paise?: number
+          state?: string
+          status?: string
+          subtotal_paise?: number
+          tax_paise?: number
+          total_paise?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      product_variants: {
+        Row: {
+          created_at: string
+          id: string
+          price_paise: number
+          product_id: string
+          size_label: string
+          sort_order: number
+          stock: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          price_paise: number
+          product_id: string
+          size_label: string
+          sort_order?: number
+          stock?: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          price_paise?: number
+          product_id?: string
+          size_label?: string
+          sort_order?: number
+          stock?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_variants_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      products: {
+        Row: {
+          active: boolean
+          base_notes: string
+          character: string
+          concentration: string
+          created_at: string
+          description: string
+          family: string
+          gallery: string[]
+          heart_notes: string
+          id: string
+          image_url: string
+          ingredients: string
+          name: string
+          occasion: string
+          performance: string
+          safety: string
+          short_description: string
+          slug: string
+          sort_order: number
+          top_notes: string
+          updated_at: string
+          usage: string
+        }
+        Insert: {
+          active?: boolean
+          base_notes?: string
+          character?: string
+          concentration?: string
+          created_at?: string
+          description?: string
+          family?: string
+          gallery?: string[]
+          heart_notes?: string
+          id?: string
+          image_url?: string
+          ingredients?: string
+          name: string
+          occasion?: string
+          performance?: string
+          safety?: string
+          short_description?: string
+          slug: string
+          sort_order?: number
+          top_notes?: string
+          updated_at?: string
+          usage?: string
+        }
+        Update: {
+          active?: boolean
+          base_notes?: string
+          character?: string
+          concentration?: string
+          created_at?: string
+          description?: string
+          family?: string
+          gallery?: string[]
+          heart_notes?: string
+          id?: string
+          image_url?: string
+          ingredients?: string
+          name?: string
+          occasion?: string
+          performance?: string
+          safety?: string
+          short_description?: string
+          slug?: string
+          sort_order?: number
+          top_notes?: string
+          updated_at?: string
+          usage?: string
+        }
+        Relationships: []
+      }
+      store_settings: {
+        Row: {
+          address: string
+          business_name: string
+          facebook_url: string
+          free_shipping_over_paise: number
+          gstin: string
+          id: number
+          instagram_url: string
+          phone: string
+          shipping_fee_paise: number
+          support_email: string
+          tax_percent: number
+          updated_at: string
+        }
+        Insert: {
+          address?: string
+          business_name?: string
+          facebook_url?: string
+          free_shipping_over_paise?: number
+          gstin?: string
+          id?: number
+          instagram_url?: string
+          phone?: string
+          shipping_fee_paise?: number
+          support_email?: string
+          tax_percent?: number
+          updated_at?: string
+        }
+        Update: {
+          address?: string
+          business_name?: string
+          facebook_url?: string
+          free_shipping_over_paise?: number
+          gstin?: string
+          id?: number
+          instagram_url?: string
+          phone?: string
+          shipping_fee_paise?: number
+          support_email?: string
+          tax_percent?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      mark_order_paid: {
+        Args: { _payment_id: string; _razorpay_order_id: string }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +455,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const
