@@ -1,0 +1,53 @@
+import { Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { settingsQuery } from "@/lib/queries";
+import { Logo } from "./Logo";
+
+export function SiteFooter() {
+  const { data: s } = useQuery(settingsQuery());
+  return (
+    <footer className="mt-24 border-t border-border bg-card">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-4 md:px-8">
+        <div className="space-y-4">
+          <Logo className="h-9" />
+          <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">Leave a lasting impression.</p>
+        </div>
+        <div>
+          <p className="eyebrow mb-4">Shop</p>
+          <ul className="space-y-2 text-sm text-foreground/80">
+            <li><Link to="/shop" className="hover:text-gold">All fragrances</Link></li>
+            <li><Link to="/order-status" className="hover:text-gold">Order status</Link></li>
+            <li><Link to="/faq" className="hover:text-gold">FAQs</Link></li>
+          </ul>
+        </div>
+        <div>
+          <p className="eyebrow mb-4">Policies</p>
+          <ul className="space-y-2 text-sm text-foreground/80">
+            <li><Link to="/shipping-policy" className="hover:text-gold">Shipping policy</Link></li>
+            <li><Link to="/returns" className="hover:text-gold">Returns & refunds</Link></li>
+            <li><Link to="/privacy" className="hover:text-gold">Privacy policy</Link></li>
+            <li><Link to="/terms" className="hover:text-gold">Terms & conditions</Link></li>
+          </ul>
+        </div>
+        <div>
+          <p className="eyebrow mb-4">Contact</p>
+          <ul className="space-y-2 text-sm text-foreground/80">
+            <li>{s?.support_email || "[Support email to be added]"}</li>
+            <li>{s?.phone || "[Phone to be added]"}</li>
+            <li className="text-muted-foreground">{s?.address || "[Business address to be added]"}</li>
+            <li className="flex gap-4 pt-2">
+              {s?.instagram_url && <a href={s.instagram_url} target="_blank" rel="noreferrer" className="hover:text-gold">Instagram</a>}
+              {s?.facebook_url && <a href={s.facebook_url} target="_blank" rel="noreferrer" className="hover:text-gold">Facebook</a>}
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-border">
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-2 px-5 py-6 text-xs text-muted-foreground md:flex-row md:px-8">
+          <p>© {new Date().getFullYear()} {s?.business_name || "VELORRR"}. All rights reserved.</p>
+          <p>{s?.gstin ? `GSTIN: ${s.gstin}` : "Secure payments by Razorpay"}</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
