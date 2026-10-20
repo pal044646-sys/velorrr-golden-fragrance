@@ -1,0 +1,179 @@
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+import { computeTotals } from "./pricing";
+
+const checkoutSchema = z.object({
+  customer: z.object({
+    full_name: z.string().trim().min(2).max(100),
+    email: z.string().trim().email().max(200),
+    phone: z.string().trim().regex(/^[6-9]\d{9}$/, "Enter a 10-digit Indian mobile number"),
+    address_line1: z.string().trim().min(3).max(200),
+    address_line2: z.string().trim().max(200).default(""),
+    city: z.string().trim().min(2).max(80),
+    state: z.string().trim().min(2).max(80),
+    pincode: z.string().trim().regex(/^\d{6}$/, "Enter a 6-digit PIN code"),
+  }),
+  items: z
+    .array(z.object({ variantId: z.string().uuid(), quantity: z.number().int().min(1).max(10) }))
+    .min(1)
+    .max(20),
+});
+
+// Creates a pending order with prices taken from the database, then a Razorpay order.
+export const createCheckout = createServerFn({ method: "POST" })
+  .inputValidator((d: unknown) => checkoutSchema.parse(d))
+  .handler(async ({ data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { razorpayKeys, createRazorpayOrder } = await import("./razorpay.server");
+    const keys = razorpayKeys();
+    if (!keys) return { ok: false as const, error: "Online payments are not set up yet. Please try again later." };
+
+    const ids = data.items.map((i) => i.variantId);
+    const { data: variants, error } = await supabaseAdmin
+      .from("product_variants")
+      .select("id, size_label, price_paise, stock, products!inner(name, active)")
+      .in("id", ids);
+    if (error) throw new Error(error.message);
+
+    const lines = [];
+    for (const item of data.items) {
+      const v = variants?.find((x) => x.id === item.variantId);
+      if (!v || !v.products.active) return { ok: false as const, error: "An item in your cart is no longer available." };
+      if (v.stock < item.quantity)
+        return {
+          ok: false as const,
+          error: v.stock === 0 ? `${v.products.name} (${v.size_label}) is out of stock.` : `Only ${v.stock} left of ${v.products.name} (${v.size_label}).`,
+        };
+      lines.push({ v, quantity: item.quantity });
+    }
+
+    const { data: settings } = await supabaseAdmin.from("store_settings").select("*").eq("id", 1).single();
+    const totals = computeTotals(
+      lines.map((l) => ({ unitPrice: l.v.price_paise, quantity: l.quantity })),
+      settings ?? { shipping_fee_paise: 0, free_shipping_over_paise: 0, tax_percent: 0 },
+    );
+
+    const { data: order, error: oErr } = await supabaseAdmin
+      .from("orders")
+      .insert({
+        ...data.customer,
+        subtotal_paise: totals.subtotal,
+        shipping_paise: totals.shipping,
+        tax_paise: totals.tax,
+        total_paise: totals.total,
+      })
+      .select("id, order_number")
+      .single();
+    if (oErr || !order) throw new Error(oErr?.message ?? "Could not create order");
+
+    await supabaseAdmin.from("order_items").insert(
+      lines.map((l) => ({
+        order_id: order.id,
+        variant_id: l.v.id,
+        product_name: l.v.products.name,
+        size_label: l.v.size_label,
+        unit_price_paise: l.v.price_paise,
+        quantity: l.quantity,
+      })),
+    );
+
+    try {
+      const rzpOrderId = await createRazorpayOrder(totals.total, order.order_number);
+      await supabaseAdmin.from("orders").update({ razorpay_order_id: rzpOrderId }).eq("id", order.id);
+      return {
+        ok: true as const,
+        keyId: keys.keyId,
+        razorpayOrderId: rzpOrderId,
+        amount: totals.total,
+        orderNumber: order.order_number,
+      };
+    } catch (e) {
+      await supabaseAdmin.from("orders").update({ status: "failed", failure_reason: "Payment could not be started" }).eq("id", order.id);
+      return { ok: false as const, error: e instanceof Error ? e.message : "Could not start payment." };
+    }
+  });
+
+// Called by the browser after Razorpay reports success; the signature proves it.
+export const verifyPayment = createServerFn({ method: "POST" })
+  .inputValidator((d: unknown) =>
+    z
+      .object({
+        razorpay_order_id: z.string().max(100),
+        razorpay_payment_id: z.string().max(100),
+        razorpay_signature: z.string().max(200),
+      })
+      .parse(d),
+  )
+  .handler(async ({ data }) => {
+    const { razorpayKeys, hmacSha256Hex, safeEqual } = await import("./razorpay.server");
+    const keys = razorpayKeys();
+    if (!keys) return { ok: false };
+    const expected = await hmacSha256Hex(keys.keySecret, `${data.razorpay_order_id}|${data.razorpay_payment_id}`);
+    if (!safeEqual(expected, data.razorpay_signature)) return { ok: false };
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    await supabaseAdmin.rpc("mark_order_paid", {
+      _razorpay_order_id: data.razorpay_order_id,
+      _payment_id: data.razorpay_payment_id,
+    });
+    return { ok: true };
+  });
+
+// Records a failed or cancelled attempt so the customer can retry.
+export const reportPaymentIssue = createServerFn({ method: "POST" })
+  .inputValidator((d: unknown) =>
+    z
+      .object({
+        razorpay_order_id: z.string().max(100),
+        kind: z.enum(["failed", "cancelled"]),
+        reason: z.string().max(300).default(""),
+      })
+      .parse(d),
+  )
+  .handler(async ({ data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    await supabaseAdmin
+      .from("orders")
+      .update({ status: data.kind, failure_reason: data.reason })
+      .eq("razorpay_order_id", data.razorpay_order_id)
+      .eq("status", "pending");
+    return { ok: true };
+  });
+
+// Retry payment for an existing unpaid order.
+export const retryPayment = createServerFn({ method: "POST" })
+  .inputValidator((d: unknown) =>
+    z.object({ orderNumber: z.string().max(40), email: z.string().email().max(200) }).parse(d),
+  )
+  .handler(async ({ data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { razorpayKeys, createRazorpayOrder } = await import("./razorpay.server");
+    const keys = razorpayKeys();
+    if (!keys) return { ok: false as const, error: "Online payments are not set up yet." };
+    const { data: order } = await supabaseAdmin
+      .from("orders")
+      .select("id, order_number, status, total_paise, email")
+      .eq("order_number", data.orderNumber)
+      .maybeSingle();
+    if (!order || order.email.toLowerCase() !== data.email.toLowerCase())
+      return { ok: false as const, error: "Order not found." };
+    if (order.status === "paid") return { ok: false as const, error: "This order is already paid." };
+    const rzpOrderId = await createRazorpayOrder(order.total_paise, order.order_number);
+    await supabaseAdmin.from("orders").update({ razorpay_order_id: rzpOrderId, status: "pending" }).eq("id", order.id);
+    return { ok: true as const, keyId: keys.keyId, razorpayOrderId: rzpOrderId, amount: order.total_paise, orderNumber: order.order_number };
+  });
+
+// Guest order lookup: order number + matching email.
+export const lookupOrder = createServerFn({ method: "POST" })
+  .inputValidator((d: unknown) =>
+    z.object({ orderNumber: z.string().trim().max(40), email: z.string().trim().email().max(200) }).parse(d),
+  )
+  .handler(async ({ data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: order } = await supabaseAdmin
+      .from("orders")
+      .select("order_number, status, fulfilment_status, full_name, email, phone, address_line1, address_line2, city, state, pincode, subtotal_paise, shipping_paise, tax_paise, total_paise, created_at, failure_reason, order_items(product_name, size_label, unit_price_paise, quantity)")
+      .eq("order_number", data.orderNumber.toUpperCase())
+      .maybeSingle();
+    if (!order || order.email.toLowerCase() !== data.email.toLowerCase()) return null;
+    return order;
+  });
