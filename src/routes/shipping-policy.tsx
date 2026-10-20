@@ -1,0 +1,21 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { DraftNotice, PageHeader, Placeholder, Prose } from "@/components/site/PageShell";
+
+export const Route = createFileRoute("/shipping-policy")({
+  head: () => ({
+    meta: [
+      { title: "Shipping Policy — VELORRR" },
+      { name: "description", content: "Shipping Policy at VELORRR." },
+      { property: "og:title", content: "Shipping Policy — VELORRR" },
+      { property: "og:description", content: "Shipping Policy at VELORRR." },
+    ],
+  }),
+  component: () => (
+    <div className="pb-10">
+      <PageHeader title="Shipping Policy" />
+      <Prose>
+        <DraftNotice /><p>Shipping charges are shown in your bag before payment.</p><p><Placeholder>[Add serviceable areas, couriers and dispatch times.]</Placeholder></p>
+      </Prose>
+    </div>
+  ),
+});
