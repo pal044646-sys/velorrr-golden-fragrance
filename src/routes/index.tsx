@@ -3,6 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import hero from "@/assets/hero.jpg";
 import { productsQuery } from "@/lib/queries";
 import { ProductCard } from "@/components/site/ProductCard";
+import { Reviews } from "@/components/site/Reviews";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -43,6 +44,7 @@ function Home() {
           {products.map((p, i) => <ProductCard key={p.id} product={p} priority={i < 3} />)}
         </div>
         <div className="mt-14 text-center">
+          <Reviews />
           <Link to="/our-story" className="text-xs uppercase tracking-[0.25em] text-gold hover:underline">Read our story</Link>
         </div>
       </section>
