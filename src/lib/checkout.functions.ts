@@ -1,23 +1,36 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { computeTotals } from "./pricing";
+import { COMBOS, comboPrice } from "./offers";
 
-const checkoutSchema = z.object({
-  customer: z.object({
-    full_name: z.string().trim().min(2).max(100),
-    email: z.string().trim().email().max(200),
-    phone: z.string().trim().regex(/^[6-9]\d{9}$/, "Enter a 10-digit Indian mobile number"),
-    address_line1: z.string().trim().min(3).max(200),
-    address_line2: z.string().trim().max(200).default(""),
-    city: z.string().trim().min(2).max(80),
-    state: z.string().trim().min(2).max(80),
-    pincode: z.string().trim().regex(/^\d{6}$/, "Enter a 6-digit PIN code"),
-  }),
-  items: z
-    .array(z.object({ variantId: z.string().uuid(), quantity: z.number().int().min(1).max(10) }))
-    .min(1)
-    .max(20),
-});
+const checkoutSchema = z
+  .object({
+    customer: z.object({
+      full_name: z.string().trim().min(2).max(100),
+      email: z.string().trim().email().max(200),
+      phone: z.string().trim().regex(/^[6-9]\d{9}$/, "Enter a 10-digit Indian mobile number"),
+      address_line1: z.string().trim().min(3).max(200),
+      address_line2: z.string().trim().max(200).default(""),
+      city: z.string().trim().min(2).max(80),
+      state: z.string().trim().min(2).max(80),
+      pincode: z.string().trim().regex(/^\d{6}$/, "Enter a 6-digit PIN code"),
+    }),
+    items: z
+      .array(z.object({ variantId: z.string().uuid(), quantity: z.number().int().min(1).max(10) }))
+      .max(20)
+      .default([]),
+    combos: z
+      .array(
+        z.object({
+          type: z.enum(["one", "two", "five"]),
+          variantIds: z.array(z.string().uuid()).min(1).max(5),
+          quantity: z.number().int().min(1).max(10),
+        }),
+      )
+      .max(10)
+      .default([]),
+  })
+  .refine((d) => d.items.length + d.combos.length > 0, "Cart is empty");
 
 // Creates a pending order with prices taken from the database, then a Razorpay order.
 export const createCheckout = createServerFn({ method: "POST" })
@@ -28,28 +41,48 @@ export const createCheckout = createServerFn({ method: "POST" })
     const keys = razorpayKeys();
     if (!keys) return { ok: false as const, error: "Online payments are not set up yet. Please try again later." };
 
-    const ids = data.items.map((i) => i.variantId);
+    const ids = [...data.items.map((i) => i.variantId), ...data.combos.flatMap((c) => c.variantIds)];
     const { data: variants, error } = await supabaseAdmin
       .from("product_variants")
-      .select("id, size_label, price_paise, stock, products!inner(name, active)")
+      .select("id, product_id, size_label, price_paise, stock, products!inner(name, active)")
       .in("id", ids);
     if (error) throw new Error(error.message);
 
-    const lines = [];
-    for (const item of data.items) {
-      const v = variants?.find((x) => x.id === item.variantId);
+    // Total quantity needed per variant (regular + combo) for the stock check.
+    const need = new Map<string, number>();
+    data.items.forEach((i) => need.set(i.variantId, (need.get(i.variantId) ?? 0) + i.quantity));
+    data.combos.forEach((c) => c.variantIds.forEach((id) => need.set(id, (need.get(id) ?? 0) + c.quantity)));
+    for (const [id, q] of need) {
+      const v = variants?.find((x) => x.id === id);
       if (!v || !v.products.active) return { ok: false as const, error: "An item in your cart is no longer available." };
-      if (v.stock < item.quantity)
+      if (v.stock < q)
         return {
           ok: false as const,
           error: v.stock === 0 ? `${v.products.name} (${v.size_label}) is out of stock.` : `Only ${v.stock} left of ${v.products.name} (${v.size_label}).`,
         };
-      lines.push({ v, quantity: item.quantity });
+    }
+
+    type V = NonNullable<typeof variants>[number];
+    const lines: { v: V; quantity: number; unit: number; label?: string }[] = data.items.map((i) => {
+      const v = variants!.find((x) => x.id === i.variantId)!;
+      return { v, quantity: i.quantity, unit: v.price_paise };
+    });
+    for (const c of data.combos) {
+      const vs = c.variantIds.map((id) => variants!.find((x) => x.id === id)!);
+      if (new Set(vs.map((v) => v.product_id)).size !== vs.length)
+        return { ok: false as const, error: "Each fragrance in a combo must be different." };
+      const price = comboPrice(c.type, vs.map((v) => v.price_paise));
+      if (price === null) return { ok: false as const, error: "That combo selection isn't valid." };
+      // Split the combo price across its bottles so line items add up exactly.
+      const each = Math.floor(price / vs.length);
+      vs.forEach((v, idx) =>
+        lines.push({ v, quantity: c.quantity, unit: idx === 0 ? price - each * (vs.length - 1) : each, label: COMBOS[c.type].title }),
+      );
     }
 
     const { data: settings } = await supabaseAdmin.from("store_settings").select("*").eq("id", 1).single();
     const totals = computeTotals(
-      lines.map((l) => ({ unitPrice: l.v.price_paise, quantity: l.quantity })),
+      lines.map((l) => ({ unitPrice: l.unit, quantity: l.quantity })),
       settings ?? { shipping_fee_paise: 0, free_shipping_over_paise: 0, tax_percent: 0 },
     );
 
@@ -70,9 +103,9 @@ export const createCheckout = createServerFn({ method: "POST" })
       lines.map((l) => ({
         order_id: order.id,
         variant_id: l.v.id,
-        product_name: l.v.products.name,
+        product_name: l.label ? `${l.v.products.name} (${l.label})` : l.v.products.name,
         size_label: l.v.size_label,
-        unit_price_paise: l.v.price_paise,
+        unit_price_paise: l.unit,
         quantity: l.quantity,
       })),
     );
