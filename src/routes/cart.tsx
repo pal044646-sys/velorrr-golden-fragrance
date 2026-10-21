@@ -44,7 +44,13 @@ function CartPage() {
     e.preventDefault();
     setBusy(true);
     try {
-      const res = await createCheckout({ data: { customer: { address_line2: "", ...form }, items: cart.lines.map((l) => ({ variantId: l.variantId, quantity: l.quantity })) } });
+      const res = await createCheckout({
+        data: {
+          customer: { address_line2: "", ...form },
+          items: cart.lines.filter((l) => !l.combo).map((l) => ({ variantId: l.variantId, quantity: l.quantity })),
+          combos: cart.lines.filter((l) => l.combo).map((l) => ({ type: l.combo!.type, variantIds: l.combo!.variantIds, quantity: l.quantity })),
+        },
+      });
       if (!res.ok) { toast.error(res.error); return; }
       const r = await openRazorpay({ ...res, prefill: { name: form.full_name, email: form.email, contact: form.phone } });
       if (r.status === "success") {

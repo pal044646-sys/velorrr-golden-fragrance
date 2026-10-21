@@ -7,6 +7,7 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/s
 
 const NAV = [
   { to: "/shop", label: "Shop" },
+  { to: "/offers", label: "Offers" },
   { to: "/our-story", label: "Our Story" },
   { to: "/contact", label: "Contact" },
 ] as const;

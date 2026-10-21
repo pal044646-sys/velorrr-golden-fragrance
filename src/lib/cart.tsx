@@ -9,6 +9,8 @@ export type CartLine = {
   image: string;
   quantity: number;
   stock: number;
+  /** Set for combo-offer lines; variantId is then a synthetic key. */
+  combo?: { type: "one" | "two" | "five"; variantIds: string[] };
 };
 
 type CartCtx = {
