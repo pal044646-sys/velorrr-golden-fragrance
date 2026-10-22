@@ -14,6 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
+      customer_reviews: {
+        Row: {
+          city: string | null
+          created_at: string
+          id: string
+          name: string
+          product: string | null
+          rating: number
+          text: string
+        }
+        Insert: {
+          city?: string | null
+          created_at?: string
+          id?: string
+          name: string
+          product?: string | null
+          rating: number
+          text: string
+        }
+        Update: {
+          city?: string | null
+          created_at?: string
+          id?: string
+          name?: string
+          product?: string | null
+          rating?: number
+          text?: string
+        }
+        Relationships: []
+      }
       order_items: {
         Row: {
           id: string
