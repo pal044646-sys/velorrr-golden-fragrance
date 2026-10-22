@@ -35,7 +35,7 @@ export function Reviews() {
     const f = new FormData(e.currentTarget);
     const name = String(f.get("name") || "").trim();
     const text = String(f.get("text") || "").trim();
-    if (!name || text.length < 5) return toast.error("Please add your name and a short review.");
+    if (!name || text.length < 5) { toast.error("Please add your name and a short review."); return; }
     setBusy(true);
     const { error } = await supabase.from("customer_reviews").insert({
       name: name.slice(0, 60),
@@ -45,7 +45,7 @@ export function Reviews() {
       text: text.slice(0, 600),
     });
     setBusy(false);
-    if (error) return toast.error("Couldn't post your review. Please try again.");
+    if (error) { toast.error("Couldn't post your review. Please try again."); return; }
     toast.success("Thank you for your review!");
     e.currentTarget?.reset?.();
     setOpen(false);
