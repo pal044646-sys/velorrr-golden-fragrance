@@ -26,7 +26,9 @@ export function Reviews() {
     const { data } = await supabase.from("customer_reviews").select("*").order("created_at", { ascending: false }).limit(30);
     if (data) setReviews([...(data as Review[]), ...SEED]);
   };
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    void load();
+  }, []);
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
