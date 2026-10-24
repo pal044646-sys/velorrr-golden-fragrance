@@ -22,6 +22,8 @@ export const Route = createFileRoute("/product/$slug")({
           { name: "description", content: loaderData.short_description },
           { property: "og:title", content: `${loaderData.name} — VELORRR` },
           { property: "og:description", content: loaderData.short_description },
+          { property: "og:type", content: "website" },
+          { name: "twitter:card", content: "summary_large_image" },
         ]
       : [{ title: "Unavailable — VELORRR" }, { name: "robots", content: "noindex" }],
   }),

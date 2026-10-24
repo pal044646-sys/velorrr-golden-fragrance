@@ -20,6 +20,8 @@ export const Route = createFileRoute("/cart")({
       { name: "description", content: "Review your bag and check out securely." },
       { property: "og:title", content: "Your Bag — VELORRR" },
       { property: "og:description", content: "Review your bag and check out securely." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: CartPage,
