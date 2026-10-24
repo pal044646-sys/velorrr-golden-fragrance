@@ -8,6 +8,8 @@ export const Route = createFileRoute("/shipping-policy")({
       { name: "description", content: "Shipping Policy at VELORRR." },
       { property: "og:title", content: "Shipping Policy — VELORRR" },
       { property: "og:description", content: "Shipping Policy at VELORRR." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => (

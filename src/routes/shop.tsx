@@ -12,6 +12,8 @@ export const Route = createFileRoute("/shop")({
       { name: "description", content: "Shop the full VELORRR fragrance collection." },
       { property: "og:title", content: "Shop Perfumes — VELORRR" },
       { property: "og:description", content: "Shop the full VELORRR fragrance collection." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(productsQuery()),

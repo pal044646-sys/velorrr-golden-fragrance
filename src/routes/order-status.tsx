@@ -13,6 +13,8 @@ export const Route = createFileRoute("/order-status")({
       { name: "description", content: "Check the status of your VELORRR order." },
       { property: "og:title", content: "Order Status — VELORRR" },
       { property: "og:description", content: "Check the status of your VELORRR order." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: OrderStatus,

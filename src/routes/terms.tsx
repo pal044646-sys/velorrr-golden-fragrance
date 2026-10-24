@@ -8,6 +8,8 @@ export const Route = createFileRoute("/terms")({
       { name: "description", content: "Terms and Conditions at VELORRR." },
       { property: "og:title", content: "Terms and Conditions — VELORRR" },
       { property: "og:description", content: "Terms and Conditions at VELORRR." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => (
