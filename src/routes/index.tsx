@@ -4,6 +4,8 @@ import hero from "@/assets/hero.jpg";
 import { productsQuery } from "@/lib/queries";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Reviews } from "@/components/site/Reviews";
+import { Button } from "@/components/ui/button";
+import { ArrowUpRight } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -12,6 +14,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Discover VELORRR luxury perfumes: Royal Oud, Velvet Rose, Midnight Noir, Golden Aura and Ocean Veil." },
       { property: "og:title", content: "VELORRR — Leave a Lasting Impression" },
       { property: "og:description", content: "Luxury perfumes crafted to be remembered." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(productsQuery()),
@@ -23,23 +27,25 @@ function Home() {
   return (
     <>
       <section className="relative overflow-hidden border-b border-border">
-        <img src={hero} alt="The VELORRR collection on black marble" width={1920} height={912} className="aspect-[4/3] w-full object-cover object-right md:absolute md:inset-0 md:aspect-auto md:h-full md:opacity-70" />
-        <div className="relative mx-auto max-w-7xl px-5 pb-12 pt-8 md:px-8 md:py-28">
-          <div className="max-w-lg fade-up md:rounded-none">
-            <p className="eyebrow mb-4">Maison de parfum</p>
-            <h1 className="font-display text-4xl leading-[1.05] md:text-7xl">Leave a <span className="text-gold-gradient">Lasting</span> Impression.</h1>
-            <p className="mt-4 text-foreground/80">Five fragrances, each composed to linger long after you leave the room.</p>
-            <a href="#collection" className="mt-7 inline-flex w-full justify-center bg-gold-gradient px-7 py-3.5 text-xs uppercase tracking-[0.25em] text-primary-foreground shadow-gold sm:w-auto">
-              Discover your scent
-            </a>
+        <div className="px-5 py-7 text-center md:py-9">
+          <p className="eyebrow mb-2">The art of fragrance</p>
+          <h1 className="font-display text-5xl text-gold md:text-7xl">VELORRR</h1>
+        </div>
+        <img src={hero} alt="The VELORRR collection on black marble" width={1920} height={912} fetchPriority="high" className="aspect-[16/10] w-full object-cover object-right md:aspect-[3/1]" />
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-5 px-5 py-7 text-center md:flex-row md:justify-between md:px-8 md:py-8 md:text-left">
+          <div>
+            <h2 className="font-display text-3xl md:text-4xl">Leave a lasting impression.</h2>
+            <p className="mt-2 max-w-xl text-sm text-muted-foreground">Five fragrances. A signature that is entirely yours.</p>
           </div>
+          <Button asChild size="lg" className="h-12 shrink-0 px-6 text-xs">
+            <a href="#collection">Discover your scent <ArrowUpRight aria-hidden="true" /></a>
+          </Button>
         </div>
       </section>
       <section id="collection" className="mx-auto max-w-7xl px-5 py-14 md:px-8">
         <div className="mb-8 text-center">
           <p className="eyebrow mb-3">The collection</p>
           <h2 className="font-display text-3xl md:text-5xl">Five signatures</h2>
-          <p className="mt-2 text-xs text-muted-foreground md:hidden">Swipe to explore →</p>
         </div>
         <div className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-x-8 md:gap-y-14 md:overflow-visible md:px-0 lg:grid-cols-3">
           {products.map((p, i) => (
