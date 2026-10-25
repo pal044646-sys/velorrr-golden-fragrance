@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import hero from "@/assets/hero.jpg";
+import film from "@/assets/videos/velorrr-film.mp4.asset.json";
 import { productsQuery } from "@/lib/queries";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Reviews } from "@/components/site/Reviews";
@@ -31,7 +32,7 @@ function Home() {
           <p className="eyebrow mb-2">The art of fragrance</p>
           <h1 className="font-display text-5xl text-gold md:text-7xl">VELORRR</h1>
         </div>
-        <img src={hero} alt="The VELORRR collection on black marble" width={1920} height={912} fetchPriority="high" className="aspect-[16/10] w-full object-cover object-right md:aspect-[3/1]" />
+        <video src={film.url} poster={hero} autoPlay muted loop playsInline aria-label="VELORRR fragrance film" className="aspect-video w-full object-cover md:aspect-[21/9]" />
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-5 px-5 py-7 text-center md:flex-row md:justify-between md:px-8 md:py-8 md:text-left">
           <div>
             <h2 className="font-display text-3xl md:text-4xl">Leave a lasting impression.</h2>
