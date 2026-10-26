@@ -28,11 +28,7 @@ function Home() {
   return (
     <>
       <section className="relative overflow-hidden border-b border-border">
-        <div className="px-5 py-7 text-center md:py-9">
-          <p className="eyebrow mb-2">The art of fragrance</p>
-          <h1 className="font-display text-5xl text-gold md:text-7xl">VELORRR</h1>
-        </div>
-        <video src={film.url} poster={hero} autoPlay muted loop playsInline aria-label="VELORRR fragrance film" className="aspect-video w-full object-cover md:aspect-[21/9]" />
+        <video src={film.url} poster={hero} autoPlay muted loop playsInline aria-label="VELORRR fragrance film" className="-mt-20 aspect-[4/3] w-full object-cover md:aspect-[21/9]" />
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-5 px-5 py-7 text-center md:flex-row md:justify-between md:px-8 md:py-8 md:text-left">
           <div>
             <h2 className="font-display text-3xl md:text-4xl">Leave a lasting impression.</h2>

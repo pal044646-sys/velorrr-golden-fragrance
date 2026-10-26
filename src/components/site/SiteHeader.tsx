@@ -33,7 +33,7 @@ export function SiteHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
+    <header className={`sticky top-0 z-40 transition-colors ${scrolled ? "border-b border-border bg-background/90 backdrop-blur" : "border-b border-transparent bg-transparent"}`}>
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 md:px-8">
         <div className="flex items-center gap-3 md:hidden">
           <Sheet>
