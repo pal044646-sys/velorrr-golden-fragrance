@@ -27,7 +27,7 @@ function Home() {
   const { data: products } = useSuspenseQuery(productsQuery());
   return (
     <>
-      <section className="relative h-[100svh] overflow-hidden">
+      <section className="relative -mt-20 h-[100svh] overflow-hidden">
         <video
           src={film.url}
           poster={hero}
