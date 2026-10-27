@@ -27,16 +27,27 @@ function Home() {
   const { data: products } = useSuspenseQuery(productsQuery());
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border">
-        <video src={film.url} poster={hero} autoPlay muted loop playsInline aria-label="VELORRR fragrance film" className="-mt-20 aspect-[4/3] w-full object-cover md:aspect-[21/9]" />
-        <div className="mx-auto flex max-w-7xl flex-col items-center gap-5 px-5 py-7 text-center md:flex-row md:justify-between md:px-8 md:py-8 md:text-left">
-          <div>
-            <h2 className="font-display text-3xl md:text-4xl">Leave a lasting impression.</h2>
-            <p className="mt-2 max-w-xl text-sm text-muted-foreground">Five fragrances. A signature that is entirely yours.</p>
+      <section className="relative -mt-20 h-[100svh] overflow-hidden">
+        <video
+          src={film.url}
+          poster={hero}
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-label="VELORRR fragrance film"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background via-background/60 to-transparent pb-px">
+          <div className="mx-auto flex max-w-7xl flex-col items-center gap-5 px-5 pb-10 pt-20 text-center md:flex-row md:items-end md:justify-between md:px-8 md:pb-14 md:text-left">
+            <div>
+              <h2 className="font-display text-3xl md:text-5xl">Leave a lasting impression.</h2>
+              <p className="mt-2 max-w-xl text-sm text-foreground/70 md:text-base">Five fragrances. A signature that is entirely yours.</p>
+            </div>
+            <Button asChild size="lg" className="h-12 shrink-0 px-6 text-xs shadow-gold">
+              <a href="#collection">Discover your scent <ArrowUpRight aria-hidden="true" /></a>
+            </Button>
           </div>
-          <Button asChild size="lg" className="h-12 shrink-0 px-6 text-xs">
-            <a href="#collection">Discover your scent <ArrowUpRight aria-hidden="true" /></a>
-          </Button>
         </div>
       </section>
       <section id="collection" className="mx-auto max-w-7xl px-5 py-14 md:px-8">
