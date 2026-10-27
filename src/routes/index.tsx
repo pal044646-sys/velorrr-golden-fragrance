@@ -38,8 +38,8 @@ function Home() {
           aria-label="VELORRR fragrance film"
           className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/75 via-background/25 to-transparent">
-          <div className="mx-auto flex max-w-7xl flex-col items-center gap-5 px-5 pb-10 pt-28 text-center md:flex-row md:items-end md:justify-between md:px-8 md:pb-14 md:text-left">
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background via-background/60 to-transparent pb-px">
+          <div className="mx-auto flex max-w-7xl flex-col items-center gap-5 px-5 pb-10 pt-20 text-center md:flex-row md:items-end md:justify-between md:px-8 md:pb-14 md:text-left">
             <div>
               <h2 className="font-display text-3xl md:text-5xl">Leave a lasting impression.</h2>
               <p className="mt-2 max-w-xl text-sm text-foreground/70 md:text-base">Five fragrances. A signature that is entirely yours.</p>
