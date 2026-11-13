@@ -11,3 +11,4 @@
 
 - Express storefront theme roles through the semantic tokens in `src/styles.css` so every page and shared control stays consistent when the palette changes.
 - Keep homepage photography and copy in separate full-width bands so product details remain unobstructed on phones and desktop.
+- Support chat threads are owned by a random per-browser visitor key and read/written only through server functions; order data reaches the AI only after order number + access code match, so no customer data leaks between shoppers.

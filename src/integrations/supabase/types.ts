@@ -325,6 +325,74 @@ export type Database = {
         }
         Relationships: []
       }
+      support_messages: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          role: string
+          thread_id: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          id?: string
+          role: string
+          thread_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          role?: string
+          thread_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "support_messages_thread_id_fkey"
+            columns: ["thread_id"]
+            isOneToOne: false
+            referencedRelation: "support_threads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      support_threads: {
+        Row: {
+          created_at: string
+          handoff_email: string | null
+          handoff_note: string
+          id: string
+          order_number: string | null
+          status: string
+          title: string
+          updated_at: string
+          visitor_key: string
+        }
+        Insert: {
+          created_at?: string
+          handoff_email?: string | null
+          handoff_note?: string
+          id?: string
+          order_number?: string | null
+          status?: string
+          title?: string
+          updated_at?: string
+          visitor_key: string
+        }
+        Update: {
+          created_at?: string
+          handoff_email?: string | null
+          handoff_note?: string
+          id?: string
+          order_number?: string | null
+          status?: string
+          title?: string
+          updated_at?: string
+          visitor_key?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string

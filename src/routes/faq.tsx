@@ -16,7 +16,7 @@ export const Route = createFileRoute("/faq")({
     <div className="pb-10">
       <PageHeader title="FAQs" />
       <Prose>
-        <DraftNotice /><h2>How do I check my order?</h2><p>Use the Order status page with your order number and email.</p><h2>Which payment methods do you accept?</h2><p>UPI, cards and net banking through Razorpay, subject to availability.</p><h2>How long does delivery take?</h2><p><Placeholder>[Add your delivery timelines.]</Placeholder></p>
+        <DraftNotice /><h2>How do I check my order?</h2><p>Use the Order status page with your order number and the private access code shown after checkout.</p><h2>Which payment methods do you accept?</h2><p>UPI, cards and net banking through Razorpay, subject to availability.</p><h2>How long does delivery take?</h2><p><Placeholder>[Add your delivery timelines.]</Placeholder></p>
       </Prose>
     </div>
   ),
