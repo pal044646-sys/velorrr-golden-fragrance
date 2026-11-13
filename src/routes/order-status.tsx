@@ -24,18 +24,18 @@ type Order = NonNullable<Awaited<ReturnType<typeof lookupOrder>>>;
 
 function OrderStatus() {
   const [num, setNum] = useState("");
-  const [email, setEmail] = useState("");
+  const [code, setCode] = useState("");
   const [order, setOrder] = useState<Order | null | undefined>(undefined);
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setOrder(await lookupOrder({ data: { orderNumber: num, email } }));
+    setOrder(await lookupOrder({ data: { orderNumber: num, accessCode: code } }));
   };
   return (
     <div className="px-5 pb-16">
       <PageHeader eyebrow="Orders" title="Order status" />
       <form onSubmit={submit} className="mx-auto flex max-w-md flex-col gap-3">
         <Input required placeholder="Order number (e.g. VLR-1001)" value={num} onChange={(e) => setNum(e.target.value)} aria-label="Order number" />
-        <Input required type="email" placeholder="Email used at checkout" value={email} onChange={(e) => setEmail(e.target.value)} aria-label="Email" />
+        <Input required placeholder="Order access code" value={code} onChange={(e) => setCode(e.target.value)} aria-label="Order access code" />
         <Button type="submit">Check status</Button>
       </form>
       {order === null && <p className="mt-8 text-center text-muted-foreground">No order found with those details.</p>}

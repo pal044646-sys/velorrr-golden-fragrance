@@ -32,7 +32,7 @@ const FIELDS = [
   ["address_line2", "Address line 2 (optional)"], ["city", "City"], ["state", "State"], ["pincode", "PIN code"],
 ] as const;
 
-type Result = { kind: "success" | "failed" | "cancelled" | "pending"; orderNumber: string; message?: string };
+type Result = { kind: "success" | "failed" | "cancelled" | "pending"; orderNumber: string; accessCode: string; message?: string };
 
 function CartPage() {
   const cart = useCart();
@@ -57,11 +57,11 @@ function CartPage() {
       const r = await openRazorpay({ ...res, prefill: { name: form.full_name, email: form.email, contact: form.phone } });
       if (r.status === "success") {
         const v = await verifyPayment({ data: r });
-        if (v.ok) { cart.clear(); setResult({ kind: "success", orderNumber: res.orderNumber }); }
-        else setResult({ kind: "pending", orderNumber: res.orderNumber, message: "We're confirming your payment." });
+        if (v.ok) { cart.clear(); setResult({ kind: "success", orderNumber: res.orderNumber, accessCode: res.accessCode }); }
+        else setResult({ kind: "pending", orderNumber: res.orderNumber, accessCode: res.accessCode, message: "We're confirming your payment." });
       } else {
         await reportPaymentIssue({ data: { razorpay_order_id: res.razorpayOrderId, kind: r.status, reason: r.status === "failed" ? r.reason : "" } });
-        setResult({ kind: r.status, orderNumber: res.orderNumber, message: r.status === "failed" ? r.reason : undefined });
+        setResult({ kind: r.status, orderNumber: res.orderNumber, accessCode: res.accessCode, message: r.status === "failed" ? r.reason : undefined });
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Please check your details and try again.");
@@ -75,7 +75,7 @@ function CartPage() {
         <p className="eyebrow">Order {result.orderNumber}</p>
         <h1 className="mt-4 font-display text-4xl">{title}</h1>
         {result.message && <p className="mt-3 text-muted-foreground">{result.message}</p>}
-        <p className="mt-4 text-sm text-muted-foreground">You can check this order anytime on the order status page with your order number and email.</p>
+        <p className="mt-4 text-sm text-muted-foreground">You can check this order anytime on the order status page with your order number and this private access code: <strong className="text-foreground">{result.accessCode}</strong>. Keep it safe.</p>
         <div className="mt-8 flex justify-center gap-3">
           {result.kind !== "success" && <Button onClick={() => setResult(null)}>Try again</Button>}
           <Button asChild variant="outline"><Link to="/order-status">Order status</Link></Button>

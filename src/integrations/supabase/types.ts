@@ -91,6 +91,7 @@ export type Database = {
       }
       orders: {
         Row: {
+          access_code: string
           address_line1: string
           address_line2: string
           city: string
@@ -115,6 +116,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          access_code?: string
           address_line1: string
           address_line2?: string
           city: string
@@ -139,6 +141,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          access_code?: string
           address_line1?: string
           address_line2?: string
           city?: string

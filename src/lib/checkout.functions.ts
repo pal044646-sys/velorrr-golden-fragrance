@@ -95,7 +95,7 @@ export const createCheckout = createServerFn({ method: "POST" })
         tax_paise: totals.tax,
         total_paise: totals.total,
       })
-      .select("id, order_number")
+      .select("id, order_number, access_code")
       .single();
     if (oErr || !order) throw new Error(oErr?.message ?? "Could not create order");
 
@@ -119,6 +119,7 @@ export const createCheckout = createServerFn({ method: "POST" })
         razorpayOrderId: rzpOrderId,
         amount: totals.total,
         orderNumber: order.order_number,
+        accessCode: order.access_code,
       };
     } catch (e) {
       await supabaseAdmin.from("orders").update({ status: "failed", failure_reason: "Payment could not be started" }).eq("id", order.id);
@@ -175,7 +176,7 @@ export const reportPaymentIssue = createServerFn({ method: "POST" })
 // Retry payment for an existing unpaid order.
 export const retryPayment = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) =>
-    z.object({ orderNumber: z.string().max(40), email: z.string().email().max(200) }).parse(d),
+    z.object({ orderNumber: z.string().trim().max(40), accessCode: z.string().trim().min(6).max(40) }).parse(d),
   )
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -184,10 +185,11 @@ export const retryPayment = createServerFn({ method: "POST" })
     if (!keys) return { ok: false as const, error: "Online payments are not set up yet." };
     const { data: order } = await supabaseAdmin
       .from("orders")
-      .select("id, order_number, status, total_paise, email")
-      .eq("order_number", data.orderNumber)
+      .select("id, order_number, status, total_paise")
+      .eq("order_number", data.orderNumber.toUpperCase())
+      .eq("access_code", data.accessCode.toUpperCase())
       .maybeSingle();
-    if (!order || order.email.toLowerCase() !== data.email.toLowerCase())
+    if (!order)
       return { ok: false as const, error: "Order not found." };
     if (order.status === "paid") return { ok: false as const, error: "This order is already paid." };
     const rzpOrderId = await createRazorpayOrder(order.total_paise, order.order_number);
@@ -195,18 +197,19 @@ export const retryPayment = createServerFn({ method: "POST" })
     return { ok: true as const, keyId: keys.keyId, razorpayOrderId: rzpOrderId, amount: order.total_paise, orderNumber: order.order_number };
   });
 
-// Guest order lookup: order number + matching email.
+// Guest order lookup: order number + private access code shown only to the buyer.
 export const lookupOrder = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) =>
-    z.object({ orderNumber: z.string().trim().max(40), email: z.string().trim().email().max(200) }).parse(d),
+    z.object({ orderNumber: z.string().trim().max(40), accessCode: z.string().trim().min(6).max(40) }).parse(d),
   )
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: order } = await supabaseAdmin
       .from("orders")
-      .select("order_number, status, fulfilment_status, full_name, email, phone, address_line1, address_line2, city, state, pincode, subtotal_paise, shipping_paise, tax_paise, total_paise, created_at, failure_reason, order_items(product_name, size_label, unit_price_paise, quantity)")
+      .select("order_number, status, fulfilment_status, full_name, address_line1, address_line2, city, state, pincode, subtotal_paise, shipping_paise, tax_paise, total_paise, created_at, failure_reason, order_items(product_name, size_label, unit_price_paise, quantity)")
       .eq("order_number", data.orderNumber.toUpperCase())
+      .eq("access_code", data.accessCode.toUpperCase())
       .maybeSingle();
-    if (!order || order.email.toLowerCase() !== data.email.toLowerCase()) return null;
+    if (!order) return null;
     return order;
   });

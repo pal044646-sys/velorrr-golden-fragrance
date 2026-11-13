@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
+import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
 
 export type Product = Database["public"]["Tables"]["products"]["Row"];
@@ -52,8 +53,36 @@ export const getProduct = createServerFn({ method: "GET" })
     } as ProductWithVariants;
   });
 
+// Settings are admin-only in the database; only storefront-facing fields are served here.
 export const getSettings = createServerFn({ method: "GET" }).handler(async () => {
-  const { data, error } = await publicClient().from("store_settings").select("*").eq("id", 1).single();
-  if (error) throw new Error(error.message);
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data, error } = await supabaseAdmin.from("store_settings").select("*").eq("id", 1).single();
+  if (error) throw new Error("Could not load store settings");
   return data as StoreSettings;
 });
+
+const reviewSchema = z.object({
+  name: z.string().trim().min(1).max(60),
+  city: z.string().trim().max(60).nullable().default(null),
+  product: z.enum(["Royal Oud", "Velvet Rose", "Midnight Noir", "Golden Aura", "Ocean Veil"]).nullable().default(null),
+  rating: z.number().int().min(1).max(5),
+  text: z.string().trim().min(5).max(600).refine((t) => !/(https?:\/\/|www\.)/i.test(t), "Links are not allowed"),
+});
+
+export const listReviews = createServerFn({ method: "GET" }).handler(async () => {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data } = await supabaseAdmin
+    .from("customer_reviews")
+    .select("id, name, city, product, rating, text")
+    .order("created_at", { ascending: false })
+    .limit(30);
+  return data ?? [];
+});
+
+export const submitReview = createServerFn({ method: "POST" })
+  .inputValidator((d: unknown) => reviewSchema.parse(d))
+  .handler(async ({ data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin.from("customer_reviews").insert({ ...data, city: data.city || null });
+    return { ok: !error };
+  });

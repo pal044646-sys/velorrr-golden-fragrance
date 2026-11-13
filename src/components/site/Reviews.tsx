@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
+import { listReviews, submitReview } from "@/lib/store.functions";
 
 type Review = { id: string; name: string; city: string | null; product: string | null; rating: number; text: string };
 
@@ -23,8 +23,7 @@ export function Reviews() {
   const [busy, setBusy] = useState(false);
 
   const load = async () => {
-    const { data } = await supabase.from("customer_reviews").select("*").order("created_at", { ascending: false }).limit(30);
-    if (data) setReviews([...(data as Review[]), ...SEED]);
+    try { const data = await listReviews(); setReviews([...(data as Review[]), ...SEED]); } catch { /* keep seed */ }
   };
   useEffect(() => {
     void load();
@@ -37,15 +36,16 @@ export function Reviews() {
     const text = String(f.get("text") || "").trim();
     if (!name || text.length < 5) { toast.error("Please add your name and a short review."); return; }
     setBusy(true);
-    const { error } = await supabase.from("customer_reviews").insert({
+    let ok = false;
+    try { ok = (await submitReview({ data: {
       name: name.slice(0, 60),
       city: String(f.get("city") || "").trim().slice(0, 60) || null,
-      product: String(f.get("product") || "") || null,
+      product: (String(f.get("product") || "") || null) as never,
       rating,
       text: text.slice(0, 600),
-    });
+    } })).ok; } catch { ok = false; }
     setBusy(false);
-    if (error) { toast.error("Couldn't post your review. Please try again."); return; }
+    if (!ok) { toast.error("Couldn't post your review. Please try again."); return; }
     toast.success("Thank you for your review!");
     e.currentTarget?.reset?.();
     setOpen(false);

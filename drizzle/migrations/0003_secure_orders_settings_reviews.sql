@@ -1,0 +1,11 @@
+ALTER TABLE public.orders ADD COLUMN access_code text NOT NULL DEFAULT upper(substr(md5(gen_random_uuid()::text || clock_timestamp()::text), 1, 10));
+DROP POLICY IF EXISTS "Public reads settings" ON public.store_settings;
+CREATE POLICY "Admins read settings" ON public.store_settings FOR SELECT TO authenticated USING (public.has_role(auth.uid(), 'admin'::app_role));
+REVOKE SELECT ON public.store_settings FROM anon;
+DROP POLICY IF EXISTS "Anyone can post a valid review" ON public.customer_reviews;
+DROP POLICY IF EXISTS "Anyone can post a review" ON public.customer_reviews;
+DROP POLICY IF EXISTS "Anyone can read reviews" ON public.customer_reviews;
+REVOKE ALL ON public.customer_reviews FROM anon, authenticated;
+GRANT ALL ON public.customer_reviews TO service_role;
+GRANT ALL ON public.store_settings TO service_role;
+GRANT ALL ON public.orders TO service_role;
