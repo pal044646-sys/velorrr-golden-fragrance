@@ -105,7 +105,7 @@ function CartPage() {
             </div>
           ))}
         </div>
-        <Button type="submit" size="lg" className="w-full" disabled={busy}>{busy ? "Processing…" : `Pay ${formatINR(totals.total)}`}</Button>
+        <Button type="submit" size="lg" variant="buy" className="w-full" disabled={busy}>{busy ? "Processing…" : `Pay ${formatINR(totals.total)}`}</Button>
         <p className="text-xs text-muted-foreground">Secure payment by Razorpay: UPI, cards and net banking.</p>
       </form>
       <aside className="h-fit space-y-4 border border-border bg-card p-6">

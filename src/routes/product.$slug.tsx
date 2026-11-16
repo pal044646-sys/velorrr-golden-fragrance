@@ -83,7 +83,7 @@ function ProductPage() {
         <div className="flex flex-wrap items-center gap-3">
           <QtyStepper value={qty} max={v?.stock ?? 1} onChange={setQty} />
           <Button size="lg" variant="outline" disabled={!inStock} onClick={() => add(false)}>Add to cart</Button>
-          <Button size="lg" disabled={!inStock} onClick={() => add(true)}>Buy now</Button>
+          <Button size="lg" variant="buy" disabled={!inStock} onClick={() => add(true)}>Buy now</Button>
         </div>
         <dl className="grid grid-cols-3 gap-4 border-y border-border py-5 text-sm">
           <div><dt className="eyebrow">Top</dt><dd className="mt-1">{p.top_notes}</dd></div>
