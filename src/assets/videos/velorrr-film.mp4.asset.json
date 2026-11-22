@@ -1,9 +1,11 @@
 {
   "version": 1,
-  "asset_id": "9b331b9f-0097-4249-b1b1-eb227b3c48ee",
+  "asset_id": "a5ba5445-964f-4ed2-a6d7-ac4dfb45ee97",
   "project_id": "73a54318-a061-4874-82da-fdc315f90414",
-  "url": "/__l5e/assets-v1/9b331b9f-0097-4249-b1b1-eb227b3c48ee/velorrr-film.mp4",
+  "url": "/__l5e/assets-v1/a5ba5445-964f-4ed2-a6d7-ac4dfb45ee97/velorrr-film.mp4",
+  "r2_key": "a/v1/73a54318-a061-4874-82da-fdc315f90414/a5ba5445-964f-4ed2-a6d7-ac4dfb45ee97/velorrr-film.mp4",
   "original_filename": "velorrr-film.mp4",
-  "size": 5771881,
-  "created_at": "2026-11-18T16:34:55Z"
+  "size": 2023609,
+  "content_type": "video/mp4",
+  "created_at": "2026-11-22T15:45:25Z"
 }
