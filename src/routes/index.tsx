@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import hero from "@/assets/hero.jpg";
-import mobileHero from "@/assets/ittrafa-mobile-portrait.png";
+import mobileHero from "@/assets/ittrafa-christmas-mobile-v6.png";
 import { productsQuery } from "@/lib/queries";
 import { StructuredData } from "@/components/site/StructuredData";
 import { siteUrl } from "@/lib/site-url";
@@ -38,7 +38,7 @@ function Home() {
       }} />
       <section id="home-hero" aria-label="Ittrafa fragrance collection" className="-mt-20 bg-foreground max-md:pt-20">
         <picture>
-          <source media="(width < 48rem)" srcSet={mobileHero} width={1536} height={949} />
+          <source media="(width < 48rem)" srcSet={mobileHero} width={941} height={1672} />
           <img
             src={hero}
             alt=""
