@@ -8,10 +8,10 @@ export const Route = createFileRoute("/shop")({
   validateSearch: (s: Record<string, unknown>): { q?: string } => ({ q: typeof s.q === "string" ? s.q : undefined }),
   head: () => ({
     meta: [
-      { title: "Shop Perfumes — VELORRR" },
-      { name: "description", content: "Shop the full VELORRR fragrance collection." },
-      { property: "og:title", content: "Shop Perfumes — VELORRR" },
-      { property: "og:description", content: "Shop the full VELORRR fragrance collection." },
+      { title: "Shop Perfumes — Ittrafa" },
+      { name: "description", content: "Shop the full Ittrafa fragrance collection." },
+      { property: "og:title", content: "Shop Perfumes — Ittrafa" },
+      { property: "og:description", content: "Shop the full Ittrafa fragrance collection." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

@@ -71,7 +71,7 @@ function ChatWindow({ threadId }: { threadId: string }) {
         <div className="flex items-center gap-3">
           <span className="grid h-9 w-9 place-items-center rounded-full bg-gold-gradient font-display text-lg text-primary-foreground">V</span>
           <div>
-            <p className="font-display text-xl leading-none">VELORRR Concierge</p>
+            <p className="font-display text-xl leading-none">Ittrafa Concierge</p>
             <p className="text-[11px] text-muted-foreground">{status === "handed_off" ? "Passed to our team — we'll email you" : "Answers from our help guide & your order"}</p>
           </div>
         </div>

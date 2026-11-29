@@ -4,10 +4,10 @@ import { DraftNotice, PageHeader, Placeholder, Prose } from "@/components/site/P
 export const Route = createFileRoute("/shipping-policy")({
   head: () => ({
     meta: [
-      { title: "Shipping Policy — VELORRR" },
-      { name: "description", content: "Shipping Policy at VELORRR." },
-      { property: "og:title", content: "Shipping Policy — VELORRR" },
-      { property: "og:description", content: "Shipping Policy at VELORRR." },
+      { title: "Shipping Policy — Ittrafa" },
+      { name: "description", content: "Shipping Policy at Ittrafa." },
+      { property: "og:title", content: "Shipping Policy — Ittrafa" },
+      { property: "og:description", content: "Shipping Policy at Ittrafa." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

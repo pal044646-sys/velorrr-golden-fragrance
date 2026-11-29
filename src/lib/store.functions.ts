@@ -1,5 +1,4 @@
 import { createServerFn } from "@tanstack/react-start";
-import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
 
@@ -8,22 +7,8 @@ export type Variant = Database["public"]["Tables"]["product_variants"]["Row"];
 export type ProductWithVariants = Product & { product_variants: Variant[] };
 export type StoreSettings = Database["public"]["Tables"]["store_settings"]["Row"];
 
-function publicClient() {
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
-  return createClient<Database>(process.env["SUPABASE_URL"]!, key, {
-    auth: { persistSession: false, autoRefreshToken: false, storage: undefined },
-    global: {
-      fetch: (input, init) => {
-        const h = new Headers(init?.headers);
-        if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`) h.delete("Authorization");
-        h.set("apikey", key);
-        return fetch(input, { ...init, headers: h });
-      },
-    },
-  });
-}
-
 export const listProducts = createServerFn({ method: "GET" }).handler(async () => {
+  const { publicClient } = await import("@/integrations/supabase/public.server");
   const { data, error } = await publicClient()
     .from("products")
     .select("*, product_variants(*)")
@@ -39,6 +24,7 @@ export const listProducts = createServerFn({ method: "GET" }).handler(async () =
 export const getProduct = createServerFn({ method: "GET" })
   .inputValidator((d: { slug: string }) => ({ slug: String(d.slug).slice(0, 120) }))
   .handler(async ({ data }) => {
+    const { publicClient } = await import("@/integrations/supabase/public.server");
     const { data: p, error } = await publicClient()
       .from("products")
       .select("*, product_variants(*)")

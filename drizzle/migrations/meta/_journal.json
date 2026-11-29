@@ -36,6 +36,13 @@
       "when": 1794551691063,
       "tag": "0004_support_chat",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795953600000,
+      "tag": "0005_ittrafa_brand",
+      "breakpoints": true
     }
   ]
 }

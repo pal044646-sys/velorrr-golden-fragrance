@@ -9,7 +9,7 @@ export function ProductCard({ product, priority = false }: { product: ProductWit
       <Link to="/product/$slug" params={{ slug: product.slug }} className="relative block overflow-hidden border border-border bg-card">
         <img
           src={resolveImage(product.image_url)}
-          alt={`${product.name} perfume bottle by VELORRR`}
+          alt={`${product.name} perfume bottle by Ittrafa`}
           width={1024}
           height={1280}
           loading={priority ? "eager" : "lazy"}

@@ -4,10 +4,10 @@ import { DraftNotice, PageHeader, Placeholder, Prose } from "@/components/site/P
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: "Privacy Policy — VELORRR" },
-      { name: "description", content: "Privacy Policy at VELORRR." },
-      { property: "og:title", content: "Privacy Policy — VELORRR" },
-      { property: "og:description", content: "Privacy Policy at VELORRR." },
+      { title: "Privacy Policy — Ittrafa" },
+      { name: "description", content: "Privacy Policy at Ittrafa." },
+      { property: "og:title", content: "Privacy Policy — Ittrafa" },
+      { property: "og:description", content: "Privacy Policy at Ittrafa." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

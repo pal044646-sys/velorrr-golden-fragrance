@@ -25,7 +25,8 @@ type CartCtx = {
 };
 
 const Ctx = createContext<CartCtx | null>(null);
-const KEY = "velorrr-cart-v1";
+const KEY = "ittrafa-cart-v1";
+const LEGACY_KEY = "velorrr-cart-v1";
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [lines, setLines] = useState<CartLine[]>([]);
@@ -34,14 +35,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     try {
-      const raw = localStorage.getItem(KEY);
+      const raw = localStorage.getItem(KEY) ?? localStorage.getItem(LEGACY_KEY);
       if (raw) setLines(JSON.parse(raw));
     } catch {}
     setLoaded(true);
   }, []);
 
   useEffect(() => {
-    if (loaded) localStorage.setItem(KEY, JSON.stringify(lines));
+    if (!loaded) return;
+    localStorage.setItem(KEY, JSON.stringify(lines));
+    localStorage.removeItem(LEGACY_KEY);
   }, [lines, loaded]);
 
   const value = useMemo<CartCtx>(

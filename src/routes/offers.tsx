@@ -13,9 +13,9 @@ import { Reviews } from "@/components/site/Reviews";
 export const Route = createFileRoute("/offers")({
   head: () => ({
     meta: [
-      { title: "Combo Offers — VELORRR" },
-      { name: "description", content: "VELORRR combo offers: any one perfume ₹799, any two ₹1,499, or all five for the price of four." },
-      { property: "og:title", content: "Combo Offers — VELORRR" },
+      { title: "Combo Offers — Ittrafa" },
+      { name: "description", content: "Ittrafa combo offers: any one perfume ₹799, any two ₹1,499, or all five for the price of four." },
+      { property: "og:title", content: "Combo Offers — Ittrafa" },
       { property: "og:description", content: "Any one ₹799 · Any two ₹1,499 · All five, one free." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

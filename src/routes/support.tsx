@@ -5,10 +5,10 @@ import { createThread, listThreads } from "@/lib/support.functions";
 import { getVisitorKey } from "@/lib/support-visitor";
 
 const meta = [
-  { title: "Support — VELORRR" },
-  { name: "description", content: "Ask the VELORRR concierge about fragrances, offers and your order." },
-  { property: "og:title", content: "Support — VELORRR" },
-  { property: "og:description", content: "Ask the VELORRR concierge about fragrances, offers and your order." },
+  { title: "Support — Ittrafa" },
+  { name: "description", content: "Ask the Ittrafa concierge about fragrances, offers and your order." },
+  { property: "og:title", content: "Support — Ittrafa" },
+  { property: "og:description", content: "Ask the Ittrafa concierge about fragrances, offers and your order." },
   { property: "og:type", content: "website" },
   { name: "twitter:card", content: "summary_large_image" },
 ];

@@ -4,10 +4,10 @@ import { DraftNotice, PageHeader, Placeholder, Prose } from "@/components/site/P
 export const Route = createFileRoute("/returns")({
   head: () => ({
     meta: [
-      { title: "Returns and Refunds — VELORRR" },
-      { name: "description", content: "Returns and Refunds at VELORRR." },
-      { property: "og:title", content: "Returns and Refunds — VELORRR" },
-      { property: "og:description", content: "Returns and Refunds at VELORRR." },
+      { title: "Returns and Refunds — Ittrafa" },
+      { name: "description", content: "Returns and Refunds at Ittrafa." },
+      { property: "og:title", content: "Returns and Refunds — Ittrafa" },
+      { property: "og:description", content: "Returns and Refunds at Ittrafa." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

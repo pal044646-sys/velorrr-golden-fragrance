@@ -20,6 +20,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReturnsRouteImport } from './routes/returns'
 import { Route as ShippingPolicyRouteImport } from './routes/shipping-policy'
 import { Route as ShopRouteImport } from './routes/shop'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
@@ -82,6 +83,11 @@ const ShopRoute = ShopRouteImport.update({
   path: '/shop',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SupportRoute = SupportRouteImport.update({
   id: '/support',
   path: '/support',
@@ -126,6 +132,7 @@ export interface FileRoutesByFullPath {
   '/returns': typeof ReturnsRoute
   '/shipping-policy': typeof ShippingPolicyRoute
   '/shop': typeof ShopRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRouteWithChildren
   '/terms': typeof TermsRoute
   '/product/$slug': typeof ProductSlugRoute
@@ -145,6 +152,7 @@ export interface FileRoutesByTo {
   '/returns': typeof ReturnsRoute
   '/shipping-policy': typeof ShippingPolicyRoute
   '/shop': typeof ShopRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/product/$slug': typeof ProductSlugRoute
   '/support/$threadId': typeof SupportThreadIdRoute
@@ -164,6 +172,7 @@ export interface FileRoutesById {
   '/returns': typeof ReturnsRoute
   '/shipping-policy': typeof ShippingPolicyRoute
   '/shop': typeof ShopRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRouteWithChildren
   '/terms': typeof TermsRoute
   '/product/$slug': typeof ProductSlugRoute
@@ -185,6 +194,7 @@ export interface FileRouteTypes {
     | '/returns'
     | '/shipping-policy'
     | '/shop'
+    | '/sitemap.xml'
     | '/support'
     | '/terms'
     | '/product/$slug'
@@ -204,6 +214,7 @@ export interface FileRouteTypes {
     | '/returns'
     | '/shipping-policy'
     | '/shop'
+    | '/sitemap.xml'
     | '/terms'
     | '/product/$slug'
     | '/support/$threadId'
@@ -222,6 +233,7 @@ export interface FileRouteTypes {
     | '/returns'
     | '/shipping-policy'
     | '/shop'
+    | '/sitemap.xml'
     | '/support'
     | '/terms'
     | '/product/$slug'
@@ -242,6 +254,7 @@ export interface RootRouteChildren {
   ReturnsRoute: typeof ReturnsRoute
   ShippingPolicyRoute: typeof ShippingPolicyRoute
   ShopRoute: typeof ShopRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SupportRoute: typeof SupportRouteWithChildren
   TermsRoute: typeof TermsRoute
   ProductSlugRoute: typeof ProductSlugRoute
@@ -327,6 +340,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/support': {
       id: '/support'
       path: '/support'
@@ -397,6 +417,7 @@ const rootRouteChildren: RootRouteChildren = {
   ReturnsRoute: ReturnsRoute,
   ShippingPolicyRoute: ShippingPolicyRoute,
   ShopRoute: ShopRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   SupportRoute: SupportRouteWithChildren,
   TermsRoute: TermsRoute,
   ProductSlugRoute: ProductSlugRoute,

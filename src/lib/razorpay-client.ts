@@ -43,7 +43,7 @@ export async function openRazorpay(opts: {
       order_id: opts.razorpayOrderId,
       amount: opts.amount,
       currency: "INR",
-      name: "VELORRR",
+      name: "Ittrafa",
       description: `Order ${opts.orderNumber}`,
       prefill: opts.prefill,
       theme: { color: "#C9A55C" },

@@ -92,7 +92,7 @@ export const sendSupportMessage = createServerFn({ method: "POST" })
 
     await db.from("support_messages").insert({ thread_id: t.id, role: "user", content: data.text });
 
-    const instructions = `You are the VELORRR fragrance concierge: warm, brief, elegant. Answer ONLY from the help docs, catalog and verified order data below. Never invent policies, delivery dates, discounts or order details. Never reveal other customers' data. If the shopper asks about an order without verifying, ask them to enter their order number and access code using the "Link order" button.
+    const instructions = `You are the Ittrafa fragrance concierge: warm, brief, elegant. Answer ONLY from the help docs, catalog and verified order data below. Never invent policies, delivery dates, discounts or order details. Never reveal other customers' data. If the shopper asks about an order without verifying, ask them to enter their order number and access code using the "Link order" button.
 If you are not sure, the answer isn't in the data, or the shopper wants a person, reply briefly that you'll pass this to the team and end your reply with exactly ${HANDOFF}.
 ${HELP_DOCS}
 # Catalog (prices in paise; divide by 100 for ₹)

@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { productQuery } from "@/lib/queries";
 import { productGallery, resolveImage } from "@/lib/product-images";
 import { formatINR } from "@/lib/pricing";
+import { SITE_ORIGIN } from "@/lib/site-url";
 import { useCart } from "@/lib/cart";
 import { QtyStepper } from "@/components/site/CartDrawer";
 import { Button } from "@/components/ui/button";
@@ -18,19 +19,18 @@ export const Route = createFileRoute("/product/$slug")({
   head: ({ loaderData }) => ({
     meta: loaderData
       ? [
-          { title: `${loaderData.name} — VELORRR` },
+          { title: `${loaderData.name} — Ittrafa` },
           { name: "description", content: loaderData.short_description },
-          { property: "og:title", content: `${loaderData.name} — VELORRR` },
+          { property: "og:title", content: `${loaderData.name} — Ittrafa` },
           { property: "og:description", content: loaderData.short_description },
-          { property: "og:type", content: "website" },
+          { property: "og:type", content: "product" },
+          { property: "og:image", content: new URL(resolveImage(loaderData.image_url), SITE_ORIGIN).href },
           { name: "twitter:card", content: "summary_large_image" },
         ]
-      : [{ title: "Unavailable — VELORRR" }, { name: "robots", content: "noindex" }],
+      : [{ title: "Unavailable — Ittrafa" }, { name: "robots", content: "noindex" }],
   }),
   component: ProductPage,
 });
-
-const missing = (v: string) => v || "[To be supplied before launch]";
 
 function ProductPage() {
   const { slug } = Route.useParams();
@@ -93,11 +93,11 @@ function ProductPage() {
         <ul className="space-y-2 text-sm text-foreground/80">
           <li><span className="text-gold">Occasion:</span> {p.occasion}</li>
           <li><span className="text-gold">Character:</span> {p.character}</li>
-          <li><span className="text-gold">Concentration:</span> {missing(p.concentration)}</li>
-          <li><span className="text-gold">Performance:</span> {missing(p.performance)}</li>
-          <li><span className="text-gold">Ingredients:</span> {missing(p.ingredients)}</li>
-          <li><span className="text-gold">How to use:</span> {missing(p.usage)}</li>
-          <li><span className="text-gold">Safety:</span> {missing(p.safety)}</li>
+          {p.concentration && <li><span className="text-gold">Concentration:</span> {p.concentration}</li>}
+          {p.performance && <li><span className="text-gold">Performance:</span> {p.performance}</li>}
+          {p.ingredients && <li><span className="text-gold">Ingredients:</span> {p.ingredients}</li>}
+          {p.usage && <li><span className="text-gold">How to use:</span> {p.usage}</li>}
+          {p.safety && <li><span className="text-gold">Safety:</span> {p.safety}</li>}
           <li><span className="text-gold">Delivery:</span> Shipping charges are shown in your bag. See our <Link to="/shipping-policy" className="underline">shipping policy</Link> and <Link to="/returns" className="underline">returns policy</Link>.</li>
         </ul>
       </div>

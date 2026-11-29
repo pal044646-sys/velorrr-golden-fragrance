@@ -1,13 +1,13 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { DraftNotice, PageHeader, Placeholder, Prose } from "@/components/site/PageShell";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { PageHeader, Prose } from "@/components/site/PageShell";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — VELORRR" },
-      { name: "description", content: "Contact at VELORRR." },
-      { property: "og:title", content: "Contact — VELORRR" },
-      { property: "og:description", content: "Contact at VELORRR." },
+      { title: "Contact — Ittrafa" },
+      { name: "description", content: "Contact at Ittrafa." },
+      { property: "og:title", content: "Contact — Ittrafa" },
+      { property: "og:description", content: "Contact at Ittrafa." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/contact")({
     <div className="pb-10">
       <PageHeader title="Contact" />
       <Prose>
-        <p>We would love to hear from you. Our support details are listed in the footer of every page.</p><p><Placeholder>[Add support email, phone, address and hours in the store settings.]</Placeholder></p>
+        <p>For questions about fragrances or an order, <Link to="/support" className="underline">contact Ittrafa support</Link>.</p>
       </Prose>
     </div>
   ),

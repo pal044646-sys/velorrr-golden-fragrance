@@ -16,9 +16,9 @@ import { Label } from "@/components/ui/label";
 export const Route = createFileRoute("/cart")({
   head: () => ({
     meta: [
-      { title: "Your Bag & Checkout — VELORRR" },
+      { title: "Your Bag & Checkout — Ittrafa" },
       { name: "description", content: "Review your bag and check out securely." },
-      { property: "og:title", content: "Your Bag — VELORRR" },
+      { property: "og:title", content: "Your Bag — Ittrafa" },
       { property: "og:description", content: "Review your bag and check out securely." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

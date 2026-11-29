@@ -9,10 +9,10 @@ import { Input } from "@/components/ui/input";
 export const Route = createFileRoute("/order-status")({
   head: () => ({
     meta: [
-      { title: "Order Status — VELORRR" },
-      { name: "description", content: "Check the status of your VELORRR order." },
-      { property: "og:title", content: "Order Status — VELORRR" },
-      { property: "og:description", content: "Check the status of your VELORRR order." },
+      { title: "Order Status — Ittrafa" },
+      { name: "description", content: "Check the status of your Ittrafa order." },
+      { property: "og:title", content: "Order Status — Ittrafa" },
+      { property: "og:description", content: "Check the status of your Ittrafa order." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -34,7 +34,7 @@ function OrderStatus() {
     <div className="px-5 pb-16">
       <PageHeader eyebrow="Orders" title="Order status" />
       <form onSubmit={submit} className="mx-auto flex max-w-md flex-col gap-3">
-        <Input required placeholder="Order number (e.g. VLR-1001)" value={num} onChange={(e) => setNum(e.target.value)} aria-label="Order number" />
+        <Input required placeholder="Order number (e.g. ITT-1001)" value={num} onChange={(e) => setNum(e.target.value)} aria-label="Order number" />
         <Input required placeholder="Order access code" value={code} onChange={(e) => setCode(e.target.value)} aria-label="Order access code" />
         <Button type="submit">Check status</Button>
       </form>
