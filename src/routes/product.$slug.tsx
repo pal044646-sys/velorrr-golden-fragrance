@@ -5,7 +5,8 @@ import { toast } from "sonner";
 import { productQuery } from "@/lib/queries";
 import { productGallery, resolveImage } from "@/lib/product-images";
 import { formatINR } from "@/lib/pricing";
-import { SITE_ORIGIN } from "@/lib/site-url";
+import { StructuredData } from "@/components/site/StructuredData";
+import { siteUrl, SITE_ORIGIN } from "@/lib/site-url";
 import { useCart } from "@/lib/cart";
 import { QtyStepper } from "@/components/site/CartDrawer";
 import { Button } from "@/components/ui/button";
@@ -19,7 +20,7 @@ export const Route = createFileRoute("/product/$slug")({
   head: ({ loaderData }) => ({
     meta: loaderData
       ? [
-          { title: `${loaderData.name} — Ittrafa` },
+          { title: `${loaderData.name} Perfume | Ittrafa` },
           { name: "description", content: loaderData.short_description },
           { property: "og:title", content: `${loaderData.name} — Ittrafa` },
           { property: "og:description", content: loaderData.short_description },
@@ -42,6 +43,7 @@ function ProductPage() {
   const [vid, setVid] = useState(p!.product_variants[0]?.id);
   const [qty, setQty] = useState(1);
   if (!p) return null;
+  const url = siteUrl("/product/" + encodeURIComponent(p.slug));
   const v = p.product_variants.find((x) => x.id === vid);
   const inStock = !!v && v.stock > 0;
 
@@ -56,7 +58,24 @@ function ProductPage() {
     <div className="mx-auto grid max-w-7xl gap-12 px-5 py-12 md:grid-cols-2 md:px-8">
       <div>
         <img src={images[img]} alt={`${p.name} view ${img + 1}`} width={1024} height={1280} className="aspect-[4/5] w-full border border-border object-cover" />
-        <div className="mt-3 flex gap-3">
+        <StructuredData data={{
+        "@context": "https://schema.org",
+        "@type": "Product",
+        name: p.name,
+        description: p.short_description,
+        image: images.map((image) => new URL(image, SITE_ORIGIN).href),
+        brand: { "@type": "Brand", name: "Ittrafa" },
+        url,
+        offers: p.product_variants.map((variant) => ({
+          "@type": "Offer",
+          name: variant.size_label,
+          price: (variant.price_paise / 100).toFixed(2),
+          priceCurrency: "INR",
+          availability: variant.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+          url,
+        })),
+      }} />
+      <div className="mt-3 flex gap-3">
           {images.map((src, i) => (
             <button key={i} onClick={() => setImg(i)} aria-label={`Show image ${i + 1}`} className={`h-20 w-16 border ${i === img ? "border-gold" : "border-border"}`}>
               <img src={src} alt="" className="h-full w-full object-cover" loading="lazy" />
@@ -68,7 +87,7 @@ function ProductPage() {
         <p className="eyebrow">{p.family}</p>
         <h1 className="font-display text-5xl">{p.name}</h1>
         <p className="text-2xl text-gold">{v ? formatINR(v.price_paise) : "—"}</p>
-        <p className="text-foreground/80">{p.description}</p>
+        <p className="text-foreground/80">{p.description.includes("[Placeholder description:") ? p.short_description : p.description || p.short_description}</p>
         <div>
           <p className="mb-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">Size</p>
           <div className="flex gap-3">

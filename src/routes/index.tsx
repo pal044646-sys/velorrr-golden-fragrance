@@ -3,6 +3,8 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import hero from "@/assets/hero.jpg";
 import mobileHero from "@/assets/ittrafa-christmas-mobile-v5.png";
 import { productsQuery } from "@/lib/queries";
+import { StructuredData } from "@/components/site/StructuredData";
+import { siteUrl } from "@/lib/site-url";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Reviews } from "@/components/site/Reviews";
 import { Button } from "@/components/ui/button";
@@ -11,10 +13,10 @@ import { ArrowUpRight } from "lucide-react";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Ittrafa — Leave a Lasting Impression" },
-      { name: "description", content: "Discover Ittrafa luxury perfumes: Royal Oud, Velvet Rose, Midnight Noir, Golden Aura and Ocean Veil." },
+      { title: "Ittrafa | Indian Perfume Brand & Oud Fragrances" },
+      { name: "description", content: "Shop Ittrafa perfumes from India. Explore Royal Oud, Velvet Rose, Midnight Noir, Golden Aura and Ocean Veil, plus fragrance gift sets." },
       { property: "og:title", content: "Ittrafa — Leave a Lasting Impression" },
-      { property: "og:description", content: "Luxury perfumes crafted to be remembered." },
+      { property: "og:description", content: "Explore Indian perfumes, from warm Royal Oud to fresh Ocean Veil, and shop fragrance gift sets." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -27,6 +29,13 @@ function Home() {
   const { data: products } = useSuspenseQuery(productsQuery());
   return (
     <>
+      <StructuredData data={{
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: "Ittrafa",
+        alternateName: "Itrafa",
+        url: siteUrl("/"),
+      }} />
       <section id="home-hero" aria-label="Ittrafa fragrance collection" className="-mt-20 bg-foreground max-md:pt-20">
         <picture>
           <source media="(width < 48rem)" srcSet={mobileHero} width={941} height={1672} />
@@ -44,7 +53,7 @@ function Home() {
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-5 px-5 py-10 text-center md:flex-row md:justify-between md:px-8 md:text-left">
           <div>
             <h1 className="font-display text-3xl md:text-5xl">Leave a lasting impression.</h1>
-            <p className="mt-2 max-w-xl text-sm text-foreground/70 md:text-base">Five fragrances. A signature that is entirely yours.</p>
+            <p className="mt-2 max-w-xl text-sm text-foreground/70 md:text-base">Discover five Ittrafa perfumes, from warm Royal Oud to fresh Ocean Veil. Find the best fragrance for your taste or explore our <Link to="/offers" className="underline underline-offset-2">perfume gift offers</Link>.</p>
           </div>
           <Button asChild size="lg" className="h-12 shrink-0 px-6 text-xs shadow-gold">
             <a href="#collection">Discover your scent <ArrowUpRight aria-hidden="true" /></a>

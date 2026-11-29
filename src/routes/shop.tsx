@@ -8,8 +8,8 @@ export const Route = createFileRoute("/shop")({
   validateSearch: (s: Record<string, unknown>): { q?: string } => ({ q: typeof s.q === "string" ? s.q : undefined }),
   head: () => ({
     meta: [
-      { title: "Shop Perfumes — Ittrafa" },
-      { name: "description", content: "Shop the full Ittrafa fragrance collection." },
+      { title: "Shop Perfumes Online in India | Ittrafa" },
+      { name: "description", content: "Shop Royal Oud, Velvet Rose, Midnight Noir, Golden Aura and Ocean Veil from Ittrafa, an Indian perfume brand. Compare fragrance notes and bottle sizes." },
       { property: "og:title", content: "Shop Perfumes — Ittrafa" },
       { property: "og:description", content: "Shop the full Ittrafa fragrance collection." },
       { property: "og:type", content: "website" },
@@ -29,7 +29,7 @@ function Shop() {
     : data;
   return (
     <div className="mx-auto max-w-7xl px-5 pb-10 md:px-8">
-      <PageHeader eyebrow="Shop" title="The Collection" intro={q ? `Results for “${q}”` : undefined} />
+      <PageHeader eyebrow="Shop" title="Shop Ittrafa Perfumes" intro={q ? `Results for “${q}”` : undefined} />
       {list.length === 0 ? (
         <p className="text-center text-muted-foreground">No fragrances match your search.</p>
       ) : (
