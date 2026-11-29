@@ -30,5 +30,10 @@
         "**/*.js"
       ]
     }
-  ]
+  ],
+  "vars": {
+    "SUPABASE_URL": "https://uevuoxktrnqwiguhpapb.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_WS7LezMUr6AEJ_ryrw8PeQ_XRZfMsjl"
+  },
+  "keep_vars": true
 }
