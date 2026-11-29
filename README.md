@@ -38,13 +38,12 @@ Configure the Razorpay webhook at `https://ittrafa.in/api/public/razorpay-webhoo
 3. Build and validate the Worker bundle locally.
 
    ```sh
-   npm run build
    npm run deploy:check
    ```
 
-4. Run `npx wrangler login` and `npm run deploy` when ready to publish. For Workers Builds, use `npm run build` as the build command and `npx wrangler deploy --config .output/server/wrangler.json` as the deploy command.
+4. Run `npx wrangler login` and `npm run deploy` when ready to publish. For Workers Builds, use `npx wrangler deploy` as the deploy command. You can leave the dashboard build command empty because Wrangler builds the application before uploading.
 
-Nitro generates the production Worker and asset bindings in `.output/server/wrangler.json`. Deploy that configuration so the server-rendered pages and API routes run alongside the static assets. If you also serve `www.ittrafa.in`, set up a permanent redirect to the apex in Cloudflare that preserves the path and query string.
+Wrangler runs the Vite/Nitro build and uploads the resulting Worker and static assets from `.output`. The root config specifies the entry point so deployment works from a clean checkout. If you also serve `www.ittrafa.in`, set up a permanent redirect to the apex in Cloudflare that preserves the path and query string.
 
 ## Search indexing and launch checks
 
