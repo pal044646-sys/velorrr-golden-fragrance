@@ -281,15 +281,18 @@ export function CartDrawer() {
               )}
             </div>
             <div className="shrink-0 space-y-3 border-t border-border px-5 py-4">
-              <div className="flex justify-between text-sm">
-                <span className="font-semibold text-primary">Subtotal</span>
-                <strong>{formatINR(subtotal)}</strong>
-              </div>
-              {savings > 0 && (
-                <p className="text-right text-xs font-semibold text-success">
-                  You save {formatINR(savings)}
-                </p>
-              )}
+              <dl className="grid grid-cols-2 items-end gap-x-3 text-xl leading-tight font-bold tabular-nums sm:text-2xl">
+                <div className="min-w-0 text-cart-checkout-foreground">
+                  <dt className="text-sm font-semibold">Total</dt>
+                  <dd className="wrap-anywhere">{formatINR(subtotal)}</dd>
+                </div>
+                {savings > 0 && (
+                  <div className="min-w-0 text-right text-success">
+                    <dt className="text-sm font-semibold">You save</dt>
+                    <dd className="wrap-anywhere">{formatINR(savings)}</dd>
+                  </div>
+                )}
+              </dl>
               {hasCartOffer && (seconds === 0 || unavailable) && (
                 <p role="status" className="text-xs text-primary">
                   The 30 ml cart offer has ended. Remove expired items to continue.
