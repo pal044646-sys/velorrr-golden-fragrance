@@ -59,10 +59,27 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 bg-header text-header-foreground">
       <Link
         to="/offers"
-        className="flex min-h-8 items-center justify-center gap-1.5 border-b border-border bg-card px-4 py-1.5 text-center text-[11px] font-bold tracking-wide text-highlight hover:underline focus-visible:outline-offset-[-3px]"
+        aria-label="December Sale · Shop fragrance offers"
+        className="sale-marquee block overflow-hidden border-b border-border bg-card text-xs font-extrabold tracking-wider text-highlight uppercase hover:underline focus-visible:outline-offset-[-3px]"
       >
-        December Sale · Shop fragrance offers
-        <ArrowUpRight aria-hidden="true" className="size-3.5 shrink-0" />
+        <span aria-hidden="true" className="sale-marquee-track flex w-max motion-reduce:w-full">
+          {[0, 1].map((group) => (
+            <span
+              key={group}
+              className={`flex min-h-8 min-w-[100vw] shrink-0 items-center justify-around gap-8 px-4 motion-reduce:min-w-0 motion-reduce:w-full ${group === 1 ? "motion-reduce:hidden" : ""}`}
+            >
+              {[0, 1].map((copy) => (
+                <span
+                  key={copy}
+                  className={`items-center gap-2 whitespace-nowrap ${copy === 0 ? "inline-flex" : "hidden md:motion-safe:inline-flex"}`}
+                >
+                  December Sale · Shop fragrance offers
+                  <ArrowUpRight className="size-3.5 shrink-0" />
+                </span>
+              ))}
+            </span>
+          ))}
+        </span>
       </Link>
       <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-3 [&_button:focus-visible]:outline-header-foreground [&_a:focus-visible]:outline-header-foreground md:flex md:h-[4.5rem] md:justify-between md:gap-4 md:px-8">
         <div className="col-start-1 row-start-1 md:hidden">

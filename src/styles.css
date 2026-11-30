@@ -164,6 +164,18 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+.sale-marquee-track {
+  animation: sale-marquee-scroll 14s linear infinite;
+}
+
+.sale-marquee:is(:hover, :focus-visible) .sale-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes sale-marquee-scroll {
+  to { transform: translateX(-50%); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
