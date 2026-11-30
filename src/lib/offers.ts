@@ -10,6 +10,9 @@ export const COLLECTION_SLUGS: readonly string[] = [
   "ocean-veil",
 ];
 
+export const SAMPLE_SIZE = "3 ml";
+export const SAMPLE_REGULAR_PRICE = 50000;
+
 export function isBundleSize(size: string) {
   return size === "30 ml" || size === "10 ml";
 }
@@ -17,7 +20,7 @@ export function isBundleSize(size: string) {
 export function acceptsComboVariant(type: ComboType, size: string, slug: string) {
   if (type === "box") return size === "30 ml" && COLLECTION_SLUGS.includes(slug);
   if (type === "trial") return size === "10 ml" && COLLECTION_SLUGS.includes(slug);
-  return !isBundleSize(size);
+  return !isBundleSize(size) && size !== SAMPLE_SIZE;
 }
 
 export const COMBOS: Record<ComboType, { title: string; count: number; blurb: string }> = {

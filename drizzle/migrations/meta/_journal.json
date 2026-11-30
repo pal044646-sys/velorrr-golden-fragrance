@@ -50,6 +50,13 @@
       "when": 1795968600000,
       "tag": "0006_fragrance_set_stock",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796030400000,
+      "tag": "0007_sample_pouches",
+      "breakpoints": true
     }
   ]
 }

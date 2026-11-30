@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { isBundleSize } from "./offers";
+import { isBundleSize, SAMPLE_SIZE } from "./offers";
 import type { Database } from "@/integrations/supabase/types";
 
 export type Product = Database["public"]["Tables"]["products"]["Row"];
@@ -36,7 +36,7 @@ export const getProduct = createServerFn({ method: "GET" })
     if (!p) return null;
     return {
       ...p,
-      product_variants: p.product_variants.filter((v) => !isBundleSize(v.size_label)).sort((a, b) => a.sort_order - b.sort_order),
+      product_variants: p.product_variants.filter((v) => !isBundleSize(v.size_label) && v.size_label !== SAMPLE_SIZE).sort((a, b) => a.sort_order - b.sort_order),
     } as ProductWithVariants;
   });
 
