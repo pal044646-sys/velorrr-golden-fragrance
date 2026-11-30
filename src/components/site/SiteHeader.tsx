@@ -3,7 +3,7 @@ import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { Menu, Search, ShoppingBag, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useCart } from "@/lib/cart";
-import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
 const CHRISTMAS = Date.parse("2026-12-25T00:00:00+05:30");
 const SECONDS_PER_DAY = 24 * 60 * 60;
@@ -84,34 +84,38 @@ export function SiteHeader() {
   return (
     <header className={`sticky top-0 z-40 border-b text-foreground ${headerSurface}`}>
       {isHome && <ChristmasCountdown />}
-      <div className={`mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 md:px-8 ${isHome ? "max-md:grid max-md:grid-cols-[1fr_auto_1fr] max-md:gap-0 max-md:px-3" : ""}`}>
-        <Link
-          to="/"
-          aria-label="ITTRAFA home"
-          className={`shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring ${isHome ? "max-md:col-start-2 max-md:row-start-1 max-md:justify-self-center" : ""}`}
-        >
-          <Logo className="text-2xl md:text-3xl" />
-        </Link>
-        <div className={`flex items-center gap-3 md:hidden ${isHome ? "max-md:col-start-1 max-md:row-start-1" : ""}`}>
+      <div className="mx-auto grid h-20 max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-3 md:flex md:justify-between md:gap-4 md:px-8">
+        <div className="col-start-1 row-start-1 md:hidden">
           <Sheet>
-            <SheetTrigger aria-label="Open menu" className={isHome ? "max-md:grid max-md:size-11 max-md:place-items-center" : "p-2"}>
+            <SheetTrigger aria-label="Open menu" className="grid size-11 place-items-center">
               <Menu className="h-5 w-5" />
             </SheetTrigger>
             <SheetContent side="left" className="bg-background">
               <SheetTitle className="sr-only">Menu</SheetTitle>
               <nav className="mt-10 flex flex-col gap-6 px-2">
                 {NAV.map((n) => (
-                  <Link key={n.to} to={n.to} className="font-display text-2xl font-bold text-foreground hover:text-highlight">
-                    {n.label}
-                  </Link>
+                  <SheetClose key={n.to} asChild>
+                    <Link to={n.to} className="font-display text-2xl font-bold text-foreground hover:text-highlight">
+                      {n.label}
+                    </Link>
+                  </SheetClose>
                 ))}
-                <Link to="/order-status" className="text-sm font-bold text-muted-foreground hover:text-highlight">
-                  Track your order
-                </Link>
+                <SheetClose asChild>
+                  <Link to="/order-status" className="text-sm font-bold text-muted-foreground hover:text-highlight">
+                    Track your order
+                  </Link>
+                </SheetClose>
               </nav>
             </SheetContent>
           </Sheet>
         </div>
+        <Link
+          to="/"
+          aria-label="ITTRAFA home"
+          className="col-start-2 row-start-1 shrink-0 justify-self-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+        >
+          <Logo className="text-2xl md:text-3xl" />
+        </Link>
 
         <nav className="hidden items-center gap-10 md:flex">
           {NAV.map((n) => (
@@ -126,11 +130,11 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className={`ml-auto flex items-center gap-1 ${isHome ? "max-md:col-start-3 max-md:row-start-1 max-md:gap-0" : ""}`}>
-          <button aria-label="Search" onClick={() => setSearchOpen((s) => !s)} className={`p-2 hover:opacity-75 ${isHome ? "max-md:grid max-md:size-11 max-md:place-items-center" : ""}`}>
+        <div className="col-start-3 row-start-1 ml-auto flex items-center md:gap-1">
+          <button aria-label="Search" onClick={() => setSearchOpen((s) => !s)} className="p-2 hover:opacity-75 max-md:grid max-md:size-11 max-md:place-items-center">
             {searchOpen ? <X className="h-5 w-5" /> : <Search className="h-5 w-5" />}
           </button>
-          <button aria-label={`Open cart, ${count} items`} onClick={() => setOpen(true)} className={`relative p-2 hover:opacity-75 ${isHome ? "max-md:grid max-md:size-11 max-md:place-items-center" : ""}`}>
+          <button aria-label={`Open cart, ${count} items`} onClick={() => setOpen(true)} className="relative p-2 hover:opacity-75 max-md:grid max-md:size-11 max-md:place-items-center">
             <ShoppingBag className="h-5 w-5" />
             {count > 0 && (
               <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground">
