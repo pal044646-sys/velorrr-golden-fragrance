@@ -202,7 +202,7 @@ export function CartDrawer() {
                   <ul
                     tabIndex={0}
                     aria-label="Swipe to browse 30 ml perfume offers"
-                    className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-3"
+                    className="flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-3"
                   >
                     {cartOffers.map(({ product, variant }) => {
                       const bundled = lines.reduce(
@@ -217,7 +217,7 @@ export function CartDrawer() {
                       return (
                         <li
                           key={variant.id}
-                          className="flex w-40 shrink-0 snap-start flex-col overflow-hidden rounded-sm border border-border bg-background"
+                          className="flex w-2/5 max-w-40 shrink-0 snap-start flex-col overflow-hidden rounded-sm border border-border bg-background"
                         >
                           <div className="relative bg-media">
                             <img
@@ -236,7 +236,7 @@ export function CartDrawer() {
                               </span>
                             )}
                           </div>
-                          <div className="flex flex-1 flex-col gap-2 p-3">
+                          <div className="flex flex-1 flex-col gap-2 p-2.5 sm:p-3">
                             <div>
                               <p className="text-sm font-bold">{product.name}</p>
                               <p className="text-xs text-muted-foreground">
@@ -248,7 +248,7 @@ export function CartDrawer() {
                             </strong>
                             <Button
                               size="sm"
-                              className="w-full bg-price-strip text-price-foreground hover:bg-price-strip/90"
+                              className="w-full bg-price-strip px-2 text-price-foreground hover:bg-price-strip/90 sm:px-3"
                               aria-label={`Add ${product.name} 30 ml perfume`}
                               disabled={!offerActive || inCart >= limit}
                               onClick={() =>
