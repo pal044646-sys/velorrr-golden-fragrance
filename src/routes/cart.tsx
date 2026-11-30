@@ -127,7 +127,7 @@ function CartPage() {
           <div className="flex justify-between"><dt>Subtotal</dt><dd>{formatINR(totals.subtotal)}</dd></div>
           <div className="flex justify-between"><dt>Shipping</dt><dd>{formatINR(totals.shipping)}</dd></div>
           <div className="flex justify-between"><dt>Taxes</dt><dd>{formatINR(totals.tax)}</dd></div>
-          <div className="flex justify-between border-t border-border pt-2 text-base text-gold"><dt>Total</dt><dd>{formatINR(totals.total)}</dd></div>
+          <div className="flex justify-between border-t border-border pt-2 text-base text-highlight"><dt>Total</dt><dd>{formatINR(totals.total)}</dd></div>
         </dl>
       </aside>
     </div>

@@ -19,12 +19,12 @@ export function Prose({ children }: { children: ReactNode }) {
 }
 
 export function Placeholder({ children }: { children: ReactNode }) {
-  return <span className="border border-dashed border-gold/50 bg-gold-soft px-1.5 py-0.5 text-gold">{children}</span>;
+  return <span className="border border-dashed border-highlight/50 bg-highlight-soft px-1.5 py-0.5 text-highlight">{children}</span>;
 }
 
 export function DraftNotice() {
   return (
-    <p className="border border-dashed border-gold/40 bg-gold-soft px-4 py-3 text-sm text-gold">
+    <p className="border border-dashed border-highlight/40 bg-highlight-soft px-4 py-3 text-sm text-highlight">
       Draft policy: highlighted items are placeholders. Replace them with your real business terms before launch.
     </p>
   );

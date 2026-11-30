@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { computeTotals } from "./pricing";
-import { COMBOS, comboPrice } from "./offers";
+import { COMBOS, COMBO_TYPES, acceptsComboVariant, comboPrice, isBundleSize } from "./offers";
 
 const checkoutSchema = z
   .object({
@@ -22,7 +22,7 @@ const checkoutSchema = z
     combos: z
       .array(
         z.object({
-          type: z.enum(["one", "two", "five"]),
+          type: z.enum(COMBO_TYPES),
           variantIds: z.array(z.string().uuid()).min(1).max(5),
           quantity: z.number().int().min(1).max(10),
         }),
@@ -44,7 +44,7 @@ export const createCheckout = createServerFn({ method: "POST" })
     const ids = [...data.items.map((i) => i.variantId), ...data.combos.flatMap((c) => c.variantIds)];
     const { data: variants, error } = await supabaseAdmin
       .from("product_variants")
-      .select("id, product_id, size_label, price_paise, stock, products!inner(name, active)")
+      .select("id, product_id, size_label, price_paise, stock, products!inner(name, active, slug)")
       .in("id", ids);
     if (error) throw new Error(error.message);
 
@@ -63,6 +63,9 @@ export const createCheckout = createServerFn({ method: "POST" })
     }
 
     type V = NonNullable<typeof variants>[number];
+    if (data.items.some((item) => variants?.some((v) => v.id === item.variantId && isBundleSize(v.size_label)))) {
+      return { ok: false as const, error: "Sample and combo bottles are sold only in their sets." };
+    }
     const lines: { v: V; quantity: number; unit: number; label?: string }[] = data.items.map((i) => {
       const v = variants!.find((x) => x.id === i.variantId)!;
       return { v, quantity: i.quantity, unit: v.price_paise };
@@ -71,6 +74,9 @@ export const createCheckout = createServerFn({ method: "POST" })
       const vs = c.variantIds.map((id) => variants!.find((x) => x.id === id)!);
       if (new Set(vs.map((v) => v.product_id)).size !== vs.length)
         return { ok: false as const, error: "Each fragrance in a combo must be different." };
+      if (!vs.every((v) => acceptsComboVariant(c.type, v.size_label, v.products.slug))) {
+        return { ok: false as const, error: "That combo contains an ineligible fragrance or bottle size." };
+      }
       const price = comboPrice(c.type, vs.map((v) => v.price_paise));
       if (price === null) return { ok: false as const, error: "That combo selection isn't valid." };
       // Split the combo price across its bottles so line items add up exactly.

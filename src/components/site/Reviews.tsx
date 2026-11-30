@@ -53,23 +53,23 @@ export function Reviews() {
   };
 
   const avg = (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1);
-  const input = "w-full border border-input bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-gold focus:outline-none";
+  const input = "w-full border border-input bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-highlight focus:outline-none";
 
   return (
     <section className="mt-16 text-left">
       <div className="mb-6 text-center">
         <p className="eyebrow mb-3">Loved by our customers</p>
         <h2 className="font-display text-3xl md:text-5xl">What they say</h2>
-        <p className="mt-2 text-gold">★★★★★ <span className="text-sm text-muted-foreground">{avg} from {reviews.length} reviews</span></p>
+        <p className="mt-2 text-highlight">★★★★★ <span className="text-sm text-muted-foreground">{avg} from {reviews.length} reviews</span></p>
       </div>
 
       <div className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-4 [scrollbar-width:none] md:mx-0 md:px-0">
         {reviews.map((r) => (
           <figure key={r.id} className="w-[72%] shrink-0 snap-start border border-border bg-card p-4 sm:w-64">
-            <p className="text-sm text-gold" aria-label={`${r.rating} out of 5 stars`}>{stars(r.rating)}</p>
+            <p className="text-sm text-highlight" aria-label={`${r.rating} out of 5 stars`}>{stars(r.rating)}</p>
             <blockquote className="mt-2 line-clamp-4 text-[13px] leading-relaxed text-foreground/85">“{r.text}”</blockquote>
             <figcaption className="mt-3 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-              {r.name}{r.city ? ` · ${r.city}` : ""}{r.product && <> · <span className="text-gold">{r.product}</span></>}
+              {r.name}{r.city ? ` · ${r.city}` : ""}{r.product && <> · <span className="text-highlight">{r.product}</span></>}
             </figcaption>
           </figure>
         ))}
@@ -77,13 +77,13 @@ export function Reviews() {
 
       <div className="mt-4 text-center">
         {!open ? (
-          <button onClick={() => setOpen(true)} className="border border-gold px-6 py-3 text-[11px] uppercase tracking-[0.25em] text-gold hover:bg-primary hover:text-primary-foreground">
+          <button onClick={() => setOpen(true)} className="border border-highlight px-6 py-3 text-[11px] uppercase tracking-[0.25em] text-highlight hover:bg-primary hover:text-primary-foreground">
             Write a review
           </button>
         ) : (
           <form onSubmit={submit} className="mx-auto max-w-md space-y-3 border border-border bg-card p-5 text-left">
             <p className="font-display text-2xl">Share your experience</p>
-            <div className="flex gap-1 text-2xl text-gold" role="radiogroup" aria-label="Rating">
+            <div className="flex gap-1 text-2xl text-highlight" role="radiogroup" aria-label="Rating">
               {[1, 2, 3, 4, 5].map((n) => (
                 <button type="button" key={n} aria-label={`${n} stars`} onClick={() => setRating(n)}>{n <= rating ? "★" : "☆"}</button>
               ))}
@@ -96,7 +96,7 @@ export function Reviews() {
             </select>
             <textarea name="text" required minLength={5} maxLength={600} rows={4} placeholder="Your review" className={input} />
             <div className="flex gap-2">
-              <button disabled={busy} className="flex-1 bg-gold-gradient py-3 text-[11px] uppercase tracking-[0.25em] text-primary-foreground disabled:opacity-60">
+              <button disabled={busy} className="flex-1 bg-primary py-3 text-[11px] uppercase tracking-[0.25em] text-primary-foreground disabled:opacity-60">
                 {busy ? "Posting…" : "Post review"}
               </button>
               <button type="button" onClick={() => setOpen(false)} className="border border-border px-4 text-xs text-muted-foreground">Cancel</button>

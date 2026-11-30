@@ -42,7 +42,7 @@ function OrderStatus() {
       {order && (
         <div className="mx-auto mt-10 max-w-md space-y-3 border border-border bg-card p-6 text-sm">
           <p className="font-display text-2xl">{order.order_number}</p>
-          <p>Payment: <span className="text-gold">{order.status}</span> · Delivery: <span className="text-gold">{order.fulfilment_status}</span></p>
+          <p>Payment: <span className="text-highlight">{order.status}</span> · Delivery: <span className="text-highlight">{order.fulfilment_status}</span></p>
           {order.order_items.map((i, k) => <p key={k}>{i.quantity} × {i.product_name} ({i.size_label}) — {formatINR(i.unit_price_paise * i.quantity)}</p>)}
           <p className="border-t border-border pt-3">Total: {formatINR(order.total_paise)}</p>
           <p className="text-muted-foreground">{order.full_name}, {order.address_line1} {order.address_line2}, {order.city}, {order.state} {order.pincode}</p>

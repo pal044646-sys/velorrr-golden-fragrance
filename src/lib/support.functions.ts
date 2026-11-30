@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { isBundleSize } from "./offers";
 
 const visitor = z.string().regex(/^[a-f0-9]{48}$/);
 const HANDOFF = "[[HANDOFF]]";
@@ -96,7 +97,10 @@ export const sendSupportMessage = createServerFn({ method: "POST" })
 If you are not sure, the answer isn't in the data, or the shopper wants a person, reply briefly that you'll pass this to the team and end your reply with exactly ${HANDOFF}.
 ${HELP_DOCS}
 # Catalog (prices in paise; divide by 100 for ₹)
-${JSON.stringify(products ?? [])}
+${JSON.stringify((products ?? []).map((p) => ({
+  ...p,
+  product_variants: p.product_variants.filter((v) => !isBundleSize(v.size_label)),
+})))}
 # Shipping/tax settings (paise)
 ${JSON.stringify(settings ?? {})}
 # Order

@@ -14,7 +14,7 @@ export const Route = createFileRoute("/support/$threadId")({ ssr: false, compone
 } });
 
 type Msg = { id: string; role: string; content: string };
-const field = "w-full border border-input bg-background px-3 py-2 text-sm focus:border-gold focus:outline-none";
+const field = "w-full border border-input bg-background px-3 py-2 text-sm focus:border-highlight focus:outline-none";
 
 function ChatWindow({ threadId }: { threadId: string }) {
   const qc = useQueryClient();
@@ -69,13 +69,13 @@ function ChatWindow({ threadId }: { threadId: string }) {
     <section className="flex min-h-[70svh] flex-col border border-border bg-card">
       <header className="flex items-center justify-between border-b border-border px-4 py-3">
         <div className="flex items-center gap-3">
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-gold-gradient font-display text-lg text-primary-foreground">V</span>
+          <span className="grid h-9 w-9 place-items-center rounded-full bg-primary font-display text-lg text-primary-foreground">I</span>
           <div>
             <p className="font-display text-xl leading-none">Ittrafa Concierge</p>
             <p className="text-[11px] text-muted-foreground">{status === "handed_off" ? "Passed to our team — we'll email you" : "Answers from our help guide & your order"}</p>
           </div>
         </div>
-        <button onClick={() => setShowHuman(true)} className="flex items-center gap-1 text-[11px] uppercase tracking-[0.15em] text-gold"><UserRound className="h-4 w-4" />Person</button>
+        <button onClick={() => setShowHuman(true)} className="flex items-center gap-1 text-[11px] uppercase tracking-[0.15em] text-highlight"><UserRound className="h-4 w-4" />Person</button>
       </header>
 
       <div className="flex-1 space-y-4 overflow-y-auto p-4">
@@ -89,11 +89,11 @@ function ChatWindow({ threadId }: { threadId: string }) {
         )}
         {busy && <p className="animate-pulse text-sm text-muted-foreground">Concierge is typing…</p>}
         {showHuman && status !== "handed_off" && (
-          <form onSubmit={handOver} className="max-w-sm space-y-2 border border-gold/50 bg-background p-3">
+          <form onSubmit={handOver} className="max-w-sm space-y-2 border border-highlight/50 bg-background p-3">
             <p className="text-sm">Leave your email and a person from our team will reply.</p>
             <input name="email" type="email" required placeholder="Your email" className={field} />
             <input name="note" maxLength={500} placeholder="Anything to add? (optional)" className={field} />
-            <button className="w-full bg-gold-gradient py-2 text-[11px] uppercase tracking-[0.2em] text-primary-foreground">Send to team</button>
+            <button className="w-full bg-primary py-2 text-[11px] uppercase tracking-[0.2em] text-primary-foreground">Send to team</button>
           </form>
         )}
         <div ref={end} />
@@ -104,7 +104,7 @@ function ChatWindow({ threadId }: { threadId: string }) {
           <input id="on" placeholder="Order number" className={`${field} flex-1`} defaultValue={order?.number} />
           <input id="oc" placeholder="Access code" className={`${field} flex-1`} defaultValue={order?.code} />
           <button
-            className="border border-gold px-3 text-xs text-gold"
+            className="border border-highlight px-3 text-xs text-highlight"
             onClick={() => {
               const n = (document.getElementById("on") as HTMLInputElement).value.trim();
               const c = (document.getElementById("oc") as HTMLInputElement).value.trim();
@@ -115,14 +115,14 @@ function ChatWindow({ threadId }: { threadId: string }) {
         </div>
       )}
       <form onSubmit={send} className="flex items-end gap-2 border-t border-border p-3">
-        <button type="button" onClick={() => setShowOrder((v) => !v)} aria-label="Link order" className={`p-2 ${order ? "text-gold" : "text-muted-foreground"}`}><Link2 className="h-5 w-5" /></button>
+        <button type="button" onClick={() => setShowOrder((v) => !v)} aria-label="Link order" className={`p-2 ${order ? "text-highlight" : "text-muted-foreground"}`}><Link2 className="h-5 w-5" /></button>
         <textarea
           ref={box} value={text} rows={1} maxLength={1000} placeholder="Ask the concierge…"
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(); } }}
           className={`${field} max-h-32 resize-none`}
         />
-        <button disabled={busy || !text.trim()} aria-label="Send" className="grid h-9 w-9 shrink-0 place-items-center bg-gold-gradient text-primary-foreground disabled:opacity-50"><ArrowUp className="h-4 w-4" /></button>
+        <button disabled={busy || !text.trim()} aria-label="Send" className="grid h-9 w-9 shrink-0 place-items-center bg-primary text-primary-foreground disabled:opacity-50"><ArrowUp className="h-4 w-4" /></button>
       </form>
     </section>
   );

@@ -77,7 +77,7 @@ function ProductPage() {
       }} />
       <div className="mt-3 flex gap-3">
           {images.map((src, i) => (
-            <button key={i} onClick={() => setImg(i)} aria-label={`Show image ${i + 1}`} className={`h-20 w-16 border ${i === img ? "border-gold" : "border-border"}`}>
+            <button key={i} onClick={() => setImg(i)} aria-label={`Show image ${i + 1}`} className={`h-20 w-16 border ${i === img ? "border-highlight" : "border-border"}`}>
               <img src={src} alt="" className="h-full w-full object-cover" loading="lazy" />
             </button>
           ))}
@@ -86,13 +86,13 @@ function ProductPage() {
       <div className="space-y-6">
         <p className="eyebrow">{p.family}</p>
         <h1 className="font-display text-5xl">{p.name}</h1>
-        <p className="text-2xl text-gold">{v ? formatINR(v.price_paise) : "—"}</p>
+        <p className="text-2xl text-highlight">{v ? formatINR(v.price_paise) : "—"}</p>
         <p className="text-foreground/80">{p.description.includes("[Placeholder description:") ? p.short_description : p.description || p.short_description}</p>
         <div>
           <p className="mb-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">Size</p>
           <div className="flex gap-3">
             {p.product_variants.map((x) => (
-              <button key={x.id} onClick={() => { setVid(x.id); setQty(1); }} className={`border px-4 py-2 text-sm ${x.id === vid ? "border-gold text-gold" : "border-border"}`}>
+              <button key={x.id} onClick={() => { setVid(x.id); setQty(1); }} className={`border px-4 py-2 text-sm ${x.id === vid ? "border-highlight text-highlight" : "border-border"}`}>
                 {x.size_label}
               </button>
             ))}
@@ -110,14 +110,14 @@ function ProductPage() {
           <div><dt className="eyebrow">Base</dt><dd className="mt-1">{p.base_notes}</dd></div>
         </dl>
         <ul className="space-y-2 text-sm text-foreground/80">
-          <li><span className="text-gold">Occasion:</span> {p.occasion}</li>
-          <li><span className="text-gold">Character:</span> {p.character}</li>
-          {p.concentration && <li><span className="text-gold">Concentration:</span> {p.concentration}</li>}
-          {p.performance && <li><span className="text-gold">Performance:</span> {p.performance}</li>}
-          {p.ingredients && <li><span className="text-gold">Ingredients:</span> {p.ingredients}</li>}
-          {p.usage && <li><span className="text-gold">How to use:</span> {p.usage}</li>}
-          {p.safety && <li><span className="text-gold">Safety:</span> {p.safety}</li>}
-          <li><span className="text-gold">Delivery:</span> Shipping charges are shown in your bag. See our <Link to="/shipping-policy" className="underline">shipping policy</Link> and <Link to="/returns" className="underline">returns policy</Link>.</li>
+          <li><span className="text-highlight">Occasion:</span> {p.occasion}</li>
+          <li><span className="text-highlight">Character:</span> {p.character}</li>
+          {p.concentration && <li><span className="text-highlight">Concentration:</span> {p.concentration}</li>}
+          {p.performance && <li><span className="text-highlight">Performance:</span> {p.performance}</li>}
+          {p.ingredients && <li><span className="text-highlight">Ingredients:</span> {p.ingredients}</li>}
+          {p.usage && <li><span className="text-highlight">How to use:</span> {p.usage}</li>}
+          {p.safety && <li><span className="text-highlight">Safety:</span> {p.safety}</li>}
+          <li><span className="text-highlight">Delivery:</span> Shipping charges are shown in your bag. See our <Link to="/shipping-policy" className="underline">shipping policy</Link> and <Link to="/returns" className="underline">returns policy</Link>.</li>
         </ul>
       </div>
     </div>

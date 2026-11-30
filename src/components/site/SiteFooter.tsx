@@ -11,36 +11,36 @@ export function SiteFooter() {
     <footer className="mt-24 border-t border-border bg-card">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-4 md:px-8">
         <div className="space-y-4">
-          <Logo className="h-16" />
+          <Logo />
           <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">Leave a lasting impression.</p>
         </div>
         <div>
           <p className="eyebrow mb-4">Shop</p>
           <ul className="space-y-2 text-sm text-foreground/80">
-            <li><Link to="/shop" className="hover:text-gold">All fragrances</Link></li>
-            <li><Link to="/order-status" className="hover:text-gold">Order status</Link></li>
-            <li><Link to="/faq" className="hover:text-gold">FAQs</Link></li>
+            <li><Link to="/shop" className="hover:text-highlight">All fragrances</Link></li>
+            <li><Link to="/order-status" className="hover:text-highlight">Order status</Link></li>
+            <li><Link to="/faq" className="hover:text-highlight">FAQs</Link></li>
           </ul>
         </div>
         <div>
           <p className="eyebrow mb-4">Policies</p>
           <ul className="space-y-2 text-sm text-foreground/80">
-            <li><Link to="/shipping-policy" className="hover:text-gold">Shipping policy</Link></li>
-            <li><Link to="/returns" className="hover:text-gold">Returns & refunds</Link></li>
-            <li><Link to="/privacy" className="hover:text-gold">Privacy policy</Link></li>
-            <li><Link to="/terms" className="hover:text-gold">Terms & conditions</Link></li>
+            <li><Link to="/shipping-policy" className="hover:text-highlight">Shipping policy</Link></li>
+            <li><Link to="/returns" className="hover:text-highlight">Returns & refunds</Link></li>
+            <li><Link to="/privacy" className="hover:text-highlight">Privacy policy</Link></li>
+            <li><Link to="/terms" className="hover:text-highlight">Terms & conditions</Link></li>
           </ul>
         </div>
         <div>
           <p className="eyebrow mb-4">Contact</p>
           <ul className="space-y-2 text-sm text-foreground/80">
-            <li><Link to="/support" className="hover:text-gold">Contact support</Link></li>
+            <li><Link to="/support" className="hover:text-highlight">Contact support</Link></li>
             {s?.support_email && <li>{s.support_email}</li>}
             {s?.phone && <li>{s.phone}</li>}
             {s?.address && <li className="text-muted-foreground">{s.address}</li>}
             <li className="flex gap-4 pt-2">
-              {s?.instagram_url && <a href={s.instagram_url} target="_blank" rel="noreferrer" className="hover:text-gold">Instagram</a>}
-              {s?.facebook_url && <a href={s.facebook_url} target="_blank" rel="noreferrer" className="hover:text-gold">Facebook</a>}
+              {s?.instagram_url && <a href={s.instagram_url} target="_blank" rel="noreferrer" className="hover:text-highlight">Instagram</a>}
+              {s?.facebook_url && <a href={s.facebook_url} target="_blank" rel="noreferrer" className="hover:text-highlight">Facebook</a>}
             </li>
           </ul>
         </div>

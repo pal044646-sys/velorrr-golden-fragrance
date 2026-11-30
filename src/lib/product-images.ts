@@ -23,7 +23,8 @@ export function resolveImage(ref: string | null | undefined): string {
   return ref;
 }
 
-export function productGallery(p: { image_url: string; gallery: string[] }) {
-  const extra = p.gallery?.length ? p.gallery : ["asset:packaging"];
+export function productGallery(p: { slug: string; image_url: string; gallery: string[] }) {
+  const defaultGallery = p.slug === "royal-oud" ? ["asset:packaging"] : [];
+  const extra = p.gallery?.length ? p.gallery : defaultGallery;
   return [p.image_url, ...extra].map(resolveImage);
 }

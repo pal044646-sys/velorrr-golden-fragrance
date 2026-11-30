@@ -1,13 +1,7 @@
-import logo from "@/assets/ittrafa-logo.jpg";
-
-export function Logo({ className = "h-14" }: { className?: string }) {
+export function Logo({ className = "" }: { className?: string }) {
   return (
-    <img
-      src={logo}
-      alt="Ittrafa"
-      width={384}
-      height={256}
-      className={`${className} w-auto rounded-sm object-contain`}
-    />
+    <span className={`inline-flex items-center font-display text-3xl leading-none font-semibold tracking-[0.13em] text-highlight ${className}`}>
+      ITTRAFA
+    </span>
   );
 }

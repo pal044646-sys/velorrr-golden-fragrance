@@ -1,18 +1,52 @@
-// Combo offers. Prices in paise. Shown only on the /offers page.
-export type ComboType = "one" | "two" | "five";
+// Combo offers. Prices are in paise.
+export const COMBO_TYPES = ["one", "two", "five", "box", "trial"] as const;
+export type ComboType = (typeof COMBO_TYPES)[number];
+
+export const COLLECTION_SLUGS: readonly string[] = [
+  "royal-oud",
+  "velvet-rose",
+  "midnight-noir",
+  "golden-aura",
+  "ocean-veil",
+];
+
+export function isBundleSize(size: string) {
+  return size === "30 ml" || size === "10 ml";
+}
+
+export function acceptsComboVariant(type: ComboType, size: string, slug: string) {
+  if (type === "box") return size === "30 ml" && COLLECTION_SLUGS.includes(slug);
+  if (type === "trial") return size === "10 ml" && COLLECTION_SLUGS.includes(slug);
+  return !isBundleSize(size);
+}
 
 export const COMBOS: Record<ComboType, { title: string; count: number; blurb: string }> = {
   one: { title: "Single Signature", count: 1, blurb: "Any one fragrance for ₹799" },
   two: { title: "The Duo", count: 2, blurb: "Any two fragrances for ₹1,499" },
-  five: { title: "The Full Collection", count: 5, blurb: "All five fragrances — pay for four, one is free" },
+  box: { title: "30 ml Combo Box", count: 3, blurb: "Choose three 30 ml fragrances" },
+  trial: {
+    title: "10 ml Trial Pack",
+    count: 5,
+    blurb: "All five fragrances in pencil-shaped 10 ml bottles",
+  },
+  five: {
+    title: "The Full Collection",
+    count: 5,
+    blurb: "All five fragrances — pay for four, one is free",
+  },
 };
 
-const FIXED: Partial<Record<ComboType, number>> = { one: 79900, two: 149900 };
+export const FIXED_COMBO_PRICES: Partial<Record<ComboType, number>> = {
+  one: 79900,
+  two: 149900,
+  box: 90000,
+  trial: 59900,
+};
 
 /** Combo price from the regular prices of the chosen variants. Returns null if the selection is invalid. */
 export function comboPrice(type: ComboType, prices: number[]): number | null {
   if (prices.length !== COMBOS[type].count) return null;
-  const fixed = FIXED[type];
+  const fixed = FIXED_COMBO_PRICES[type];
   if (fixed !== undefined) return fixed;
   const sum = prices.reduce((a, b) => a + b, 0);
   return sum - Math.min(...prices);

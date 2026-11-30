@@ -29,7 +29,7 @@ function NotFoundComponent() {
         <p className="eyebrow">404</p>
         <h1 className="mt-4 font-display text-5xl text-foreground">Page not found</h1>
         <p className="mt-3 text-sm text-muted-foreground">The page you're looking for doesn't exist or has been moved.</p>
-        <Link to="/" className="mt-8 inline-flex border border-gold px-6 py-3 text-xs uppercase tracking-[0.25em] text-gold hover:bg-primary hover:text-primary-foreground">
+        <Link to="/" className="mt-8 inline-flex border border-highlight px-6 py-3 text-xs uppercase tracking-[0.25em] text-highlight hover:bg-primary hover:text-primary-foreground">
           Go home
         </Link>
       </div>
@@ -74,6 +74,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       meta: [
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { name: "theme-color", content: "#891832" },
         { title: "Ittrafa — Luxury Perfumes" },
         { name: "description", content: "Ittrafa luxury perfumes. Leave a lasting impression." },
         { property: "og:type", content: "website" },

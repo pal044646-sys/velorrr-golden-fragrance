@@ -31,12 +31,11 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
-  --color-gold: var(--gold);
-  --color-gold-soft: var(--gold-soft);
+  --color-highlight: var(--highlight);
+  --color-highlight-soft: var(--highlight-soft);
   --color-buy: var(--buy);
   --color-buy-foreground: var(--buy-foreground);
-  --color-ivory: var(--ivory);
-  --color-ink: var(--ink);
+  --color-media: var(--media);
   --color-success: var(--success);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -53,43 +52,41 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* White gallery palette with ink typography and antique gold accents. */
+/* Red storefront surfaces and white highlights. */
 :root {
+  color-scheme: dark;
   --radius: 0.125rem;
-  --ink: oklch(0.14 0.005 70);
-  --ivory: oklch(0.96 0.015 85);
-  --gold: oklch(0.48 0.09 80);
-  --gold-soft: oklch(0.76 0.12 80 / 10%);
-  --gradient-gold: linear-gradient(120deg, oklch(0.68 0.11 72), oklch(0.85 0.11 88), oklch(0.7 0.12 75));
-  /* Purchase CTA colour: deep wine, distinct from the gold identity. */
-  --buy: oklch(0.37 0.13 15);
-  --buy-foreground: oklch(0.98 0.01 80);
-  --shadow-gold: 0 20px 50px -25px oklch(0.76 0.12 80 / 45%);
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.22 0.005 70);
-  --card: oklch(0.985 0 0);
-  --card-foreground: oklch(0.22 0.005 70);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.005 70);
-  --primary: oklch(0.48 0.09 80);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.96 0.003 80);
-  --secondary-foreground: oklch(0.22 0.005 70);
-  --muted: oklch(0.96 0.003 80);
-  --muted-foreground: oklch(0.48 0.008 80);
-  --accent: oklch(0.95 0.014 80);
-  --accent-foreground: oklch(0.22 0.005 70);
-  --destructive: oklch(0.53 0.19 25);
-  --destructive-foreground: oklch(0.98 0 0);
-  --success: oklch(0.45 0.12 150);
-  --border: oklch(0.86 0.013 80);
-  --input: oklch(0.72 0.018 80);
-  --ring: oklch(0.48 0.09 80);
-  --chart-1: oklch(0.76 0.12 80);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
+  --brand-red: #891832;
+  --highlight: #fff;
+  --highlight-soft: rgb(255 255 255 / 10%);
+  --media: #430817;
+  --background: var(--brand-red);
+  --foreground: var(--highlight);
+  --card: #731126;
+  --card-foreground: var(--foreground);
+  --popover: #621021;
+  --popover-foreground: var(--foreground);
+  --primary: var(--highlight);
+  --primary-foreground: var(--media);
+  --buy: var(--primary);
+  --buy-foreground: var(--primary-foreground);
+  --secondary: #a32d48;
+  --secondary-foreground: var(--foreground);
+  --muted: #76182c;
+  --muted-foreground: #f6d6df;
+  --accent: #a32d48;
+  --accent-foreground: var(--foreground);
+  --destructive: #ffb9c9;
+  --destructive-foreground: var(--media);
+  --success: #bcf2cf;
+  --border: #b85870;
+  --input: #e09aaa;
+  --ring: var(--highlight);
+  --chart-1: #fff;
+  --chart-2: #ffb9c9;
+  --chart-3: #ef93a8;
+  --chart-4: #e37995;
+  --chart-5: #d86a88;
   --sidebar: var(--background);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
@@ -119,24 +116,9 @@
     letter-spacing: 0.01em;
   }
   :focus-visible {
-    outline: 2px solid var(--gold);
+    outline: 2px solid var(--highlight);
     outline-offset: 2px;
   }
-}
-
-@utility text-gold-gradient {
-  background: var(--gradient-gold);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-@utility bg-gold-gradient {
-  background: var(--gradient-gold);
-}
-
-@utility shadow-gold {
-  box-shadow: var(--shadow-gold);
 }
 
 @utility eyebrow {
@@ -144,7 +126,7 @@
   font-size: 0.7rem;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--highlight);
 }
 
 @utility fade-up {

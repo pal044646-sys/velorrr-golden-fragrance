@@ -24,10 +24,10 @@ The repository's `.env` contains Lovable's public Supabase configuration. Keep p
 | `SUPABASE_SERVICE_ROLE_KEY` | Worker secret for checkout, store settings, reviews, and support |
 | `RAZORPAY_KEY_ID` | Worker runtime checkout configuration |
 | `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | Worker secrets for payment and webhook verification |
-| `LOVABLE_API_KEY` | Worker secret for the AI concierge |
+| `AI` | Cloudflare Workers AI binding for the concierge, declared in `wrangler.jsonc` |
 | `LOVABLE_DB_MIGRATION_URL` | Operator or CI database connection for applying migrations |
 
-Use the same Supabase project for the browser and Worker. Apply the SQL migrations in `drizzle/migrations` to that database, using `npx drizzle-kit migrate` with `LOVABLE_DB_MIGRATION_URL` set in your shell. Verify the migration state before running against an existing database. Migration 0005 sets the Ittrafa store name and the `ITT-` prefix for new orders.
+Use the same Supabase project for the browser and Worker. Apply the SQL migrations in `drizzle/migrations` to that database, using `npx drizzle-kit migrate` with `LOVABLE_DB_MIGRATION_URL` set in your shell. Verify the migration state before running against an existing database. Migration 0005 sets the Ittrafa store name and the `ITT-` prefix for new orders. Migration 0006 adds 30 ml combo and 10 ml trial bottle variants with zero initial stock. Set the actual bottle counts per fragrance in Supabase before selling the sets. Their prices are set per box in `src/lib/offers.ts`.
 
 Configure the Razorpay webhook at `https://ittrafa.in/api/public/razorpay-webhook` for `payment.captured`, `order.paid`, and `payment.failed`. Set its signing secret on the Worker. Verify successful and failed payments, retries, stock updates, and delayed webhook delivery in test mode before enabling live payments.
 

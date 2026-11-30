@@ -8,11 +8,11 @@ import { Button } from "@/components/ui/button";
 export function QtyStepper({ value, max, onChange }: { value: number; max: number; onChange: (n: number) => void }) {
   return (
     <div className="inline-flex items-center border border-border">
-      <button aria-label="Decrease quantity" className="p-2 hover:text-gold disabled:opacity-40" disabled={value <= 1} onClick={() => onChange(value - 1)}>
+      <button aria-label="Decrease quantity" className="p-2 hover:text-highlight disabled:opacity-40" disabled={value <= 1} onClick={() => onChange(value - 1)}>
         <Minus className="h-3 w-3" />
       </button>
       <span className="w-8 text-center text-sm" aria-live="polite">{value}</span>
-      <button aria-label="Increase quantity" className="p-2 hover:text-gold disabled:opacity-40" disabled={value >= Math.min(max, 10)} onClick={() => onChange(value + 1)}>
+      <button aria-label="Increase quantity" className="p-2 hover:text-highlight disabled:opacity-40" disabled={value >= Math.min(max, 10)} onClick={() => onChange(value + 1)}>
         <Plus className="h-3 w-3" />
       </button>
     </div>

@@ -15,22 +15,22 @@ export function ProductCard({ product, priority = false }: { product: ProductWit
           loading={priority ? "eager" : "lazy"}
           className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
         />
-        <span className="absolute left-3 top-3 border border-gold/50 bg-background/70 px-2 py-1 text-[10px] uppercase tracking-[0.25em] text-gold backdrop-blur">
+        <span className="absolute left-3 top-3 border border-highlight/50 bg-background/70 px-2 py-1 text-[10px] uppercase tracking-[0.25em] text-highlight backdrop-blur">
           {product.family}
         </span>
       </Link>
       <div className="flex flex-1 flex-col gap-2 pt-5">
         <Link to="/product/$slug" params={{ slug: product.slug }}>
-          <h3 className="font-display text-2xl text-foreground transition-colors group-hover:text-gold">{product.name}</h3>
+          <h3 className="font-display text-2xl text-foreground transition-colors group-hover:text-highlight">{product.name}</h3>
         </Link>
         <p className="text-sm leading-relaxed text-muted-foreground">{product.short_description}</p>
         <p className="text-xs text-foreground/70">
-          <span className="text-gold">Wear it for</span> · {product.occasion}
+          <span className="text-highlight">Wear it for</span> · {product.occasion}
         </p>
         <Link
           to="/product/$slug"
           params={{ slug: product.slug }}
-          className="mt-3 inline-flex w-fit items-center border border-gold px-5 py-2.5 text-[11px] uppercase tracking-[0.25em] text-gold transition-colors hover:bg-primary hover:text-primary-foreground"
+          className="mt-3 inline-flex w-fit items-center border border-highlight px-5 py-2.5 text-[11px] uppercase tracking-[0.25em] text-highlight transition-colors hover:bg-primary hover:text-primary-foreground"
         >
           Explore fragrance
         </Link>

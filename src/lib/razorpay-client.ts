@@ -30,6 +30,7 @@ export async function openRazorpay(opts: {
   prefill: { name: string; email: string; contact: string };
 }): Promise<PaymentResult> {
   await loadScript();
+  const themeColor = getComputedStyle(document.documentElement).getPropertyValue("--brand-red").trim();
   return new Promise((resolve) => {
     let settled = false;
     const done = (r: PaymentResult) => {
@@ -46,7 +47,7 @@ export async function openRazorpay(opts: {
       name: "Ittrafa",
       description: `Order ${opts.orderNumber}`,
       prefill: opts.prefill,
-      theme: { color: "#C9A55C" },
+      theme: { color: themeColor },
       handler: (r: any) => done({ status: "success", ...r }),
       modal: { ondismiss: () => done({ status: "cancelled" }) },
     });

@@ -1,3 +1,4 @@
+import type { ComboType } from "./offers";
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 export type CartLine = {
@@ -10,7 +11,7 @@ export type CartLine = {
   quantity: number;
   stock: number;
   /** Set for combo-offer lines; variantId is then a synthetic key. */
-  combo?: { type: "one" | "two" | "five"; variantIds: string[] };
+  combo?: { type: ComboType; variantIds: string[] };
 };
 
 type CartCtx = {

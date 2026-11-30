@@ -43,6 +43,13 @@
       "when": 1795953600000,
       "tag": "0005_ittrafa_brand",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795968600000,
+      "tag": "0006_fragrance_set_stock",
+      "breakpoints": true
     }
   ]
 }

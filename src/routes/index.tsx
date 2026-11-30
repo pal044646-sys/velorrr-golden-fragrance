@@ -5,6 +5,7 @@ import mobileHero from "@/assets/ittrafa-christmas-mobile-v6.png";
 import { productsQuery } from "@/lib/queries";
 import { StructuredData } from "@/components/site/StructuredData";
 import { siteUrl } from "@/lib/site-url";
+import { FragranceSetSlides } from "@/components/site/FragranceSetSlides";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Reviews } from "@/components/site/Reviews";
 import { Button } from "@/components/ui/button";
@@ -36,7 +37,7 @@ function Home() {
         alternateName: "Itrafa",
         url: siteUrl("/"),
       }} />
-      <section id="home-hero" aria-label="Ittrafa fragrance collection" className="-mt-20 bg-foreground max-md:pt-20">
+      <section id="home-hero" aria-label="Ittrafa fragrance collection" className="-mt-20 bg-media max-md:pt-20">
         <picture>
           <source media="(width < 48rem)" srcSet={mobileHero} width={941} height={1672} />
           <img
@@ -55,11 +56,12 @@ function Home() {
             <h1 className="font-display text-3xl md:text-5xl">Leave a lasting impression.</h1>
             <p className="mt-2 max-w-xl text-sm text-foreground/70 md:text-base">Discover five Ittrafa perfumes, from warm Royal Oud to fresh Ocean Veil. Find the best fragrance for your taste or explore our <Link to="/offers" className="underline underline-offset-2">perfume gift offers</Link>.</p>
           </div>
-          <Button asChild size="lg" className="h-12 shrink-0 px-6 text-xs shadow-gold">
+          <Button asChild size="lg" className="h-12 shrink-0 px-6 text-xs shadow-lg">
             <a href="#collection">Discover your scent <ArrowUpRight aria-hidden="true" /></a>
           </Button>
         </div>
       </section>
+      <FragranceSetSlides />
       <section id="collection" className="mx-auto max-w-7xl px-5 py-14 md:px-8">
         <div className="mb-8 text-center">
           <p className="eyebrow mb-3">The collection</p>
@@ -74,7 +76,7 @@ function Home() {
         </div>
         <div className="mt-14 text-center">
           <Reviews />
-          <Link to="/our-story" className="text-xs uppercase tracking-[0.25em] text-gold hover:underline">Read our story</Link>
+          <Link to="/our-story" className="text-xs uppercase tracking-[0.25em] text-highlight hover:underline">Read our story</Link>
         </div>
       </section>
     </>
