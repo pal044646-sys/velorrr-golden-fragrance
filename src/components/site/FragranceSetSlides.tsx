@@ -1,5 +1,5 @@
 import trialPackArtwork from "@/assets/ittrafa-trial-pack.jpg";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -25,7 +25,6 @@ const slides = [
       { slug: "royal-oud", name: "Royal Oud" },
       { slug: "midnight-noir", name: "Midnight Noir" },
     ],
-    action: "Buy 3-in-1 Pack",
   },
   {
     type: "trial",
@@ -33,7 +32,6 @@ const slides = [
     description: "All five Ittrafa fragrances in pencil-shaped spray bottles.",
     size: "5 × 10 ml",
     fragrances: null,
-    action: "Buy Trial Pack",
   },
 ] as const;
 
@@ -41,7 +39,6 @@ export function FragranceSetSlides({ products }: { products: ProductWithVariants
   const [api, setApi] = useState<CarouselApi>();
   const [activeSlide, setActiveSlide] = useState(0);
   const cart = useCart();
-  const navigate = useNavigate();
 
   useEffect(() => {
     if (!api) return;
@@ -57,7 +54,7 @@ export function FragranceSetSlides({ products }: { products: ProductWithVariants
     <section className="border-y border-border bg-card px-4 py-10 sm:px-8 sm:py-14">
       <Carousel setApi={setApi} aria-label="Ittrafa fragrance sets" className="mx-auto max-w-5xl">
         <CarouselContent>
-          {slides.map(({ type, title, description, size, fragrances, action }) => {
+          {slides.map(({ type, title, description, size, fragrances }) => {
             const slugs = fragrances?.map(({ slug }) => slug) ?? COLLECTION_SLUGS;
             const items = slugs.flatMap((slug) => {
               const p = products.find((product) => product.slug === slug);
@@ -124,10 +121,10 @@ export function FragranceSetSlides({ products }: { products: ProductWithVariants
                     onClick={() => {
                       if (!line) return;
                       cart.add(line);
-                      void navigate({ to: "/cart" });
+                      cart.setOpen(true);
                     }}
                   >
-                    {line ? action : "Out of stock"}
+                    {line ? "Add to cart" : "Out of stock"}
                   </Button>
                 </div>
               </CarouselItem>
