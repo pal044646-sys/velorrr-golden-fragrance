@@ -1,9 +1,11 @@
 import { Logo } from "@/components/site/Logo";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowUpRight, House, LayoutGrid, Menu, PackageCheck, Search, ShoppingBag, Tag, X } from "lucide-react";
+import { House, LayoutGrid, Menu, PackageCheck, Search, ShoppingBag, Tag, X } from "lucide-react";
 import { useState } from "react";
 import { useCart } from "@/lib/cart";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+
+const SALE_ANNOUNCEMENT = "TRIAL PACK LIMITED OFFER | FIRST TIME OFFER | FREE SHIPPING FOR LIMITED TIME";
 
 const NAV = [
   { to: "/shop", label: "Shop" },
@@ -59,22 +61,21 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 bg-header text-header-foreground">
       <Link
         to="/offers"
-        aria-label="December Sale · Shop fragrance offers"
+        aria-label={SALE_ANNOUNCEMENT}
         className="sale-marquee block overflow-hidden border-b border-border bg-card text-xs font-extrabold tracking-wider text-highlight uppercase hover:underline focus-visible:outline-offset-[-3px]"
       >
         <span aria-hidden="true" className="sale-marquee-track flex w-max motion-reduce:w-full">
           {[0, 1].map((group) => (
             <span
               key={group}
-              className={`flex min-h-8 min-w-[100vw] shrink-0 items-center justify-around gap-8 px-4 motion-reduce:min-w-0 motion-reduce:w-full ${group === 1 ? "motion-reduce:hidden" : ""}`}
+              className={`flex min-h-8 min-w-[100vw] shrink-0 items-center justify-around gap-8 px-4 motion-reduce:min-w-0 motion-reduce:w-full motion-reduce:py-1.5 ${group === 1 ? "motion-reduce:hidden" : ""}`}
             >
               {[0, 1].map((copy) => (
                 <span
                   key={copy}
-                  className={`items-center gap-2 whitespace-nowrap ${copy === 0 ? "inline-flex" : "hidden md:motion-safe:inline-flex"}`}
+                  className={`whitespace-nowrap motion-reduce:text-center motion-reduce:whitespace-normal ${copy === 0 ? "block" : "hidden lg:motion-safe:block"}`}
                 >
-                  December Sale · Shop fragrance offers
-                  <ArrowUpRight className="size-3.5 shrink-0" />
+                  {SALE_ANNOUNCEMENT}
                 </span>
               ))}
             </span>
