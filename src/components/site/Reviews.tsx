@@ -56,10 +56,10 @@ export function Reviews() {
   const input = "w-full border border-input bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-highlight focus:outline-none";
 
   return (
-    <section className="mt-16 text-left">
+    <section className="light-surface bg-background px-5 py-8 text-left text-foreground md:px-8 md:py-12">
       <div className="mb-6 text-center">
         <p className="eyebrow mb-3">Loved by our customers</p>
-        <h2 className="font-display text-3xl md:text-5xl">What they say</h2>
+        <h2 className="font-display text-3xl text-primary md:text-5xl">What they say</h2>
         <p className="mt-2 text-highlight">★★★★★ <span className="text-sm text-muted-foreground">{avg} from {reviews.length} reviews</span></p>
       </div>
 
@@ -82,7 +82,7 @@ export function Reviews() {
           </button>
         ) : (
           <form onSubmit={submit} className="mx-auto max-w-md space-y-3 border border-border bg-card p-5 text-left">
-            <p className="font-display text-2xl">Share your experience</p>
+            <p className="font-display text-2xl text-primary">Share your experience</p>
             <div className="flex gap-1 text-2xl text-highlight" role="radiogroup" aria-label="Rating">
               {[1, 2, 3, 4, 5].map((n) => (
                 <button type="button" key={n} aria-label={`${n} stars`} onClick={() => setRating(n)}>{n <= rating ? "★" : "☆"}</button>

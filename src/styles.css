@@ -97,7 +97,8 @@
   --sidebar-ring: var(--ring);
 }
 
-.cart-drawer {
+.cart-drawer,
+.light-surface {
   color-scheme: light;
   --background: #fff;
   --foreground: #241318;
@@ -111,6 +112,10 @@
   --ring: var(--brand-red);
   --destructive: #ad163a;
   --success: #186239;
+}
+
+.light-surface {
+  --highlight: var(--primary);
 }
 
 @layer base {

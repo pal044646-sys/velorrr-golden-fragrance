@@ -41,7 +41,9 @@ function Offers() {
           return <ComboCard key={type} type={type} items={items} />;
         })}
       </div>
-      <Reviews />
+      <div className="mt-16">
+        <Reviews />
+      </div>
     </div>
   );
 }

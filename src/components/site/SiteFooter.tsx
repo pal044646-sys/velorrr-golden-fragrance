@@ -8,7 +8,7 @@ export function SiteFooter() {
   const storedName = s?.business_name?.trim();
   const businessName = storedName && !/^vell?orrr$/i.test(storedName) ? storedName : "Ittrafa";
   return (
-    <footer className="mt-24 border-t border-border bg-card">
+    <footer className="light-surface border-t border-border bg-background text-foreground">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-4 md:px-8">
         <div className="space-y-4">
           <Logo />

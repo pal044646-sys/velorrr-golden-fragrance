@@ -69,11 +69,13 @@ function Home() {
             <SignatureProductCard key={product.id} product={product} />
           ))}
         </div>
-        <div className="mt-14 text-center">
-          <Reviews />
-          <Link to="/our-story" className="text-xs uppercase tracking-[0.25em] text-highlight hover:underline">Read our story</Link>
-        </div>
       </section>
+      <div className="light-surface bg-background text-center text-foreground">
+        <div className="mx-auto max-w-7xl pb-8">
+          <Reviews />
+          <Link to="/our-story" className="text-xs uppercase tracking-[0.25em] text-primary hover:underline">Read our story</Link>
+        </div>
+      </div>
     </>
   );
 }
