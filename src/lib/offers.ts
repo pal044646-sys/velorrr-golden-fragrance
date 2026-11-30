@@ -14,6 +14,7 @@ export const SAMPLE_SIZE = "3 ml";
 export const SAMPLE_REGULAR_PRICE = 50000;
 export const CART_OFFER_SIZE = "30 ml";
 export const CART_OFFER_PRICE = 34900;
+export const CART_OFFER_REGULAR_PRICE = 55000;
 export const CART_OFFER_DURATION_MS = 30 * 60 * 1000;
 
 export function isBundleSize(size: string) {

@@ -4,6 +4,7 @@ import { Minus, Plus, Trash2 } from "lucide-react";
 import { useCart, useCartOfferCountdown, type CartLine } from "@/lib/cart";
 import {
   CART_OFFER_PRICE,
+  CART_OFFER_REGULAR_PRICE,
   CART_OFFER_SIZE,
   SAMPLE_REGULAR_PRICE,
   SAMPLE_SIZE,
@@ -17,6 +18,8 @@ import { Button } from "@/components/ui/button";
 import phonePeLogo from "@/assets/payments/phonepe.png";
 import googlePayLogo from "@/assets/payments/google-pay.png";
 import paytmLogo from "@/assets/payments/paytm.png";
+
+const cartOfferDiscount = Math.floor((1 - CART_OFFER_PRICE / CART_OFFER_REGULAR_PRICE) * 100);
 
 const paymentMarks = [
   { name: "Paytm", src: paytmLogo, size: 24 },
@@ -197,7 +200,7 @@ export function CartDrawer() {
               {cartOffers.length > 0 && (
                 <section
                   aria-labelledby="cart-offers-heading"
-                  className="shrink-0 border-y border-border bg-cart-offer py-2.5 [@media(max-height:650px)]:py-2"
+                  className="mt-auto shrink-0 border-y border-border bg-cart-offer py-2.5 [@media(max-height:650px)]:py-2"
                 >
                   <div className="mb-2 flex flex-wrap items-center gap-2 px-5">
                     <h2
@@ -251,13 +254,23 @@ export function CartDrawer() {
                             <p className="text-sm font-bold leading-tight max-[360px]:text-xs">
                               {product.name}
                             </p>
-                            <div className="mt-auto flex flex-wrap items-baseline justify-between gap-x-1">
-                              <strong className="text-sm leading-tight text-primary">
-                                {formatINR(CART_OFFER_PRICE)}
-                              </strong>
-                              <span className="text-[11px] leading-tight whitespace-nowrap text-muted-foreground">
-                                {CART_OFFER_SIZE}
-                              </span>
+                            <div className="mt-auto">
+                              <div className="flex flex-wrap items-baseline gap-x-1.5">
+                                <strong className="text-sm leading-tight text-primary">
+                                  {formatINR(CART_OFFER_PRICE, 0)}
+                                </strong>
+                                <del className="text-[11px] leading-tight text-muted-foreground">
+                                  {formatINR(CART_OFFER_REGULAR_PRICE, 0)}
+                                </del>
+                              </div>
+                              <div className="flex flex-wrap items-baseline justify-between gap-x-1 text-[10px] leading-tight">
+                                <span className="whitespace-nowrap text-muted-foreground">
+                                  {CART_OFFER_SIZE}
+                                </span>
+                                <span className="font-bold whitespace-nowrap text-success">
+                                  {cartOfferDiscount}% OFF
+                                </span>
+                              </div>
                             </div>
                             <Button
                               size="sm"
@@ -349,7 +362,13 @@ export function CartDrawer() {
 }
 
 function cartReferencePrice(line: CartLine, prices: ReadonlyMap<string, number>): number {
-  if (!line.combo) return line.sizeLabel === SAMPLE_SIZE ? SAMPLE_REGULAR_PRICE : 0;
+  if (!line.combo) {
+    if (line.sizeLabel === SAMPLE_SIZE) return SAMPLE_REGULAR_PRICE;
+    if (line.unitPrice === CART_OFFER_PRICE && isCartOfferVariant(line.sizeLabel, line.slug)) {
+      return CART_OFFER_REGULAR_PRICE;
+    }
+    return 0;
+  }
   if (line.referenceUnitPrice !== undefined) return line.referenceUnitPrice;
   const basePrices = line.combo.variantIds.map((id) => prices.get(id) ?? 0);
   return basePrices.every((price) => price > 0)

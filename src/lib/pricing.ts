@@ -25,10 +25,10 @@ export function computeTotals(
   return { subtotal, shipping, tax, total: subtotal + shipping + tax };
 }
 
-export function formatINR(paise: number) {
+export function formatINR(paise: number, minimumFractionDigits = 2) {
   return new Intl.NumberFormat("en-IN", {
     style: "currency",
     currency: "INR",
-    minimumFractionDigits: 2,
+    minimumFractionDigits,
   }).format(paise / 100);
 }
