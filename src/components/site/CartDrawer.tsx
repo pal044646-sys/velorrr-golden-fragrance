@@ -99,9 +99,9 @@ export function CartDrawer() {
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetContent
         aria-describedby={undefined}
-        className="cart-drawer flex w-[calc(100%-1rem)] flex-col gap-0 bg-background p-0 text-foreground sm:max-w-lg [&>button]:text-primary"
+        className="cart-drawer flex max-h-dvh w-[calc(100%-1rem)] flex-col gap-0 bg-background p-0 text-foreground sm:max-w-lg [&>button]:text-primary"
       >
-        <div className="border-b border-border bg-background px-5 py-5 pr-14">
+        <div className="shrink-0 border-b border-border bg-background px-5 py-5 pr-14 [@media(max-height:650px)]:py-3">
           <SheetTitle className="flex items-center gap-3 font-display text-3xl leading-none">
             Your cart
             <span className="rounded-full bg-primary px-2.5 py-1 font-sans text-xs text-primary-foreground">
@@ -124,10 +124,13 @@ export function CartDrawer() {
           </div>
         ) : (
           <>
-            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-              <ul className="shrink-0 divide-y divide-border px-5">
+            <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto">
+              <ul
+                aria-label="Items in your cart"
+                className="min-h-28 divide-y divide-border overflow-y-auto px-5"
+              >
                 {pricedLines.map(({ line: l, reference }) => (
-                  <li key={l.variantId} className="flex gap-4 py-4 only:mb-32">
+                  <li key={l.variantId} className="flex gap-4 py-3">
                     {l.sizeLabel === SAMPLE_SIZE ? (
                       <div
                         className="grid h-24 w-20 shrink-0 place-items-center"
@@ -186,9 +189,9 @@ export function CartDrawer() {
               {cartOffers.length > 0 && (
                 <section
                   aria-labelledby="cart-offers-heading"
-                  className="mt-auto shrink-0 border-y border-border bg-cart-offer py-4"
+                  className="shrink-0 border-y border-border bg-cart-offer py-2.5"
                 >
-                  <div className="mb-3 flex flex-wrap items-center gap-2 px-5">
+                  <div className="mb-2 flex flex-wrap items-center gap-2 px-5">
                     <h2
                       id="cart-offers-heading"
                       className="font-display text-xl font-bold text-cart-offer-foreground"
@@ -202,7 +205,7 @@ export function CartDrawer() {
                   <ul
                     tabIndex={0}
                     aria-label="Swipe to browse 30 ml perfume offers"
-                    className="flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-3"
+                    className="flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:thin]"
                   >
                     {cartOffers.map(({ product, variant }) => {
                       const bundled = lines.reduce(
@@ -223,29 +226,29 @@ export function CartDrawer() {
                             <img
                               src={image}
                               alt=""
-                              className="aspect-square w-full object-cover"
+                              className="aspect-[6/5] w-full object-cover [@media(max-height:700px)]:max-h-[12dvh] [@media(max-height:700px)]:object-contain"
                               loading="lazy"
                             />
                             {variant.stock > 0 && (
                               <span
                                 role="timer"
                                 aria-label="Time left for offer"
-                                className="absolute left-2 top-2 rounded-full bg-primary px-2 py-1 text-[11px] font-bold text-primary-foreground tabular-nums"
+                                className="absolute left-1 top-1 rounded-full bg-primary px-1.5 py-0.5 text-[10px] font-bold text-primary-foreground tabular-nums"
                               >
                                 {offerTime}
                               </span>
                             )}
                           </div>
-                          <div className="flex flex-1 flex-col gap-2 p-2.5 sm:p-3">
-                            <div>
-                              <p className="text-sm font-bold">{product.name}</p>
-                              <p className="text-xs text-muted-foreground">
-                                {CART_OFFER_SIZE} perfume
-                              </p>
+                          <div className="flex flex-1 flex-col gap-1.5 p-2 sm:px-3">
+                            <p className="text-sm font-bold leading-tight">{product.name}</p>
+                            <div className="mt-auto flex flex-wrap items-baseline justify-between gap-x-1">
+                              <strong className="text-sm leading-tight text-primary">
+                                {formatINR(CART_OFFER_PRICE)}
+                              </strong>
+                              <span className="text-[11px] leading-tight whitespace-nowrap text-muted-foreground">
+                                {CART_OFFER_SIZE}
+                              </span>
                             </div>
-                            <strong className="mt-auto text-sm text-primary">
-                              {formatINR(CART_OFFER_PRICE)}
-                            </strong>
                             <Button
                               size="sm"
                               className="w-full bg-price-strip px-2 text-price-foreground hover:bg-price-strip/90 sm:px-3"
@@ -280,7 +283,7 @@ export function CartDrawer() {
                 </section>
               )}
             </div>
-            <div className="shrink-0 space-y-3 border-t border-border px-5 py-4">
+            <div className="shrink-0 space-y-3 border-t border-border px-5 py-4 [@media(max-height:650px)]:space-y-2 [@media(max-height:650px)]:py-2.5">
               <dl className="grid grid-cols-2 items-end gap-x-3 text-xl leading-tight font-bold tabular-nums sm:text-2xl">
                 <div className="min-w-0 text-cart-checkout-foreground">
                   <dt className="text-sm font-semibold">Total</dt>
