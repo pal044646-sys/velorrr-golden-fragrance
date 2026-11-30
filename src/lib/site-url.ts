@@ -1,6 +1,6 @@
 export const SITE_ORIGIN = "https://ittrafa.in";
 
-export const PUBLIC_PAGES = ["/", "/shop", "/offers", "/our-story", "/contact", "/faq"];
+export const PUBLIC_PAGES = ["/", "/shop", "/offers", "/perfume-gifts", "/our-story", "/contact", "/faq"];
 
 const NOINDEX_PAGES = ["/cart", "/order-status", "/support", "/privacy", "/shipping-policy", "/returns", "/terms"];
 

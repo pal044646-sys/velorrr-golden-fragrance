@@ -18,6 +18,7 @@ export function SiteFooter() {
           <p className="eyebrow mb-4">Shop</p>
           <ul className="space-y-2 text-sm text-foreground/80">
             <li><Link to="/shop" className="hover:text-highlight">All fragrances</Link></li>
+            <li><Link to="/perfume-gifts" className="hover:text-highlight">Perfume gift guide</Link></li>
             <li><Link to="/order-status" className="hover:text-highlight">Order status</Link></li>
             <li><Link to="/faq" className="hover:text-highlight">FAQs</Link></li>
           </ul>

@@ -14,8 +14,8 @@ import { ArrowUpRight } from "lucide-react";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Ittrafa | Indian Perfume Brand & Oud Fragrances" },
-      { name: "description", content: "Shop Ittrafa perfumes from India. Explore Royal Oud, Velvet Rose, Midnight Noir, Golden Aura and Ocean Veil, plus fragrance gift sets." },
+      { title: "Ittrafa Perfumes | Indian Oud, Fragrances & Gift Sets" },
+      { name: "description", content: "Shop Ittrafa (इत्राफा), an Indian perfume brand. Explore Royal Oud, floral and fresh fragrances, and perfume gift sets for men, women and family." },
       { property: "og:title", content: "Ittrafa — Leave a Lasting Impression" },
       { property: "og:description", content: "Explore Indian perfumes, from warm Royal Oud to fresh Ocean Veil, and shop fragrance gift sets." },
       { property: "og:type", content: "website" },
@@ -34,7 +34,7 @@ function Home() {
         "@context": "https://schema.org",
         "@type": "WebSite",
         name: "Ittrafa",
-        alternateName: "Itrafa",
+        alternateName: ["इत्राफा", "Itrafa", "Ittrafa Perfumes"],
         url: siteUrl("/"),
       }} />
       <section className="bg-campaign text-foreground">

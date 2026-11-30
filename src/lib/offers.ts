@@ -21,6 +21,10 @@ export function isBundleSize(size: string) {
   return size === CART_OFFER_SIZE || size === "10 ml";
 }
 
+export function isRetailSize(size: string) {
+  return !isBundleSize(size) && size !== SAMPLE_SIZE;
+}
+
 export function isCartOfferVariant(size: string, slug: string) {
   return size === CART_OFFER_SIZE && COLLECTION_SLUGS.includes(slug);
 }

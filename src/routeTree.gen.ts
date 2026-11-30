@@ -13,9 +13,11 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as GoogleShoppingDotxmlRouteImport } from './routes/google-shopping[.]xml'
 import { Route as OffersRouteImport } from './routes/offers'
 import { Route as OrderStatusRouteImport } from './routes/order-status'
 import { Route as OurStoryRouteImport } from './routes/our-story'
+import { Route as PerfumeGiftsRouteImport } from './routes/perfume-gifts'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReturnsRouteImport } from './routes/returns'
 import { Route as ShippingPolicyRouteImport } from './routes/shipping-policy'
@@ -48,6 +50,11 @@ const FaqRoute = FaqRouteImport.update({
   path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GoogleShoppingDotxmlRoute = GoogleShoppingDotxmlRouteImport.update({
+  id: '/google-shopping.xml',
+  path: '/google-shopping.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OffersRoute = OffersRouteImport.update({
   id: '/offers',
   path: '/offers',
@@ -61,6 +68,11 @@ const OrderStatusRoute = OrderStatusRouteImport.update({
 const OurStoryRoute = OurStoryRouteImport.update({
   id: '/our-story',
   path: '/our-story',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerfumeGiftsRoute = PerfumeGiftsRouteImport.update({
+  id: '/perfume-gifts',
+  path: '/perfume-gifts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -125,9 +137,11 @@ export interface FileRoutesByFullPath {
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/google-shopping.xml': typeof GoogleShoppingDotxmlRoute
   '/offers': typeof OffersRoute
   '/order-status': typeof OrderStatusRoute
   '/our-story': typeof OurStoryRoute
+  '/perfume-gifts': typeof PerfumeGiftsRoute
   '/privacy': typeof PrivacyRoute
   '/returns': typeof ReturnsRoute
   '/shipping-policy': typeof ShippingPolicyRoute
@@ -145,9 +159,11 @@ export interface FileRoutesByTo {
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/google-shopping.xml': typeof GoogleShoppingDotxmlRoute
   '/offers': typeof OffersRoute
   '/order-status': typeof OrderStatusRoute
   '/our-story': typeof OurStoryRoute
+  '/perfume-gifts': typeof PerfumeGiftsRoute
   '/privacy': typeof PrivacyRoute
   '/returns': typeof ReturnsRoute
   '/shipping-policy': typeof ShippingPolicyRoute
@@ -165,9 +181,11 @@ export interface FileRoutesById {
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/google-shopping.xml': typeof GoogleShoppingDotxmlRoute
   '/offers': typeof OffersRoute
   '/order-status': typeof OrderStatusRoute
   '/our-story': typeof OurStoryRoute
+  '/perfume-gifts': typeof PerfumeGiftsRoute
   '/privacy': typeof PrivacyRoute
   '/returns': typeof ReturnsRoute
   '/shipping-policy': typeof ShippingPolicyRoute
@@ -187,9 +205,11 @@ export interface FileRouteTypes {
     | '/cart'
     | '/contact'
     | '/faq'
+    | '/google-shopping.xml'
     | '/offers'
     | '/order-status'
     | '/our-story'
+    | '/perfume-gifts'
     | '/privacy'
     | '/returns'
     | '/shipping-policy'
@@ -207,9 +227,11 @@ export interface FileRouteTypes {
     | '/cart'
     | '/contact'
     | '/faq'
+    | '/google-shopping.xml'
     | '/offers'
     | '/order-status'
     | '/our-story'
+    | '/perfume-gifts'
     | '/privacy'
     | '/returns'
     | '/shipping-policy'
@@ -226,9 +248,11 @@ export interface FileRouteTypes {
     | '/cart'
     | '/contact'
     | '/faq'
+    | '/google-shopping.xml'
     | '/offers'
     | '/order-status'
     | '/our-story'
+    | '/perfume-gifts'
     | '/privacy'
     | '/returns'
     | '/shipping-policy'
@@ -247,9 +271,11 @@ export interface RootRouteChildren {
   CartRoute: typeof CartRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
+  GoogleShoppingDotxmlRoute: typeof GoogleShoppingDotxmlRoute
   OffersRoute: typeof OffersRoute
   OrderStatusRoute: typeof OrderStatusRoute
   OurStoryRoute: typeof OurStoryRoute
+  PerfumeGiftsRoute: typeof PerfumeGiftsRoute
   PrivacyRoute: typeof PrivacyRoute
   ReturnsRoute: typeof ReturnsRoute
   ShippingPolicyRoute: typeof ShippingPolicyRoute
@@ -291,6 +317,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/google-shopping.xml': {
+      id: '/google-shopping.xml'
+      path: '/google-shopping.xml'
+      fullPath: '/google-shopping.xml'
+      preLoaderRoute: typeof GoogleShoppingDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/offers': {
       id: '/offers'
       path: '/offers'
@@ -310,6 +343,13 @@ declare module '@tanstack/react-router' {
       path: '/our-story'
       fullPath: '/our-story'
       preLoaderRoute: typeof OurStoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/perfume-gifts': {
+      id: '/perfume-gifts'
+      path: '/perfume-gifts'
+      fullPath: '/perfume-gifts'
+      preLoaderRoute: typeof PerfumeGiftsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -410,9 +450,11 @@ const rootRouteChildren: RootRouteChildren = {
   CartRoute: CartRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
+  GoogleShoppingDotxmlRoute: GoogleShoppingDotxmlRoute,
   OffersRoute: OffersRoute,
   OrderStatusRoute: OrderStatusRoute,
   OurStoryRoute: OurStoryRoute,
+  PerfumeGiftsRoute: PerfumeGiftsRoute,
   PrivacyRoute: PrivacyRoute,
   ReturnsRoute: ReturnsRoute,
   ShippingPolicyRoute: ShippingPolicyRoute,
