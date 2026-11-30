@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import hero from "@/assets/hero.jpg";
-import mobileHero from "@/assets/ittrafa-christmas-mobile-v6.png";
+import decemberHero from "@/assets/ittrafa-december-royal-oud.jpg";
 import { productsQuery } from "@/lib/queries";
 import { StructuredData } from "@/components/site/StructuredData";
 import { siteUrl } from "@/lib/site-url";
@@ -37,27 +36,26 @@ function Home() {
         alternateName: "Itrafa",
         url: siteUrl("/"),
       }} />
-      <section id="home-hero" aria-label="Ittrafa fragrance collection" className="-mt-20 bg-media max-md:pt-20">
-        <picture>
-          <source media="(width < 48rem)" srcSet={mobileHero} width={941} height={1672} />
-          <img
-            src={hero}
-            alt=""
-            width={1819}
-            height={865}
-            fetchPriority="high"
-            className="h-auto w-full"
-          />
-        </picture>
+      <section id="home-hero" aria-label="Royal Oud campaign" className="relative -mt-20 bg-media">
+        <img
+          src={decemberHero}
+          alt="Ittrafa Royal Oud perfume on a glossy red plinth with a white ribbon"
+          width={1536}
+          height={1024}
+          fetchPriority="high"
+          className="aspect-[4/5] w-full object-cover sm:aspect-[16/9]"
+        />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-media/90 to-transparent" />
       </section>
-      <section className="bg-background">
-        <div className="mx-auto flex max-w-7xl flex-col items-center gap-5 px-5 py-10 text-center md:flex-row md:justify-between md:px-8 md:text-left">
+      <section className="bg-primary text-primary-foreground">
+        <div className="mx-auto flex max-w-7xl flex-col items-start gap-5 px-5 py-8 md:flex-row md:items-end md:justify-between md:px-8 md:py-12">
           <div>
-            <h1 className="font-display text-3xl md:text-5xl">Leave a lasting impression.</h1>
-            <p className="mt-2 max-w-xl text-sm text-foreground/70 md:text-base">Discover five Ittrafa perfumes, from warm Royal Oud to fresh Ocean Veil. Find the best fragrance for your taste or explore our <Link to="/offers" className="underline underline-offset-2">perfume gift offers</Link>.</p>
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-background">December Sale</p>
+            <h1 className="mt-2 font-sans text-4xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">Make an entrance.</h1>
+            <p className="mt-3 max-w-xl text-sm md:text-base">Find your signature scent. Try all five fragrances for ₹599 or pick up the 3-in-1 Combo for ₹900.</p>
           </div>
-          <Button asChild size="lg" className="h-12 shrink-0 px-6 text-xs shadow-lg">
-            <a href="#collection">Discover your scent <ArrowUpRight aria-hidden="true" /></a>
+          <Button asChild size="lg" className="h-12 shrink-0 bg-background px-6 text-foreground hover:bg-card focus-visible:ring-background">
+            <Link to="/offers">Shop December offers <ArrowUpRight aria-hidden="true" /></Link>
           </Button>
         </div>
       </section>

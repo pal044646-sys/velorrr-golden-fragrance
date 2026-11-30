@@ -5,40 +5,6 @@ import { useEffect, useState } from "react";
 import { useCart } from "@/lib/cart";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
-const CHRISTMAS = Date.parse("2026-12-25T00:00:00+05:30");
-const SECONDS_PER_DAY = 24 * 60 * 60;
-
-function ChristmasCountdown() {
-  const [secondsLeft, setSecondsLeft] = useState<number | null>(null);
-
-  useEffect(() => {
-    const update = () => setSecondsLeft(Math.max(0, Math.ceil((CHRISTMAS - Date.now()) / 1000)));
-    update();
-    const interval = window.setInterval(update, 1000);
-    return () => window.clearInterval(interval);
-  }, []);
-
-  const remaining = secondsLeft ?? 0;
-  const days = Math.floor(remaining / SECONDS_PER_DAY);
-  const hours = Math.floor((remaining % SECONDS_PER_DAY) / 3600);
-  const minutes = Math.floor((remaining % 3600) / 60);
-  const seconds = remaining % 60;
-
-  return (
-    <div
-      role="timer"
-      className="flex h-10 items-center justify-center gap-2 bg-primary px-3 text-center text-xs font-semibold text-primary-foreground md:hidden"
-    >
-      <span>Christmas Day · 25 December</span>
-      {secondsLeft !== null && secondsLeft > 0 && (
-        <span className="border-l border-primary-foreground/25 pl-2 tabular-nums">
-          {days}d {String(hours).padStart(2, "0")}h {String(minutes).padStart(2, "0")}m {String(seconds).padStart(2, "0")}s
-        </span>
-      )}
-    </div>
-  );
-}
-
 const NAV = [
   { to: "/shop", label: "Shop" },
   { to: "/offers", label: "Offers" },
@@ -60,8 +26,7 @@ export function SiteHeader() {
 
     const updateHeaderContrast = () => {
       const hero = document.getElementById("home-hero");
-      const navCenter = window.matchMedia("(width < 48rem)").matches ? 80 : 40;
-      setOverHero((hero?.getBoundingClientRect().bottom ?? 0) > navCenter);
+      setOverHero((hero?.getBoundingClientRect().bottom ?? 0) > 40);
     };
 
     updateHeaderContrast();
@@ -83,7 +48,6 @@ export function SiteHeader() {
 
   return (
     <header className={`sticky top-0 z-40 border-b text-foreground ${headerSurface}`}>
-      {isHome && <ChristmasCountdown />}
       <div className="mx-auto grid h-20 max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-3 md:flex md:justify-between md:gap-4 md:px-8">
         <div className="col-start-1 row-start-1 md:hidden">
           <Sheet>

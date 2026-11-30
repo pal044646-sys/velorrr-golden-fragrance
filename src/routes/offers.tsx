@@ -15,7 +15,7 @@ export const Route = createFileRoute("/offers")({
   head: () => ({
     meta: [
       { title: "Perfume Offers & Winter Gift Sets | Ittrafa" },
-      { name: "description", content: "Shop Ittrafa perfume offers for winter gifting, Christmas and New Year. Choose one fragrance for ₹799, any two for ₹1,499, or all five for the price of four." },
+      { name: "description", content: "Shop the Ittrafa December sale. Explore the ₹599 Trial Pack, the ₹900 30 ml Combo Box, and fragrance sets." },
       { property: "og:title", content: "Combo Offers — Ittrafa" },
       { property: "og:description", content: "Any one ₹799 · Any two ₹1,499 · All five, one free." },
       { property: "og:type", content: "website" },
@@ -31,7 +31,7 @@ function Offers() {
 
   return (
     <div className="mx-auto max-w-7xl px-5 pb-16 md:px-8">
-      <PageHeader eyebrow="Offers" title="Perfume Offers & Gift Sets" intro="Choose an Ittrafa fragrance set for winter gifting, from a Christmas surprise to a New Year treat." />
+      <PageHeader eyebrow="December Sale" title="Perfume Offers & Gift Sets" intro="Discover your next signature scent with the Trial Pack, 30 ml Combo Box, or Full Collection." />
       <div className="grid gap-8 lg:grid-cols-3">
         {COMBO_TYPES.map((type) => {
           const items = products.flatMap((p) => {
