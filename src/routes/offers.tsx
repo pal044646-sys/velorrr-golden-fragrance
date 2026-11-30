@@ -8,7 +8,7 @@ import { PageHeader } from "@/components/site/PageShell";
 import { COMBOS, COMBO_TYPES, FIXED_COMBO_PRICES, acceptsComboVariant, comboPrice, type ComboType } from "@/lib/offers";
 import { formatINR } from "@/lib/pricing";
 import { resolveImage } from "@/lib/product-images";
-import { useCart } from "@/lib/cart";
+import { makeComboCartLine, useCart } from "@/lib/cart";
 import { Reviews } from "@/components/site/Reviews";
 
 export const Route = createFileRoute("/offers")({
@@ -64,19 +64,9 @@ function ComboCard({ type, items }: { type: ComboType; items: Item[] }) {
     setPicked((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : cur.length < combo.count ? [...cur, id] : cur));
 
   const add = () => {
-    if (price === null || soldOut || chosen.some((item) => item.v.stock <= 0)) return;
-    const ids = chosen.map((i) => i.v.id).sort();
-    cart.add({
-      variantId: `combo-${type}-${ids.join("-")}`,
-      slug: chosen[0].p.slug,
-      name: `${combo.title}: ${chosen.map((i) => i.p.name).join(", ")}`,
-      sizeLabel: chosen[0].v.size_label,
-      unitPrice: price,
-      image: type === "trial" ? trialPackArtwork : resolveImage(chosen[0].p.image_url),
-      quantity: 1,
-      stock: Math.min(10, ...chosen.map((i) => i.v.stock)),
-      combo: { type, variantIds: ids },
-    });
+    const line = makeComboCartLine(type, chosen, type === "trial" ? trialPackArtwork : undefined);
+    if (soldOut || !line) return;
+    cart.add(line);
     toast.success("Combo added to your bag");
     cart.setOpen(true);
     if (!isAll) setPicked([]);

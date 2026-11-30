@@ -1,4 +1,5 @@
-import type { ComboType } from "./offers";
+import { COMBOS, comboPrice, type ComboType } from "./offers";
+import { resolveImage } from "./product-images";
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 export type CartLine = {
@@ -13,6 +14,29 @@ export type CartLine = {
   /** Set for combo-offer lines; variantId is then a synthetic key. */
   combo?: { type: ComboType; variantIds: string[] };
 };
+
+type ComboSelection = {
+  p: { slug: string; name: string; image_url: string };
+  v: { id: string; size_label: string; price_paise: number; stock: number };
+};
+
+export function makeComboCartLine(type: ComboType, items: ComboSelection[], image?: string): CartLine | null {
+  const price = comboPrice(type, items.map(({ v }) => v.price_paise));
+  if (price === null || items.some(({ v }) => v.stock <= 0)) return null;
+  const first = items[0];
+  const ids = items.map(({ v }) => v.id).sort();
+  return {
+    variantId: `combo-${type}-${ids.join("-")}`,
+    slug: first.p.slug,
+    name: `${COMBOS[type].title}: ${items.map(({ p }) => p.name).join(", ")}`,
+    sizeLabel: first.v.size_label,
+    unitPrice: price,
+    image: image ?? resolveImage(first.p.image_url),
+    quantity: 1,
+    stock: Math.min(10, ...items.map(({ v }) => v.stock)),
+    combo: { type, variantIds: ids },
+  };
+}
 
 type CartCtx = {
   lines: CartLine[];

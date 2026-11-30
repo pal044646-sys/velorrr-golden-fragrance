@@ -61,7 +61,7 @@ function Home() {
           </Button>
         </div>
       </section>
-      <FragranceSetSlides />
+      <FragranceSetSlides products={products} />
       <section id="collection" className="mx-auto max-w-7xl px-5 py-14 md:px-8">
         <div className="mb-8 text-center">
           <p className="eyebrow mb-3">The collection</p>
