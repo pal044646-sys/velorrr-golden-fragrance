@@ -1,7 +1,7 @@
 import { Logo } from "@/components/site/Logo";
-import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { Menu, Search, ShoppingBag, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useCart } from "@/lib/cart";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
@@ -18,27 +18,6 @@ export function SiteHeader() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [q, setQ] = useState("");
   const navigate = useNavigate();
-  const isHome = useRouterState({ select: (state) => state.location.pathname === "/" });
-  const [overHero, setOverHero] = useState(true);
-
-  useEffect(() => {
-    if (!isHome) return;
-
-    const updateHeaderContrast = () => {
-      const hero = document.getElementById("home-hero");
-      setOverHero((hero?.getBoundingClientRect().bottom ?? 0) > 40);
-    };
-
-    updateHeaderContrast();
-    window.addEventListener("scroll", updateHeaderContrast, { passive: true });
-    window.addEventListener("resize", updateHeaderContrast);
-    return () => {
-      window.removeEventListener("scroll", updateHeaderContrast);
-      window.removeEventListener("resize", updateHeaderContrast);
-    };
-  }, [isHome]);
-
-  const headerSurface = isHome && overHero ? "border-transparent bg-transparent" : "border-border bg-background";
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -47,7 +26,7 @@ export function SiteHeader() {
   };
 
   return (
-    <header className={`sticky top-0 z-40 border-b text-foreground ${headerSurface}`}>
+    <header className="sticky top-0 z-40 border-b border-border bg-background text-foreground">
       <div className="mx-auto grid h-20 max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-3 md:flex md:justify-between md:gap-4 md:px-8">
         <div className="col-start-1 row-start-1 md:hidden">
           <Sheet>

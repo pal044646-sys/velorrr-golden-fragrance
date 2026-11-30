@@ -1,4 +1,8 @@
 import { Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
+import { makeComboCartLine, useCart } from "@/lib/cart";
+import { acceptsComboVariant, FIXED_COMBO_PRICES } from "@/lib/offers";
+import { formatINR } from "@/lib/pricing";
 import type { ProductWithVariants } from "@/lib/store.functions";
 import { resolveImage } from "@/lib/product-images";
 
@@ -34,6 +38,74 @@ export function ProductCard({ product, priority = false }: { product: ProductWit
         >
           Explore fragrance
         </Link>
+      </div>
+    </article>
+  );
+}
+
+export function SignatureProductCard({ product }: { product: ProductWithVariants }) {
+  const cart = useCart();
+  const variants = product.product_variants.filter((v) =>
+    acceptsComboVariant("one", v.size_label, product.slug),
+  );
+  const variant = variants.find((v) => v.stock > 0) ?? variants[0];
+  const image = resolveImage(product.image_url);
+  const offerPrice = FIXED_COMBO_PRICES.one;
+  const discount = variant && offerPrice !== undefined && offerPrice < variant.price_paise
+    ? Math.floor((1 - offerPrice / variant.price_paise) * 100)
+    : 0;
+  const price = discount > 0 ? offerPrice : variant?.price_paise;
+  const add = () => {
+    if (!variant || variant.stock < 1) return;
+    const line = discount > 0
+      ? makeComboCartLine("one", [{ p: product, v: variant }])
+      : {
+          variantId: variant.id,
+          slug: product.slug,
+          name: product.name,
+          sizeLabel: variant.size_label,
+          unitPrice: variant.price_paise,
+          image,
+          quantity: 1,
+          stock: variant.stock,
+        };
+    if (!line) return;
+    cart.add({ ...line, name: product.name });
+    cart.setOpen(true);
+  };
+
+  return (
+    <article className="flex min-w-0 flex-col overflow-hidden bg-primary text-primary-foreground">
+      <Link to="/product/$slug" params={{ slug: product.slug }} className="block p-2 focus-visible:outline-background">
+        <img
+          src={image}
+          alt=""
+          width={1024}
+          height={1280}
+          loading="lazy"
+          className="aspect-square w-full object-contain"
+        />
+        <h3 className="mt-1 font-sans text-sm font-bold sm:text-lg">{product.name}</h3>
+        {variant && <p className="text-xs">{variant.size_label}</p>}
+      </Link>
+      <div className="mt-auto flex flex-wrap items-baseline gap-x-2 gap-y-1 bg-black px-2 py-2 text-highlight">
+        {price !== undefined && <strong className="text-sm">{formatINR(price)}</strong>}
+        {variant && discount > 0 && <>
+          <del className="text-xs text-highlight/70">{formatINR(variant.price_paise)}</del>
+          <span className="text-xs font-bold text-success">{discount}% OFF</span>
+        </>}
+        {price === undefined && <span className="text-xs">Unavailable</span>}
+      </div>
+      <div className="p-2">
+        <Button
+          size="sm"
+          aria-label={variant?.stock ? `Add ${product.name} to cart` : `${product.name} out of stock`}
+          disabled={!variant?.stock}
+          onClick={add}
+          className="w-full bg-background text-foreground hover:bg-card focus-visible:ring-background"
+        >
+          {variant?.stock ? "Add to cart" : "Out of stock"}
+        </Button>
       </div>
     </article>
   );

@@ -5,7 +5,7 @@ import { productsQuery } from "@/lib/queries";
 import { StructuredData } from "@/components/site/StructuredData";
 import { siteUrl } from "@/lib/site-url";
 import { FragranceSetSlides } from "@/components/site/FragranceSetSlides";
-import { ProductCard } from "@/components/site/ProductCard";
+import { SignatureProductCard } from "@/components/site/ProductCard";
 import { Reviews } from "@/components/site/Reviews";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight } from "lucide-react";
@@ -36,7 +36,7 @@ function Home() {
         alternateName: "Itrafa",
         url: siteUrl("/"),
       }} />
-      <section id="home-hero" aria-label="Royal Oud campaign" className="relative -mt-20 bg-media">
+      <section aria-label="Royal Oud campaign" className="bg-media">
         <img
           src={decemberHero}
           alt="Ittrafa Royal Oud perfume on a glossy red plinth with a white ribbon"
@@ -45,7 +45,6 @@ function Home() {
           fetchPriority="high"
           className="aspect-[4/5] w-full object-cover sm:aspect-[16/9]"
         />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-media/90 to-transparent" />
       </section>
       <section className="bg-primary text-primary-foreground">
         <div className="mx-auto flex max-w-7xl flex-col items-start gap-5 px-5 py-8 md:flex-row md:items-end md:justify-between md:px-8 md:py-12">
@@ -60,16 +59,14 @@ function Home() {
         </div>
       </section>
       <FragranceSetSlides products={products} />
-      <section id="collection" className="mx-auto max-w-7xl px-5 py-14 md:px-8">
-        <div className="mb-8 text-center">
+      <section id="collection" className="mx-auto max-w-7xl scroll-mt-20 px-3 py-8 sm:px-5 md:px-8 md:py-12">
+        <div className="mb-5 text-center">
           <p className="eyebrow mb-3">The collection</p>
           <h2 className="font-display text-3xl md:text-5xl">Five signatures</h2>
         </div>
-        <div className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-x-8 md:gap-y-14 md:overflow-visible md:px-0 lg:grid-cols-3">
-          {products.map((p, i) => (
-            <div key={p.id} className="w-[78%] shrink-0 snap-start md:w-auto">
-              <ProductCard product={p} priority={i < 3} />
-            </div>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+          {products.map((product) => (
+            <SignatureProductCard key={product.id} product={product} />
           ))}
         </div>
         <div className="mt-14 text-center">
