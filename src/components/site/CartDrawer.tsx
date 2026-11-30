@@ -124,10 +124,10 @@ export function CartDrawer() {
           </div>
         ) : (
           <>
-            <div className="min-h-0 flex-1 overflow-y-auto">
-              <ul className="divide-y divide-border px-5">
+            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+              <ul className="shrink-0 divide-y divide-border px-5">
                 {pricedLines.map(({ line: l, reference }) => (
-                  <li key={l.variantId} className="flex gap-4 py-4">
+                  <li key={l.variantId} className="flex gap-4 py-4 only:mb-32">
                     {l.sizeLabel === SAMPLE_SIZE ? (
                       <div
                         className="grid h-24 w-20 shrink-0 place-items-center"
@@ -186,7 +186,7 @@ export function CartDrawer() {
               {cartOffers.length > 0 && (
                 <section
                   aria-labelledby="cart-offers-heading"
-                  className="border-y border-border bg-cart-offer py-4"
+                  className="mt-auto shrink-0 border-y border-border bg-cart-offer py-4"
                 >
                   <div className="mb-3 flex flex-wrap items-center gap-2 px-5">
                     <h2
