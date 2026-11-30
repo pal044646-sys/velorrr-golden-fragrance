@@ -130,10 +130,13 @@ export function CartDrawer() {
                 className="min-h-28 divide-y divide-border overflow-y-auto px-5"
               >
                 {pricedLines.map(({ line: l, reference }) => (
-                  <li key={l.variantId} className="flex gap-4 py-3">
+                  <li
+                    key={l.variantId}
+                    className="flex gap-4 py-3 max-[360px]:gap-2.5 max-[360px]:py-2.5"
+                  >
                     {l.sizeLabel === SAMPLE_SIZE ? (
                       <div
-                        className="grid h-24 w-20 shrink-0 place-items-center"
+                        className="grid h-24 w-20 shrink-0 place-items-center max-[360px]:h-20 max-[360px]:w-16"
                         aria-hidden="true"
                       >
                         <PouchArtwork name={l.name} />
@@ -142,14 +145,19 @@ export function CartDrawer() {
                       <img
                         src={l.image}
                         alt=""
-                        className="h-24 w-20 shrink-0 object-cover"
+                        className="h-24 w-20 shrink-0 object-cover max-[360px]:h-20 max-[360px]:w-16"
                         loading="lazy"
                       />
                     )}
-                    <div className="flex flex-1 flex-col gap-2">
+                    <div className="flex min-w-0 flex-1 flex-col gap-2 max-[360px]:gap-1.5">
                       <div className="flex justify-between gap-2">
-                        <div>
-                          <p className="font-display text-lg leading-tight">{l.name}</p>
+                        <div className="min-w-0">
+                          <p
+                            title={l.name}
+                            className="font-display text-lg leading-tight max-[360px]:line-clamp-2 max-[360px]:text-base"
+                          >
+                            {l.name}
+                          </p>
                           <p className="text-xs text-muted-foreground">{l.sizeLabel}</p>
                         </div>
                         <div className="max-w-[48%] shrink-0 text-right text-sm font-semibold">
@@ -189,7 +197,7 @@ export function CartDrawer() {
               {cartOffers.length > 0 && (
                 <section
                   aria-labelledby="cart-offers-heading"
-                  className="shrink-0 border-y border-border bg-cart-offer py-2.5"
+                  className="shrink-0 border-y border-border bg-cart-offer py-2.5 [@media(max-height:650px)]:py-2"
                 >
                   <div className="mb-2 flex flex-wrap items-center gap-2 px-5">
                     <h2
@@ -226,7 +234,7 @@ export function CartDrawer() {
                             <img
                               src={image}
                               alt=""
-                              className="aspect-[6/5] w-full object-cover [@media(max-height:700px)]:max-h-[12dvh] [@media(max-height:700px)]:object-contain"
+                              className="aspect-[6/5] w-full object-cover [@media(max-height:700px)]:max-h-[11dvh] [@media(max-height:700px)]:object-contain"
                               loading="lazy"
                             />
                             {variant.stock > 0 && (
@@ -239,8 +247,10 @@ export function CartDrawer() {
                               </span>
                             )}
                           </div>
-                          <div className="flex flex-1 flex-col gap-1.5 p-2 sm:px-3">
-                            <p className="text-sm font-bold leading-tight">{product.name}</p>
+                          <div className="flex flex-1 flex-col gap-1.5 p-2 max-[360px]:px-1.5 sm:px-3">
+                            <p className="text-sm font-bold leading-tight max-[360px]:text-xs">
+                              {product.name}
+                            </p>
                             <div className="mt-auto flex flex-wrap items-baseline justify-between gap-x-1">
                               <strong className="text-sm leading-tight text-primary">
                                 {formatINR(CART_OFFER_PRICE)}
