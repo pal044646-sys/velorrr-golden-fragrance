@@ -46,6 +46,9 @@
   --color-price-saving: var(--price-saving);
   --color-cart-offer: var(--cart-offer);
   --color-cart-offer-foreground: var(--cart-offer-foreground);
+  --color-cart-checkout: var(--cart-checkout);
+  --color-cart-checkout-foreground: var(--cart-checkout-foreground);
+  --color-cart-footer-note: var(--cart-footer-note);
   --color-success: var(--success);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -77,6 +80,9 @@
   --price-saving: #a8efbf;
   --cart-offer: #fbe9ed;
   --cart-offer-foreground: #000;
+  --cart-checkout: #e33943;
+  --cart-checkout-foreground: #000;
+  --cart-footer-note: #767676;
   --highlight: #a71a2d;
   --highlight-soft: #f9eaeb;
   --media: #f1e4d9;
@@ -124,7 +130,7 @@
 }
 
 .cart-drawer {
-  --secondary: var(--header);
+  --secondary: var(--background);
 }
 
 @layer base {

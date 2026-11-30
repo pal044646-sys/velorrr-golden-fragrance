@@ -14,6 +14,15 @@ import { resolveImage } from "@/lib/product-images";
 import { productsQuery } from "@/lib/queries";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
+import phonePeLogo from "@/assets/payments/phonepe.png";
+import googlePayLogo from "@/assets/payments/google-pay.png";
+import paytmLogo from "@/assets/payments/paytm.png";
+
+const paymentMarks = [
+  { name: "Paytm", src: paytmLogo, size: 24 },
+  { name: "PhonePe", src: phonePeLogo, size: 32 },
+  { name: "Google Pay", src: googlePayLogo, size: 20 },
+];
 
 export function QtyStepper({
   value,
@@ -90,12 +99,12 @@ export function CartDrawer() {
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetContent
         aria-describedby={undefined}
-        className="cart-drawer flex w-[calc(100%-1rem)] flex-col gap-0 bg-background p-0 text-foreground sm:max-w-lg [&>button]:text-primary-foreground [&>button]:focus:ring-primary-foreground"
+        className="cart-drawer flex w-[calc(100%-1rem)] flex-col gap-0 bg-background p-0 text-foreground sm:max-w-lg [&>button]:text-primary"
       >
-        <div className="border-b border-border bg-primary px-5 py-5 pr-14 text-primary-foreground">
+        <div className="border-b border-border bg-background px-5 py-5 pr-14">
           <SheetTitle className="flex items-center gap-3 font-display text-3xl leading-none">
             Your cart
-            <span className="rounded-full bg-background px-2.5 py-1 font-sans text-xs text-primary">
+            <span className="rounded-full bg-primary px-2.5 py-1 font-sans text-xs text-primary-foreground">
               <span className="sr-only">Items in cart </span>
               {count}
             </span>
@@ -286,15 +295,35 @@ export function CartDrawer() {
                   The 30 ml cart offer has ended. Remove expired items to continue.
                 </p>
               )}
-              <Button
-                asChild
-                variant="outline"
-                className="w-full text-primary hover:bg-background hover:text-primary/80"
-                size="lg"
-                onClick={() => setOpen(false)}
-              >
-                <Link to="/cart">Proceed to checkout</Link>
-              </Button>
+              <div className="space-y-2">
+                <Button
+                  asChild
+                  size="lg"
+                  className="h-auto min-h-12 w-full justify-between gap-2 whitespace-normal bg-cart-checkout px-3 py-2 text-left font-bold text-cart-checkout-foreground hover:bg-cart-checkout/90"
+                  onClick={() => setOpen(false)}
+                >
+                  <Link to="/cart">
+                    <span>Proceed to Checkout</span>
+                    <span aria-hidden="true" className="flex shrink-0 items-center -space-x-1">
+                      {paymentMarks.map(({ name, src, size }) => (
+                        <span
+                          key={name}
+                          className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-background ring-1 ring-background"
+                        >
+                          <img src={src} alt={name} width={size} height={size} />
+                        </span>
+                      ))}
+                    </span>
+                  </Link>
+                </Button>
+                <p className="text-center text-[0.625rem] leading-tight text-cart-footer-note">
+                  Secure Payments{" "}
+                  <span aria-hidden="true" className="mx-1">·</span>{" "}
+                  Made in India{" "}
+                  <span aria-hidden="true" className="mx-1">·</span>{" "}
+                  Easy Returns
+                </p>
+              </div>
             </div>
           </>
         )}
