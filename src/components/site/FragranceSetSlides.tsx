@@ -45,14 +45,29 @@ export function FragranceSetSlides({ products }: { products: ProductWithVariants
     const select = () => setActiveSlide(api.selectedScrollSnap());
     select();
     api.on("select", select);
+    api.on("reInit", select);
     return () => {
       api.off("select", select);
+      api.off("reInit", select);
     };
   }, [api]);
 
   return (
-    <section className="border-y border-border bg-card px-4 py-10 sm:px-8 sm:py-14">
-      <Carousel setApi={setApi} aria-label="Ittrafa fragrance sets" className="mx-auto max-w-5xl">
+    <section
+      aria-labelledby="fragrance-set-heading"
+      className="bg-offer-band px-3 py-8 text-offer-foreground sm:px-8 md:py-12"
+    >
+      <div className="mx-auto mb-5 max-w-5xl">
+        <h2 id="fragrance-set-heading" className="font-display text-3xl sm:text-5xl">
+          Fragrance set offers
+        </h2>
+      </div>
+      <Carousel
+        setApi={setApi}
+        opts={{ align: "start" }}
+        aria-label="Ittrafa fragrance sets"
+        className="mx-auto max-w-5xl"
+      >
         <CarouselContent>
           {slides.map(({ type, title, description, size, fragrances }) => {
             const slugs = fragrances?.map(({ slug }) => slug) ?? COLLECTION_SLUGS;
@@ -69,69 +84,75 @@ export function FragranceSetSlides({ products }: { products: ProductWithVariants
               type === "trial" ? trialPackArtwork : undefined,
             );
             return (
-              <CarouselItem key={title} aria-label={title} className="flex flex-col">
-                <div className="mx-auto max-w-2xl text-center">
-                  <p className="eyebrow">Limited Offer · {size}</p>
-                  <h2 className="mt-2 font-display text-4xl sm:text-6xl">{title}</h2>
-                  <p className="mt-3 text-sm text-muted-foreground sm:text-base">{description}</p>
-                  <p className="mt-3 font-display text-3xl text-highlight">
-                    {formatINR(FIXED_COMBO_PRICES[type]!)}
-                  </p>
-                </div>
-                {fragrances ? (
-                  <div className="mx-auto my-7 grid max-w-3xl grid-cols-3 gap-2 sm:my-9 sm:gap-5">
-                    {fragrances.map(({ slug, name }) => (
-                      <figure key={slug} className="border border-highlight/30 bg-media">
+              <CarouselItem
+                key={title}
+                aria-label={title}
+                className="flex basis-[88%] md:basis-1/2"
+              >
+                <article className="flex w-full min-w-0 flex-col overflow-hidden rounded-sm bg-card text-card-foreground">
+                  {fragrances ? (
+                    <div className="grid aspect-[3/2] grid-cols-3 grid-rows-1 gap-px overflow-hidden bg-media">
+                      {fragrances.map(({ slug, name }) => (
                         <img
+                          key={slug}
                           src={resolveImage("asset:" + slug)}
                           alt={`Ittrafa ${name} bottle`}
                           width={1122}
                           height={1402}
-                          className="aspect-[4/5] w-full object-cover"
+                          className="h-full min-h-0 w-full object-cover"
                           loading="lazy"
                           decoding="async"
                         />
-                        <figcaption className="px-1 py-2 text-center text-xs font-semibold sm:py-3 sm:text-sm">
-                          {name}
-                        </figcaption>
-                      </figure>
-                    ))}
+                      ))}
+                    </div>
+                  ) : (
+                    <img
+                      src={trialPackArtwork}
+                      alt="Five pencil-shaped Ittrafa perfume bottles in a burgundy box"
+                      width={1536}
+                      height={1024}
+                      className="aspect-[3/2] w-full bg-media object-contain"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                  <div className="flex flex-1 flex-col p-4 sm:p-5">
+                    <p className="text-[11px] font-bold uppercase tracking-widest text-highlight">
+                      Limited Offer · {size}
+                    </p>
+                    <h3 className="mt-1 font-display text-3xl">{title}</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">{description}</p>
+                    <p className="mt-3 text-xl font-bold">{formatINR(FIXED_COMBO_PRICES[type]!)}</p>
+                    <div className="mt-auto pt-3">
+                      <p className="mb-3 border-t border-border pt-3 text-xs leading-relaxed text-muted-foreground">
+                        Buy this pack and save ₹300 on your next Full Collection.{" "}
+                        <Link
+                          to="/support"
+                          className="font-semibold text-highlight underline underline-offset-2"
+                        >
+                          Claim through support
+                        </Link>
+                      </p>
+                      <Button
+                        size="lg"
+                        className="w-full font-bold"
+                        disabled={!line}
+                        onClick={() => {
+                          if (!line) return;
+                          cart.add(line);
+                          cart.setOpen(true);
+                        }}
+                      >
+                        {line ? "Add to cart" : "Out of stock"}
+                      </Button>
+                    </div>
                   </div>
-                ) : (
-                  <img
-                    src={trialPackArtwork}
-                    alt="Five pencil-shaped Ittrafa perfume bottles in a burgundy box"
-                    width={1536}
-                    height={1024}
-                    className="mx-auto my-7 max-h-96 w-full max-w-3xl object-contain sm:my-9"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                )}
-                <div className="mt-auto text-center">
-                  <p className="mb-4 text-sm font-semibold">
-                    Buy this pack and save ₹300 on your next Full Collection.{" "}
-                    <Link to="/support" className="underline underline-offset-4">
-                      Claim through support
-                    </Link>
-                  </p>
-                  <Button
-                    size="lg"
-                    disabled={!line}
-                    onClick={() => {
-                      if (!line) return;
-                      cart.add(line);
-                      cart.setOpen(true);
-                    }}
-                  >
-                    {line ? "Add to cart" : "Out of stock"}
-                  </Button>
-                </div>
+                </article>
               </CarouselItem>
             );
           })}
         </CarouselContent>
-        <div className="mt-4 flex justify-center">
+        <div className="mt-2 flex justify-center md:hidden">
           {slides.map(({ title }, index) => (
             <button
               key={title}
@@ -139,7 +160,7 @@ export function FragranceSetSlides({ products }: { products: ProductWithVariants
               aria-label={`Show ${title}`}
               aria-current={activeSlide === index ? "true" : undefined}
               onClick={() => api?.scrollTo(index)}
-              className="grid size-11 place-items-center"
+              className="grid size-11 place-items-center focus-visible:outline-offer-foreground"
             >
               <span
                 className={`h-1.5 rounded-full bg-current transition-[width,opacity] ${activeSlide === index ? "w-6" : "w-1.5 opacity-50"}`}

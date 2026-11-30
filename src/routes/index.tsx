@@ -5,6 +5,7 @@ import { productsQuery } from "@/lib/queries";
 import { StructuredData } from "@/components/site/StructuredData";
 import { siteUrl } from "@/lib/site-url";
 import { FragranceSetSlides } from "@/components/site/FragranceSetSlides";
+import { FaqList } from "@/components/site/FaqList";
 import { SignatureProductCard } from "@/components/site/ProductCard";
 import { Reviews } from "@/components/site/Reviews";
 import { Button } from "@/components/ui/button";
@@ -36,6 +37,18 @@ function Home() {
         alternateName: "Itrafa",
         url: siteUrl("/"),
       }} />
+      <section className="bg-campaign text-foreground">
+        <div className="mx-auto flex max-w-7xl flex-col items-start gap-5 px-5 py-8 md:flex-row md:items-end md:justify-between md:px-8 md:py-12">
+          <div>
+            <p className="eyebrow font-bold">December Sale</p>
+            <h1 className="mt-3 font-sans text-4xl font-extrabold leading-none tracking-tight sm:text-6xl lg:text-7xl">Make an entrance.</h1>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">Try all five Ittrafa fragrances for ₹599 or pick up the 3-in-1 Combo for ₹900.</p>
+          </div>
+          <Button asChild size="lg" className="h-11 shrink-0 rounded-full px-6 font-bold">
+            <Link to="/offers">Shop December offers <ArrowUpRight aria-hidden="true" /></Link>
+          </Button>
+        </div>
+      </section>
       <section aria-label="Royal Oud campaign" className="bg-media">
         <img
           src={decemberHero}
@@ -43,26 +56,16 @@ function Home() {
           width={1536}
           height={1024}
           fetchPriority="high"
-          className="aspect-[4/5] w-full object-cover sm:aspect-[16/9]"
+          className="aspect-[5/6] w-full object-cover sm:aspect-[16/9]"
         />
       </section>
-      <section className="bg-primary text-primary-foreground">
-        <div className="mx-auto flex max-w-7xl flex-col items-start gap-5 px-5 py-8 md:flex-row md:items-end md:justify-between md:px-8 md:py-12">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-background">December Sale</p>
-            <h1 className="mt-2 font-sans text-4xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">Make an entrance.</h1>
-            <p className="mt-3 max-w-xl text-sm md:text-base">Find your signature scent. Try all five fragrances for ₹599 or pick up the 3-in-1 Combo for ₹900.</p>
-          </div>
-          <Button asChild size="lg" className="h-12 shrink-0 bg-background px-6 text-foreground hover:bg-card focus-visible:ring-background">
-            <Link to="/offers">Shop December offers <ArrowUpRight aria-hidden="true" /></Link>
-          </Button>
-        </div>
-      </section>
       <FragranceSetSlides products={products} />
-      <section id="collection" className="mx-auto max-w-7xl scroll-mt-20 px-3 py-8 sm:px-5 md:px-8 md:py-12">
-        <div className="mb-5 text-center">
-          <p className="eyebrow mb-3">The collection</p>
+      <section id="collection" className="mx-auto max-w-7xl scroll-mt-32 px-3 py-8 sm:px-5 md:px-8 md:py-12">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
           <h2 className="font-display text-3xl md:text-5xl">Five signatures</h2>
+          <Link to="/shop" className="inline-flex items-center gap-1 text-sm font-bold text-primary hover:underline">
+            Shop all <ArrowUpRight aria-hidden="true" className="size-4" />
+          </Link>
         </div>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
           {products.map((product) => (
@@ -76,6 +79,12 @@ function Home() {
           <Link to="/our-story" className="text-xs uppercase tracking-[0.25em] text-primary hover:underline">Read our story</Link>
         </div>
       </div>
+      <section aria-labelledby="home-faqs" className="light-surface border-t border-border bg-background py-9 md:py-12">
+        <div className="mx-auto max-w-3xl px-5">
+          <h2 id="home-faqs" className="mb-5 font-display text-3xl text-primary md:text-4xl">Order &amp; delivery FAQs</h2>
+          <FaqList />
+        </div>
+      </section>
     </>
   );
 }

@@ -1,6 +1,6 @@
 import { Logo } from "@/components/site/Logo";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Menu, Search, ShoppingBag, X } from "lucide-react";
+import { ArrowUpRight, House, LayoutGrid, Menu, PackageCheck, Search, ShoppingBag, Tag, X } from "lucide-react";
 import { useState } from "react";
 import { useCart } from "@/lib/cart";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -12,6 +12,36 @@ const NAV = [
   { to: "/contact", label: "Contact" },
   { to: "/support", label: "Help" },
 ] as const;
+
+const QUICK_LINKS = [
+  { to: "/", label: "Home", icon: House },
+  { to: "/shop", label: "Shop", icon: LayoutGrid },
+  { to: "/offers", label: "Offers", icon: Tag },
+  { to: "/order-status", label: "Track order", icon: PackageCheck },
+] as const;
+
+export function MobileShopNav() {
+  return (
+    <nav
+      aria-label="Quick shopping links"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] text-foreground shadow-[0_-4px_20px_rgb(36_19_24/0.06)] md:hidden"
+    >
+      <div className="grid h-[var(--mobile-nav-height)] grid-cols-4 px-2">
+        {QUICK_LINKS.map(({ to, label, icon: Icon }) => (
+          <Link
+            key={to}
+            to={to}
+            activeOptions={{ exact: true, includeSearch: false }}
+            className="flex flex-col items-center justify-center gap-1 border-t-2 border-transparent text-[11px] font-semibold text-muted-foreground hover:text-primary focus-visible:outline-offset-[-4px] data-[status=active]:border-primary data-[status=active]:text-primary"
+          >
+            <Icon aria-hidden="true" className="size-[18px]" />
+            {label}
+          </Link>
+        ))}
+      </div>
+    </nav>
+  );
+}
 
 export function SiteHeader() {
   const { count, setOpen } = useCart();
@@ -26,14 +56,21 @@ export function SiteHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background text-foreground">
-      <div className="mx-auto grid h-20 max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-3 md:flex md:justify-between md:gap-4 md:px-8">
+    <header className="sticky top-0 z-40 bg-header text-header-foreground">
+      <Link
+        to="/offers"
+        className="flex min-h-8 items-center justify-center gap-1.5 border-b border-border bg-card px-4 py-1.5 text-center text-[11px] font-bold tracking-wide text-highlight hover:underline focus-visible:outline-offset-[-3px]"
+      >
+        December Sale · Shop fragrance offers
+        <ArrowUpRight aria-hidden="true" className="size-3.5 shrink-0" />
+      </Link>
+      <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-3 [&_button:focus-visible]:outline-header-foreground [&_a:focus-visible]:outline-header-foreground md:flex md:h-[4.5rem] md:justify-between md:gap-4 md:px-8">
         <div className="col-start-1 row-start-1 md:hidden">
           <Sheet>
             <SheetTrigger aria-label="Open menu" className="grid size-11 place-items-center">
               <Menu className="h-5 w-5" />
             </SheetTrigger>
-            <SheetContent side="left" className="bg-background">
+            <SheetContent side="left" aria-describedby={undefined} className="bg-card">
               <SheetTitle className="sr-only">Menu</SheetTitle>
               <nav className="mt-10 flex flex-col gap-6 px-2">
                 {NAV.map((n) => (
@@ -55,17 +92,17 @@ export function SiteHeader() {
         <Link
           to="/"
           aria-label="ITTRAFA home"
-          className="col-start-2 row-start-1 shrink-0 justify-self-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+          className="col-start-2 row-start-1 shrink-0 justify-self-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4"
         >
           <Logo className="text-2xl md:text-3xl" />
         </Link>
 
-        <nav className="hidden items-center gap-10 md:flex">
+        <nav className="hidden items-center gap-5 md:flex lg:gap-10">
           {NAV.map((n) => (
             <Link
               key={n.to}
               to={n.to}
-              className="text-xs font-bold uppercase tracking-[0.25em] opacity-90 transition-opacity hover:opacity-100"
+              className="text-xs font-bold uppercase tracking-[0.15em] whitespace-nowrap opacity-90 transition-opacity hover:opacity-100 lg:tracking-[0.25em]"
               activeProps={{ className: "underline underline-offset-4" }}
             >
               {n.label}
@@ -74,13 +111,13 @@ export function SiteHeader() {
         </nav>
 
         <div className="col-start-3 row-start-1 ml-auto flex items-center md:gap-1">
-          <button aria-label="Search" onClick={() => setSearchOpen((s) => !s)} className="p-2 hover:opacity-75 max-md:grid max-md:size-11 max-md:place-items-center">
+          <button aria-label={searchOpen ? "Close search" : "Search"} aria-expanded={searchOpen} onClick={() => setSearchOpen((s) => !s)} className="p-2 hover:opacity-75 max-md:grid max-md:size-11 max-md:place-items-center">
             {searchOpen ? <X className="h-5 w-5" /> : <Search className="h-5 w-5" />}
           </button>
           <button aria-label={`Open cart, ${count} items`} onClick={() => setOpen(true)} className="relative p-2 hover:opacity-75 max-md:grid max-md:size-11 max-md:place-items-center">
             <ShoppingBag className="h-5 w-5" />
             {count > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground">
+              <span className="absolute right-0 top-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-card px-1 text-[10px] font-bold text-primary">
                 {count}
               </span>
             )}

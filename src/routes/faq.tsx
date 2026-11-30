@@ -1,5 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageHeader, Prose } from "@/components/site/PageShell";
+import { createFileRoute } from "@tanstack/react-router";
+import { FaqList } from "@/components/site/FaqList";
+import { PageHeader } from "@/components/site/PageShell";
 
 export const Route = createFileRoute("/faq")({
   head: () => ({
@@ -15,9 +16,9 @@ export const Route = createFileRoute("/faq")({
   component: () => (
     <div className="pb-10">
       <PageHeader title="FAQs" />
-      <Prose>
-        <h2>How do I check my order?</h2><p>Use the Order status page with your order number and the private access code shown after checkout.</p><h2>Which payment methods do you accept?</h2><p>UPI, cards and net banking through Razorpay, subject to availability.</p><h2>How long does delivery take?</h2><p>For help with delivery timing, <Link to="/support" className="underline">contact support</Link>. If you already have an order, have your order number and private access code ready.</p>
-      </Prose>
+      <div className="mx-auto max-w-3xl px-5">
+        <FaqList />
+      </div>
     </div>
   ),
 });

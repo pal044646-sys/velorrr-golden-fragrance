@@ -16,7 +16,7 @@ import hero from "@/assets/hero.jpg";
 import { shouldNoIndex, siteUrl } from "@/lib/site-url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CartProvider } from "@/lib/cart";
-import { SiteHeader } from "@/components/site/SiteHeader";
+import { MobileShopNav, SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { CartDrawer } from "@/components/site/CartDrawer";
 import { Toaster } from "@/components/ui/sonner";
@@ -74,7 +74,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       meta: [
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
-        { name: "theme-color", content: "#891832" },
+        { name: "theme-color", content: "#c5162b" },
         { title: "Ittrafa — Luxury Perfumes" },
         { name: "description", content: "Ittrafa luxury perfumes. Leave a lasting impression." },
         { property: "og:type", content: "website" },
@@ -142,6 +142,7 @@ function RootComponent() {
           <Outlet />
         </main>
         {!isAdmin && <SiteFooter />}
+        {!isAdmin && <MobileShopNav />}
         <CartDrawer />
         <Toaster />
       </CartProvider>

@@ -36,6 +36,14 @@
   --color-buy: var(--buy);
   --color-buy-foreground: var(--buy-foreground);
   --color-media: var(--media);
+  --color-header: var(--header);
+  --color-header-foreground: var(--header-foreground);
+  --color-campaign: var(--campaign);
+  --color-offer-band: var(--offer-band);
+  --color-offer-foreground: var(--offer-foreground);
+  --color-price-strip: var(--price-strip);
+  --color-price-foreground: var(--price-foreground);
+  --color-price-saving: var(--price-saving);
   --color-success: var(--success);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -52,41 +60,49 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* Red storefront surfaces and white highlights. */
 :root {
-  color-scheme: dark;
-  --radius: 0.125rem;
-  --brand-red: #891832;
-  --highlight: #fff;
-  --highlight-soft: rgb(255 255 255 / 10%);
-  --media: #430817;
-  --background: var(--brand-red);
-  --foreground: var(--highlight);
-  --card: #731126;
+  color-scheme: light;
+  --radius: 0.25rem;
+  --mobile-nav-height: 3.75rem;
+  --brand-red: #c5162b;
+  --header: var(--brand-red);
+  --header-foreground: #fff;
+  --campaign: #f8eade;
+  --offer-band: #a92033;
+  --offer-foreground: #fff;
+  --price-strip: #201619;
+  --price-foreground: #fff;
+  --price-saving: #a8efbf;
+  --highlight: #a71a2d;
+  --highlight-soft: #f9eaeb;
+  --media: #f1e4d9;
+  --background: #fffcf8;
+  --foreground: #241318;
+  --card: #fff;
   --card-foreground: var(--foreground);
-  --popover: #621021;
+  --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --primary: var(--highlight);
-  --primary-foreground: var(--media);
+  --primary: var(--brand-red);
+  --primary-foreground: #fff;
   --buy: var(--primary);
   --buy-foreground: var(--primary-foreground);
-  --secondary: #a32d48;
+  --secondary: #f5e8e5;
   --secondary-foreground: var(--foreground);
-  --muted: #76182c;
-  --muted-foreground: #f6d6df;
-  --accent: #a32d48;
+  --muted: #f4ece8;
+  --muted-foreground: #654f55;
+  --accent: #f9e5e7;
   --accent-foreground: var(--foreground);
-  --destructive: #ffb9c9;
-  --destructive-foreground: var(--media);
-  --success: #bcf2cf;
-  --border: #b85870;
-  --input: #e09aaa;
-  --ring: var(--highlight);
-  --chart-1: #fff;
-  --chart-2: #ffb9c9;
-  --chart-3: #ef93a8;
-  --chart-4: #e37995;
-  --chart-5: #d86a88;
+  --destructive: #ad163a;
+  --destructive-foreground: #fff;
+  --success: #186239;
+  --border: #e6d7d5;
+  --input: #ae727a;
+  --ring: var(--brand-red);
+  --chart-1: var(--brand-red);
+  --chart-2: #a92033;
+  --chart-3: #a95d43;
+  --chart-4: #ad5b7d;
+  --chart-5: #753b56;
   --sidebar: var(--background);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
@@ -99,23 +115,12 @@
 
 .cart-drawer,
 .light-surface {
-  color-scheme: light;
-  --background: #fff;
-  --foreground: #241318;
+  --background: var(--header-foreground);
   --card: var(--background);
-  --primary: var(--brand-red);
-  --primary-foreground: #fff;
-  --secondary: var(--brand-red);
-  --muted-foreground: #654f55;
-  --border: #eadce0;
-  --input: #b85870;
-  --ring: var(--brand-red);
-  --destructive: #ad163a;
-  --success: #186239;
 }
 
-.light-surface {
-  --highlight: var(--primary);
+.cart-drawer {
+  --secondary: var(--header);
 }
 
 @layer base {

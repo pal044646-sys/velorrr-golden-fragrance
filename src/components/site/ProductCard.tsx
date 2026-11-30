@@ -6,7 +6,6 @@ import { formatINR } from "@/lib/pricing";
 import type { ProductWithVariants } from "@/lib/store.functions";
 import { resolveImage } from "@/lib/product-images";
 
-// Homepage/shop card: price intentionally hidden, revealed on the product page.
 export function ProductCard({ product, priority = false }: { product: ProductWithVariants; priority?: boolean }) {
   return (
     <article className="group flex flex-col">
@@ -19,7 +18,7 @@ export function ProductCard({ product, priority = false }: { product: ProductWit
           loading={priority ? "eager" : "lazy"}
           className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
         />
-        <span className="absolute left-3 top-3 border border-highlight/50 bg-background/70 px-2 py-1 text-[10px] uppercase tracking-[0.25em] text-highlight backdrop-blur">
+        <span className="absolute left-3 top-3 border border-border bg-card px-2 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-highlight">
           {product.family}
         </span>
       </Link>
@@ -75,24 +74,28 @@ export function SignatureProductCard({ product }: { product: ProductWithVariants
   };
 
   return (
-    <article className="flex min-w-0 flex-col overflow-hidden bg-primary text-primary-foreground">
-      <Link to="/product/$slug" params={{ slug: product.slug }} className="block p-2 focus-visible:outline-background">
-        <img
-          src={image}
-          alt=""
-          width={1024}
-          height={1280}
-          loading="lazy"
-          className="aspect-square w-full object-contain"
-        />
-        <h3 className="mt-1 font-sans text-sm font-bold sm:text-lg">{product.name}</h3>
-        {variant && <p className="text-xs">{variant.size_label}</p>}
+    <article className="flex min-w-0 flex-col overflow-hidden rounded-sm border border-border bg-card text-card-foreground">
+      <Link to="/product/$slug" params={{ slug: product.slug }} className="block focus-visible:outline-offset-[-3px]">
+        <div className="aspect-square bg-media">
+          <img
+            src={image}
+            alt=""
+            width={1024}
+            height={1280}
+            loading="lazy"
+            className="h-full w-full object-contain"
+          />
+        </div>
+        <div className="px-2.5 py-2 sm:px-3">
+          <h3 className="font-sans text-sm font-bold sm:text-lg">{product.name}</h3>
+          {variant && <p className="text-xs text-muted-foreground">{product.family} · {variant.size_label}</p>}
+        </div>
       </Link>
-      <div className="mt-auto flex flex-wrap items-baseline gap-x-2 gap-y-1 bg-black px-2 py-2 text-highlight">
+      <div className="mt-auto flex flex-wrap items-baseline gap-x-2 gap-y-1 bg-price-strip px-2.5 py-2 text-price-foreground sm:px-3">
         {price !== undefined && <strong className="text-sm">{formatINR(price)}</strong>}
         {variant && discount > 0 && <>
-          <del className="text-xs text-highlight/70">{formatINR(variant.price_paise)}</del>
-          <span className="text-xs font-bold text-success">{discount}% OFF</span>
+          <del className="text-xs text-price-foreground/75">{formatINR(variant.price_paise)}</del>
+          <span className="text-xs font-bold text-price-saving">{discount}% OFF</span>
         </>}
         {price === undefined && <span className="text-xs">Unavailable</span>}
       </div>
@@ -102,7 +105,7 @@ export function SignatureProductCard({ product }: { product: ProductWithVariants
           aria-label={variant?.stock ? `Add ${product.name} to cart` : `${product.name} out of stock`}
           disabled={!variant?.stock}
           onClick={add}
-          className="w-full bg-background text-foreground hover:bg-card focus-visible:ring-background"
+          className="w-full font-bold"
         >
           {variant?.stock ? "Add to cart" : "Out of stock"}
         </Button>

@@ -8,10 +8,10 @@ export function SiteFooter() {
   const storedName = s?.business_name?.trim();
   const businessName = storedName && !/^vell?orrr$/i.test(storedName) ? storedName : "Ittrafa";
   return (
-    <footer className="light-surface border-t border-border bg-background text-foreground">
+    <footer className="light-surface border-t border-border bg-background pb-[calc(var(--mobile-nav-height)+env(safe-area-inset-bottom))] text-foreground md:pb-0">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-4 md:px-8">
         <div className="space-y-4">
-          <Logo />
+          <Logo className="text-primary" />
           <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">Leave a lasting impression.</p>
         </div>
         <div>

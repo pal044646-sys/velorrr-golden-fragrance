@@ -75,7 +75,7 @@ function ComboCard({ type, items }: { type: ComboType; items: Item[] }) {
   };
 
   return (
-    <section id={type} className="scroll-mt-28 flex flex-col border border-highlight/40 bg-card p-6">
+    <section id={type} className="scroll-mt-32 flex flex-col border border-highlight/40 bg-card p-6">
       <p className="eyebrow mb-2">{type === "five" ? "Buy 4, get 1 free" : type === "trial" ? "5 × 10 ml" : `Pick ${combo.count}`}</p>
       <h2 className="font-display text-3xl">{combo.title}</h2>
       <p className="mt-1 text-sm text-muted-foreground">{combo.blurb}</p>
