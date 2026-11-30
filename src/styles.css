@@ -97,6 +97,22 @@
   --sidebar-ring: var(--ring);
 }
 
+.cart-drawer {
+  color-scheme: light;
+  --background: #fff;
+  --foreground: #241318;
+  --card: var(--background);
+  --primary: var(--brand-red);
+  --primary-foreground: #fff;
+  --secondary: var(--brand-red);
+  --muted-foreground: #654f55;
+  --border: #eadce0;
+  --input: #b85870;
+  --ring: var(--brand-red);
+  --destructive: #ad163a;
+  --success: #186239;
+}
+
 @layer base {
   * {
     border-color: var(--color-border);

@@ -22,7 +22,7 @@ export function QtyStepper({
     <div className="inline-flex items-center border border-border">
       <button
         aria-label="Decrease quantity"
-        className="p-2 hover:text-highlight disabled:opacity-40"
+        className="p-2 hover:text-primary disabled:opacity-40"
         disabled={value <= 1}
         onClick={() => onChange(value - 1)}
       >
@@ -33,7 +33,7 @@ export function QtyStepper({
       </span>
       <button
         aria-label="Increase quantity"
-        className="p-2 hover:text-highlight disabled:opacity-40"
+        className="p-2 hover:text-primary disabled:opacity-40"
         disabled={value >= Math.min(max, 10)}
         onClick={() => onChange(value + 1)}
       >
@@ -63,12 +63,12 @@ export function CartDrawer() {
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetContent
         aria-describedby={undefined}
-        className="flex w-[calc(100%-1rem)] flex-col gap-0 bg-background p-0 sm:max-w-lg"
+        className="cart-drawer flex w-[calc(100%-1rem)] flex-col gap-0 bg-background p-0 text-foreground sm:max-w-lg [&>button]:text-primary-foreground [&>button]:focus:ring-primary-foreground"
       >
-        <div className="border-b border-border px-5 py-5 pr-14">
+        <div className="border-b border-border bg-primary px-5 py-5 pr-14 text-primary-foreground">
           <SheetTitle className="flex items-center gap-3 font-display text-3xl leading-none">
             Your cart
-            <span className="rounded-full bg-primary px-2.5 py-1 font-sans text-xs text-primary-foreground">
+            <span className="rounded-full bg-background px-2.5 py-1 font-sans text-xs text-primary">
               <span className="sr-only">Items in cart </span>
               {count}
             </span>
@@ -77,7 +77,7 @@ export function CartDrawer() {
         {lines.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
             <p className="text-muted-foreground">Your bag is empty.</p>
-            <Button asChild variant="outline" onClick={() => setOpen(false)}>
+            <Button asChild variant="outline" className="text-primary hover:bg-background hover:text-primary/80" onClick={() => setOpen(false)}>
               <Link to="/shop">Discover fragrances</Link>
             </Button>
           </div>
@@ -89,7 +89,7 @@ export function CartDrawer() {
                   <li key={l.variantId} className="flex gap-4 py-4">
                     {l.sizeLabel === SAMPLE_SIZE ? (
                       <div
-                        className="grid h-24 w-20 shrink-0 place-items-center bg-media"
+                        className="grid h-24 w-20 shrink-0 place-items-center"
                         aria-hidden="true"
                       >
                         <PouchArtwork name={l.name} />
@@ -141,8 +141,8 @@ export function CartDrawer() {
                   className="border-y border-border bg-card py-4"
                 >
                   <div className="mb-3 flex flex-wrap items-center gap-2 px-5">
-                    <h2 className="font-display text-xl">Lowest Price Ever</h2>
-                    <span className="bg-primary px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-primary-foreground">
+                    <h2 className="font-display text-xl text-primary">Lowest Price Ever</h2>
+                    <span className="border border-input px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-primary">
                       Limited Stock
                     </span>
                   </div>
@@ -162,7 +162,7 @@ export function CartDrawer() {
                           key={variant.id}
                           className="flex w-36 shrink-0 snap-start flex-col border border-border bg-background p-2 sm:w-40"
                         >
-                          <div className="grid h-24 place-items-center bg-media" aria-hidden="true">
+                          <div className="grid h-24 place-items-center" aria-hidden="true">
                             <PouchArtwork name={product.name} />
                           </div>
                           <p className="mt-2 font-semibold">{product.name}</p>
@@ -182,7 +182,8 @@ export function CartDrawer() {
                           </div>
                           <Button
                             size="sm"
-                            className="mt-3 w-full"
+                            variant="outline"
+                            className="mt-3 w-full text-primary hover:bg-background hover:text-primary/80"
                             aria-label={`Add ${product.name} 3 ml pouch`}
                             disabled={inCart >= limit}
                             onClick={() =>
@@ -213,7 +214,7 @@ export function CartDrawer() {
             </div>
             <div className="shrink-0 space-y-3 border-t border-border px-5 py-4">
               <div className="flex justify-between text-sm">
-                <span>Subtotal</span>
+                <span className="font-semibold text-primary">Subtotal</span>
                 <strong>{formatINR(subtotal)}</strong>
               </div>
               {savings > 0 && (
@@ -221,7 +222,7 @@ export function CartDrawer() {
                   You save {formatINR(savings)}
                 </p>
               )}
-              <Button asChild className="w-full" size="lg" onClick={() => setOpen(false)}>
+              <Button asChild variant="outline" className="w-full text-primary hover:bg-background hover:text-primary/80" size="lg" onClick={() => setOpen(false)}>
                 <Link to="/cart">Proceed to checkout</Link>
               </Button>
             </div>
