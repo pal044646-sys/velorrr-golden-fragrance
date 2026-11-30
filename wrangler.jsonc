@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "ittrafa-storefront",
+  "name": "velorrr-golden-fragrance",
   "compatibility_date": "2026-11-29",
   "workers_dev": false,
   "preview_urls": false,
@@ -32,8 +32,11 @@
     }
   ],
   "vars": {
-    "SUPABASE_URL": "https://uevuoxktrnqwiguhpapb.supabase.co",
-    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_WS7LezMUr6AEJ_ryrw8PeQ_XRZfMsjl"
+    "SUPABASE_URL": "https://lgrvjtfcousvohetqhei.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_JnziJhxiHUi-9TJa4ajjhQ_dqSQUF8W"
   },
-  "keep_vars": true
+  "keep_vars": true,
+  "ai": {
+    "binding": "AI"
+  }
 }

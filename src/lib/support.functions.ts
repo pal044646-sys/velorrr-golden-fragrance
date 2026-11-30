@@ -104,19 +104,15 @@ ${orderInfo}`;
 
     let reply = "";
     try {
-      const { generateResponse } = await import("@lovable.dev/ai-gateway");
-      const res = await generateResponse({
-        model: "openai/gpt-6-astra",
-        instructions,
-        input: [...(history ?? []), { role: "user", content: data.text }].map((m) => ({
+      const { generateConciergeReply } = await import("./concierge.server");
+      reply = await generateConciergeReply([
+        { role: "system", content: instructions },
+        ...(history ?? []).map((m) => ({
           role: m.role as "user" | "assistant",
           content: m.content,
         })),
-      });
-      const r = res as unknown as { output_text?: string; output?: { type: string; content?: { type: string; text?: string }[] }[] };
-      reply =
-        r.output_text ??
-        (r.output ?? []).flatMap((o) => (o.type === "message" ? o.content ?? [] : [])).filter((c) => c.type === "output_text").map((c) => c.text ?? "").join("");
+        { role: "user", content: data.text },
+      ]);
     } catch (e) {
       console.error("support chat AI error", e);
       reply = `Sorry, I couldn't answer just now. I'll pass this to our team. ${HANDOFF}`;
