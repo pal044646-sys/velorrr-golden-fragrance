@@ -1,4 +1,6 @@
+import { useQuery } from "@tanstack/react-query";
 import { COMBOS, comboPrice, type ComboType } from "./offers";
+import { getCartOffer } from "./checkout.functions";
 import { resolveImage } from "./product-images";
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
@@ -8,6 +10,7 @@ export type CartLine = {
   name: string;
   sizeLabel: string;
   unitPrice: number;
+  referenceUnitPrice?: number;
   image: string;
   quantity: number;
   stock: number;
@@ -21,7 +24,8 @@ type ComboSelection = {
 };
 
 export function makeComboCartLine(type: ComboType, items: ComboSelection[], image?: string): CartLine | null {
-  const price = comboPrice(type, items.map(({ v }) => v.price_paise));
+  const prices = items.map(({ v }) => v.price_paise);
+  const price = comboPrice(type, prices);
   if (price === null || items.some(({ v }) => v.stock <= 0)) return null;
   const first = items[0];
   const ids = items.map(({ v }) => v.id).sort();
@@ -31,10 +35,34 @@ export function makeComboCartLine(type: ComboType, items: ComboSelection[], imag
     name: `${COMBOS[type].title}: ${items.map(({ p }) => p.name).join(", ")}`,
     sizeLabel: first.v.size_label,
     unitPrice: price,
+    referenceUnitPrice: prices.every((value) => value > 0) ? prices.reduce((sum, value) => sum + value, 0) : undefined,
     image: image ?? resolveImage(first.p.image_url),
     quantity: 1,
     stock: Math.min(10, ...items.map(({ v }) => v.stock)),
     combo: { type, variantIds: ids },
+  };
+}
+
+export function useCartOfferCountdown(enabled: boolean) {
+  const { data, dataUpdatedAt, isError } = useQuery({
+    queryKey: ["cart-offer-window"],
+    queryFn: () => getCartOffer(),
+    enabled,
+    staleTime: Infinity,
+  });
+  const [, tick] = useState(0);
+  const deadline = data?.expiresAt == null ? null : dataUpdatedAt + data.expiresAt - data.serverNow;
+  useEffect(() => {
+    if (!enabled || deadline === null || deadline <= Date.now()) return;
+    const interval = window.setInterval(() => {
+      tick((previous) => previous + 1);
+      if (Date.now() >= deadline) window.clearInterval(interval);
+    }, 1000);
+    return () => window.clearInterval(interval);
+  }, [deadline, enabled]);
+  return {
+    seconds: deadline === null ? null : Math.max(0, Math.ceil((deadline - Date.now()) / 1000)),
+    unavailable: isError || data?.expiresAt === null,
   };
 }
 

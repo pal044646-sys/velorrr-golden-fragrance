@@ -12,13 +12,20 @@ export const COLLECTION_SLUGS: readonly string[] = [
 
 export const SAMPLE_SIZE = "3 ml";
 export const SAMPLE_REGULAR_PRICE = 50000;
+export const CART_OFFER_SIZE = "30 ml";
+export const CART_OFFER_PRICE = 34900;
+export const CART_OFFER_DURATION_MS = 30 * 60 * 1000;
 
 export function isBundleSize(size: string) {
-  return size === "30 ml" || size === "10 ml";
+  return size === CART_OFFER_SIZE || size === "10 ml";
+}
+
+export function isCartOfferVariant(size: string, slug: string) {
+  return size === CART_OFFER_SIZE && COLLECTION_SLUGS.includes(slug);
 }
 
 export function acceptsComboVariant(type: ComboType, size: string, slug: string) {
-  if (type === "box") return size === "30 ml" && COLLECTION_SLUGS.includes(slug);
+  if (type === "box") return isCartOfferVariant(size, slug);
   if (type === "trial") return size === "10 ml" && COLLECTION_SLUGS.includes(slug);
   return !isBundleSize(size) && size !== SAMPLE_SIZE;
 }

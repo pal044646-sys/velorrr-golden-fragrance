@@ -1,7 +1,12 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { computeTotals } from "./pricing";
-import { COMBOS, COMBO_TYPES, acceptsComboVariant, comboPrice, isBundleSize } from "./offers";
+import { CART_OFFER_PRICE, COMBOS, COMBO_TYPES, acceptsComboVariant, comboPrice, isBundleSize, isCartOfferVariant } from "./offers";
+
+export const getCartOffer = createServerFn({ method: "POST" }).handler(async () => {
+  const { startCartOffer } = await import("./cart-offer.server");
+  return startCartOffer();
+});
 
 const checkoutSchema = z
   .object({
@@ -63,13 +68,22 @@ export const createCheckout = createServerFn({ method: "POST" })
     }
 
     type V = NonNullable<typeof variants>[number];
-    if (data.items.some((item) => variants?.some((v) => v.id === item.variantId && isBundleSize(v.size_label)))) {
-      return { ok: false as const, error: "Sample and combo bottles are sold only in their sets." };
-    }
-    const lines: { v: V; quantity: number; unit: number; label?: string }[] = data.items.map((i) => {
+    const singleItems = data.items.map((i) => {
       const v = variants!.find((x) => x.id === i.variantId)!;
-      return { v, quantity: i.quantity, unit: v.price_paise };
+      return { v, quantity: i.quantity, cartOffer: isCartOfferVariant(v.size_label, v.products.slug) };
     });
+    if (singleItems.some(({ v, cartOffer }) => isBundleSize(v.size_label) && !cartOffer)) {
+      return { ok: false as const, error: "That bottle is only available in its set." };
+    }
+    if (singleItems.some((item) => item.cartOffer)) {
+      const { hasActiveCartOffer } = await import("./cart-offer.server");
+      if (!(await hasActiveCartOffer())) {
+        return { ok: false as const, error: "The 30 ml cart offer has expired. Remove the offer items to check out." };
+      }
+    }
+    const lines: { v: V; quantity: number; unit: number; label?: string }[] = singleItems.map(
+      ({ v, quantity, cartOffer }) => ({ v, quantity, unit: cartOffer ? CART_OFFER_PRICE : v.price_paise }),
+    );
     for (const c of data.combos) {
       const vs = c.variantIds.map((id) => variants!.find((x) => x.id === id)!);
       if (new Set(vs.map((v) => v.product_id)).size !== vs.length)

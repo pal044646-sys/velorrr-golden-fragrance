@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
-import { useCart } from "@/lib/cart";
+import { useCart, useCartOfferCountdown } from "@/lib/cart";
+import { isCartOfferVariant } from "@/lib/offers";
 import { settingsQuery } from "@/lib/queries";
 import { computeTotals, formatINR } from "@/lib/pricing";
 import { createCheckout, reportPaymentIssue, verifyPayment } from "@/lib/checkout.functions";
@@ -40,10 +41,15 @@ function CartPage() {
   const [form, setForm] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
+  const hasCartOffer = cart.lines.some((line) => !line.combo && isCartOfferVariant(line.sizeLabel, line.slug));
+  const { seconds, unavailable } = useCartOfferCountdown(hasCartOffer);
+  const checkingOffer = hasCartOffer && seconds === null && !unavailable;
+  const offerBlocked = hasCartOffer && (seconds === null || seconds === 0);
   const totals = computeTotals(cart.lines.map((l) => ({ unitPrice: l.unitPrice, quantity: l.quantity })), s ?? { shipping_fee_paise: 0, free_shipping_over_paise: 0, tax_percent: 0 });
 
   const pay = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (offerBlocked) return;
     setBusy(true);
     try {
       const res = await createCheckout({
@@ -105,7 +111,14 @@ function CartPage() {
             </div>
           ))}
         </div>
-        <Button type="submit" size="lg" variant="buy" className="w-full" disabled={busy}>{busy ? "Processing…" : `Pay ${formatINR(totals.total)}`}</Button>
+        {offerBlocked && (
+          <p className="rounded-sm border border-border bg-accent p-3 text-sm" role="status">
+            {checkingOffer
+              ? "Checking your 30 ml cart offer…"
+              : "Your 30 ml cart offer is unavailable. Remove those items to continue."}
+          </p>
+        )}
+        <Button type="submit" size="lg" variant="buy" className="w-full" disabled={busy || offerBlocked}>{busy ? "Processing…" : `Pay ${formatINR(totals.total)}`}</Button>
         <p className="text-xs text-muted-foreground">Secure payment by Razorpay: UPI, cards and net banking.</p>
       </form>
       <aside className="h-fit space-y-4 border border-border bg-card p-6">
