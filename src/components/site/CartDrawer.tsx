@@ -180,7 +180,7 @@ export function CartDrawer() {
                   className="border-y border-border bg-cart-offer py-4"
                 >
                   <div className="mb-3 flex flex-wrap items-center gap-2 px-5">
-                    <h2 id="cart-offers-heading" className="font-display text-xl text-primary">
+                    <h2 id="cart-offers-heading" className="font-display text-xl text-cart-offer-foreground">
                       Lowest Price Ever
                     </h2>
                     <span className="rounded-sm bg-primary px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-primary-foreground">

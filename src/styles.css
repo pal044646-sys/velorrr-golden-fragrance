@@ -45,6 +45,7 @@
   --color-price-foreground: var(--price-foreground);
   --color-price-saving: var(--price-saving);
   --color-cart-offer: var(--cart-offer);
+  --color-cart-offer-foreground: var(--cart-offer-foreground);
   --color-success: var(--success);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -75,6 +76,7 @@
   --price-foreground: #fff;
   --price-saving: #a8efbf;
   --cart-offer: #fbe9ed;
+  --cart-offer-foreground: #000;
   --highlight: #a71a2d;
   --highlight-soft: #f9eaeb;
   --media: #f1e4d9;
