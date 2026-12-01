@@ -4,7 +4,6 @@ type DragState = {
   slug: string;
   x: number;
   y: number;
-  showDock: boolean;
   slot: number | null;
 };
 
@@ -13,7 +12,7 @@ type DragSession = {
   pointerId: number;
   startX: number;
   startY: number;
-  showDock: boolean | null;
+  moved: boolean;
   events: AbortController;
 };
 
@@ -26,19 +25,21 @@ function targetSlot(x: number, y: number, activeSlot: number) {
 
 export function useGiftBoxDrag(activeSlot: number, onDrop: (slug: string, slot: number) => void) {
   const session = useRef<DragSession | null>(null);
+  const ignoreClick = useRef(false);
   const [dragging, setDragging] = useState<DragState | null>(null);
 
   useEffect(() => () => session.current?.events.abort(), []);
 
   function start(event: ReactPointerEvent<HTMLElement>, slug: string) {
     if (!event.isPrimary || event.button !== 0 || session.current) return;
+    ignoreClick.current = false;
     const events = new AbortController();
     session.current = {
       slug,
       pointerId: event.pointerId,
       startX: event.clientX,
       startY: event.clientY,
-      showDock: null,
+      moved: false,
       events,
     };
     if (event.pointerType === "touch") event.currentTarget.setPointerCapture(event.pointerId);
@@ -55,18 +56,15 @@ export function useGiftBoxDrag(activeSlot: number, onDrop: (slug: string, slot: 
     if (!current || current.pointerId !== event.pointerId) return;
     const { clientX: x, clientY: y } = event;
 
-    if (current.showDock === null) {
+    if (!current.moved) {
       if (Math.hypot(x - current.startX, y - current.startY) < 6) return;
-      const firstSlot = document.querySelector('[data-gift-box-main] [data-gift-box-slot="0"]');
-      const bounds = firstSlot?.getBoundingClientRect();
-      current.showDock = !bounds || bounds.top < 96 || bounds.bottom > window.innerHeight - 64;
+      current.moved = true;
     }
 
     setDragging({
       slug: current.slug,
       x,
       y,
-      showDock: current.showDock,
       slot: targetSlot(x, y, activeSlot),
     });
   }
@@ -74,13 +72,16 @@ export function useGiftBoxDrag(activeSlot: number, onDrop: (slug: string, slot: 
   function finish(event: PointerEvent) {
     const current = session.current;
     if (!current || current.pointerId !== event.pointerId) return;
-    const slot = current.showDock === null ? null : targetSlot(event.clientX, event.clientY, activeSlot);
+    const slot = current.moved ? targetSlot(event.clientX, event.clientY, activeSlot) : null;
+    ignoreClick.current = current.moved;
     reset();
     if (slot !== null) onDrop(current.slug, slot);
   }
 
   function cancel(event: PointerEvent) {
-    if (session.current?.pointerId === event.pointerId) reset();
+    if (session.current?.pointerId !== event.pointerId) return;
+    ignoreClick.current = session.current.moved;
+    reset();
   }
 
   function reset() {
@@ -89,5 +90,11 @@ export function useGiftBoxDrag(activeSlot: number, onDrop: (slug: string, slot: 
     setDragging(null);
   }
 
-  return { dragging, start };
+  function consumeDragClick() {
+    const consumed = ignoreClick.current;
+    ignoreClick.current = false;
+    return consumed;
+  }
+
+  return { dragging, start, consumeDragClick };
 }

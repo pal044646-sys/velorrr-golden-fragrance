@@ -1,4 +1,3 @@
-import { Plus } from "lucide-react";
 import giftBox from "@/assets/gift-box/gift-box.jpg";
 import { giftBoxBottles } from "@/lib/gift-box-images";
 
@@ -11,11 +10,11 @@ export function GiftBoxPreview({ slots, activeSlot, onSelectSlot, dragActive, dr
   dragActive?: boolean;
   dropSlot?: number | null;
 }) {
-  const dropEnabled = !!onSelectSlot || dragActive;
+  const interactive = !!onSelectSlot;
   return (
     <div
       data-gift-box-main={onSelectSlot ? "" : undefined}
-      data-gift-box-drop={dropEnabled ? "" : undefined}
+      data-gift-box-drop={interactive ? "" : undefined}
       className="relative isolate overflow-hidden bg-media"
     >
       <img
@@ -23,7 +22,7 @@ export function GiftBoxPreview({ slots, activeSlot, onSelectSlot, dragActive, dr
         alt="Red Ittrafa gift box"
         width={1200}
         height={900}
-        loading={dropEnabled ? "eager" : "lazy"}
+        loading={interactive ? "eager" : "lazy"}
         fetchPriority={onSelectSlot ? "high" : undefined}
         decoding="async"
         className="block aspect-[4/3] w-full"
@@ -34,15 +33,13 @@ export function GiftBoxPreview({ slots, activeSlot, onSelectSlot, dragActive, dr
           const content = bottle ? (
             <img
               src={bottle}
-              alt={dropEnabled ? "" : fragrance?.name ?? ""}
-              loading={dropEnabled ? "eager" : "lazy"}
+              alt={interactive ? "" : fragrance?.name ?? ""}
+              loading={interactive ? "eager" : "lazy"}
               decoding="async"
               draggable={false}
-              className="h-[88%] w-[86%] object-contain drop-shadow-md"
+              className="pointer-events-none h-[88%] w-[86%] object-contain drop-shadow-md"
             />
-          ) : (
-            <Plus aria-hidden="true" className="size-5 text-primary-foreground/75 sm:size-6" />
-          );
+          ) : null;
           const dropHighlight = dropSlot === index
             ? "bg-primary-foreground/25 ring-2 ring-primary-foreground"
             : dragActive ? "ring-1 ring-primary-foreground/70" : "";
@@ -52,15 +49,15 @@ export function GiftBoxPreview({ slots, activeSlot, onSelectSlot, dragActive, dr
               key={index}
               type="button"
               data-gift-box-slot={index}
-              aria-label={fragrance ? `Select slot ${index + 1}, ${fragrance.name}` : `Select empty slot ${index + 1}`}
-              aria-pressed={activeSlot === index}
+              aria-label={fragrance ? `Return ${fragrance.name} to the side` : `Select empty slot ${index + 1}`}
+              aria-pressed={fragrance ? undefined : activeSlot === index}
               onClick={() => onSelectSlot(index)}
-              className={`${slotClass} cursor-pointer hover:ring-1 hover:ring-primary-foreground aria-pressed:ring-2 aria-pressed:ring-primary-foreground focus-visible:outline-primary-foreground`}
+              className={`${slotClass} cursor-pointer hover:ring-1 hover:ring-primary-foreground focus-visible:outline-primary-foreground ${activeSlot === index ? "ring-1 ring-primary-foreground/75" : ""}`}
             >
               {content}
             </button>
           ) : (
-            <div key={index} data-gift-box-slot={dropEnabled ? index : undefined} className={slotClass}>{content}</div>
+            <div key={index} className={slotClass}>{content}</div>
           );
         })}
       </div>

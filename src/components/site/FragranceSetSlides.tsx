@@ -18,7 +18,7 @@ const slides = [
   {
     type: "box",
     title: "Buy all 3 in one pack",
-    description: "Start with Velvet Rose, Royal Oud and Midnight Noir, or pick your own three.",
+    description: "Pick any three of our five fragrances for your gift box.",
     size: "3 × 30 ml",
   },
   {
