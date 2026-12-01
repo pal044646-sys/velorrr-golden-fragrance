@@ -1,4 +1,4 @@
-import { useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 
 type DragState = {
   slug: string;
@@ -14,6 +14,7 @@ type DragSession = {
   startX: number;
   startY: number;
   showDock: boolean | null;
+  events: AbortController;
 };
 
 function targetSlot(x: number, y: number, activeSlot: number) {
@@ -27,19 +28,29 @@ export function useGiftBoxDrag(activeSlot: number, onDrop: (slug: string, slot: 
   const session = useRef<DragSession | null>(null);
   const [dragging, setDragging] = useState<DragState | null>(null);
 
-  function start(event: PointerEvent<HTMLElement>, slug: string) {
+  useEffect(() => () => session.current?.events.abort(), []);
+
+  function start(event: ReactPointerEvent<HTMLElement>, slug: string) {
     if (!event.isPrimary || event.button !== 0 || session.current) return;
+    const events = new AbortController();
     session.current = {
       slug,
       pointerId: event.pointerId,
       startX: event.clientX,
       startY: event.clientY,
       showDock: null,
+      events,
     };
-    event.currentTarget.setPointerCapture(event.pointerId);
+    if (event.pointerType === "touch") event.currentTarget.setPointerCapture(event.pointerId);
+    // A mouse can release over a different element even when the drag started on a photo.
+    const options = { capture: true, signal: events.signal };
+    window.addEventListener("pointermove", move, options);
+    window.addEventListener("pointerup", finish, options);
+    window.addEventListener("pointercancel", cancel, options);
+    window.addEventListener("blur", reset, { signal: events.signal });
   }
 
-  function move(event: PointerEvent<HTMLElement>) {
+  function move(event: PointerEvent) {
     const current = session.current;
     if (!current || current.pointerId !== event.pointerId) return;
     const { clientX: x, clientY: y } = event;
@@ -60,20 +71,23 @@ export function useGiftBoxDrag(activeSlot: number, onDrop: (slug: string, slot: 
     });
   }
 
-  function finish(event: PointerEvent<HTMLElement>) {
+  function finish(event: PointerEvent) {
     const current = session.current;
     if (!current || current.pointerId !== event.pointerId) return;
     const slot = current.showDock === null ? null : targetSlot(event.clientX, event.clientY, activeSlot);
-    session.current = null;
-    setDragging(null);
+    reset();
     if (slot !== null) onDrop(current.slug, slot);
   }
 
-  function cancel(event: PointerEvent<HTMLElement>) {
-    if (session.current?.pointerId !== event.pointerId) return;
+  function cancel(event: PointerEvent) {
+    if (session.current?.pointerId === event.pointerId) reset();
+  }
+
+  function reset() {
+    session.current?.events.abort();
     session.current = null;
     setDragging(null);
   }
 
-  return { dragging, start, move, finish, cancel };
+  return { dragging, start };
 }

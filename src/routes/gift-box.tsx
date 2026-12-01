@@ -187,7 +187,7 @@ function GiftBoxPage() {
                     position={position}
                     inStock={inStock}
                     canAddSingle={inStock && singleQuantity < 10}
-                    drag={drag}
+                  startDrag={drag.start}
                     onChoose={() => placeFragrance(item, activeSlot)}
                     onAddSingle={() => addSingle(item)}
                   />
@@ -279,12 +279,12 @@ function GiftBoxPage() {
   );
 }
 
-function FragranceChoice({ item, position, inStock, canAddSingle, drag, onChoose, onAddSingle }: {
+function FragranceChoice({ item, position, inStock, canAddSingle, startDrag, onChoose, onAddSingle }: {
   item: BoxFragrance;
   position: number;
   inStock: boolean;
   canAddSingle: boolean;
-  drag: ReturnType<typeof useGiftBoxDrag>;
+  startDrag: ReturnType<typeof useGiftBoxDrag>["start"];
   onChoose: () => void;
   onAddSingle: () => void;
 }) {
@@ -303,12 +303,8 @@ function FragranceChoice({ item, position, inStock, canAddSingle, drag, onChoose
         data-gift-box-source={p.slug}
         className={`relative select-none bg-media ${draggable ? "cursor-grab active:cursor-grabbing" : ""}`}
         onPointerDown={(event) => {
-          if (draggable && event.pointerType !== "touch") drag.start(event, p.slug);
+          if (draggable && event.pointerType !== "touch") startDrag(event, p.slug);
         }}
-        onPointerMove={drag.move}
-        onPointerUp={drag.finish}
-        onPointerCancel={drag.cancel}
-        onLostPointerCapture={drag.cancel}
       >
         <img src={resolveImage(p.image_url)} alt="" width={1122} height={1402} loading="lazy" decoding="async" draggable={false} className="pointer-events-none aspect-square w-full object-cover" />
         {draggable && (
@@ -319,7 +315,7 @@ function FragranceChoice({ item, position, inStock, canAddSingle, drag, onChoose
             className="absolute top-2 right-2 grid size-11 touch-none place-items-center rounded-sm border border-border bg-card/95 text-primary shadow-sm"
             onPointerDown={(event) => {
               event.stopPropagation();
-              drag.start(event, p.slug);
+              startDrag(event, p.slug);
             }}
           >
             <Grip className="size-5" />
