@@ -1,6 +1,7 @@
 import { ChevronRight } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ProductDescription } from "@/components/site/ProductInformation";
+import { SingleFragranceRail, type SingleFragrance } from "@/components/site/SingleFragranceRail";
 import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { giftBoxBottles } from "@/lib/gift-box-images";
@@ -10,9 +11,16 @@ import { fragranceLayers, productEditorial } from "@/lib/product-editorial";
 import { productGallery } from "@/lib/product-images";
 import type { ProductWithVariants } from "@/lib/store.functions";
 
-export function GiftBoxFragranceDetails({ product }: { product: ProductWithVariants }) {
+export function GiftBoxFragranceDetails({ product, bottles, onAddSingle }: {
+  product: ProductWithVariants;
+  bottles: SingleFragrance[];
+  onAddSingle: (slug: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const pendingSingle = useRef<string | null>(null);
+
   return (
-    <Sheet>
+    <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
         <button
           type="button"
@@ -28,6 +36,13 @@ export function GiftBoxFragranceDetails({ product }: { product: ProductWithVaria
       </SheetTrigger>
       <SheetContent
         side="bottom"
+        onCloseAutoFocus={(event) => {
+          const slug = pendingSingle.current;
+          if (slug === null) return;
+          event.preventDefault();
+          pendingSingle.current = null;
+          onAddSingle(slug);
+        }}
         className="light-surface flex max-h-[88dvh] flex-col gap-0 overflow-hidden rounded-t-xl border-border bg-card p-0 sm:bottom-5 sm:mx-auto sm:w-[calc(100%_-_2rem)] sm:max-w-4xl sm:rounded-xl sm:border [&>button]:grid [&>button]:size-10 [&>button]:place-items-center [&>button]:rounded-full"
       >
         <SheetHeader className="shrink-0 space-y-1 border-b border-border px-4 py-4 pr-16 text-left sm:px-6 sm:pr-16">
@@ -42,6 +57,14 @@ export function GiftBoxFragranceDetails({ product }: { product: ProductWithVaria
             <FragranceGallery product={product} />
             <ProductDescription product={product} />
           </div>
+          <SingleFragranceRail
+            bottles={bottles}
+            onAdd={(slug) => {
+              if (pendingSingle.current !== null) return;
+              pendingSingle.current = slug;
+              setOpen(false);
+            }}
+          />
         </div>
       </SheetContent>
     </Sheet>

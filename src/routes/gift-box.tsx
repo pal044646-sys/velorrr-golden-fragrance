@@ -1,10 +1,10 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import giftBoxArtwork from "@/assets/gift-box/gift-box.jpg";
 import { GiftBoxFragranceDetails } from "@/components/site/GiftBoxFragranceDetails";
 import { GiftBoxPreview } from "@/components/site/GiftBoxPreview";
+import { SingleFragranceRail } from "@/components/site/SingleFragranceRail";
 import { useGiftBoxDrag } from "@/components/site/useGiftBoxDrag";
 import { Button } from "@/components/ui/button";
 import { cartQuantityForVariant, makeComboCartLine, useCart } from "@/lib/cart";
@@ -18,7 +18,6 @@ import type { ProductWithVariants, Variant } from "@/lib/store.functions";
 
 const boxCount = COMBOS.box.count;
 const boxPrice = FIXED_COMBO_PRICES.box!;
-const singlePrice = formatINR(CART_OFFER_REGULAR_PRICE, 0);
 const bottleOrder = ["midnight-noir", "ocean-veil", "royal-oud", "velvet-rose", "golden-aura"];
 const title = "Build Your 3-in-1 Perfume Gift Box | Ittrafa";
 const description = "Build an Ittrafa gift box with any three of our five fragrances in 30 ml bottles for ₹900.";
@@ -59,6 +58,12 @@ function GiftBoxPage() {
   const singleQuantity = ({ v }: BoxFragrance) =>
     cart.lines.find((line) => line.variantId === v.id && line.regular30ml)?.quantity ?? 0;
   const canAddSingle = (item: BoxFragrance) => available(item) > 0 && singleQuantity(item) < 10;
+  const singleBottles = fragrances.map((item) => ({
+    slug: item.p.slug,
+    name: item.p.name,
+    image_url: item.p.image_url,
+    canAdd: canAddSingle(item),
+  }));
   const giftLine = makeComboCartLine("box", chosen, giftBoxArtwork);
   const boxLimitReached = !!giftLine && cart.lines.some(
     (line) => line.variantId === giftLine.variantId && line.quantity >= 10,
@@ -91,8 +96,9 @@ function GiftBoxPage() {
     cart.setOpen(true);
   }
 
-  function addSingle(item: BoxFragrance) {
-    if (!canAddSingle(item)) return;
+  function addSingle(slug: string) {
+    const item = fragrances.find(({ p }) => p.slug === slug);
+    if (!item || !canAddSingle(item)) return;
     const { p, v } = item;
     cart.add({
       variantId: v.id,
@@ -187,7 +193,7 @@ function GiftBoxPage() {
               <ol className="divide-y divide-border px-4 md:px-5">
                 {chosen.map((item) => (
                   <li key={item.p.id}>
-                    <GiftBoxFragranceDetails product={item.p} />
+                    <GiftBoxFragranceDetails product={item.p} bottles={singleBottles} onAddSingle={addSingle} />
                     {available(item) <= 0 && <p className="pb-3 text-xs font-bold text-destructive">Unavailable for another box</p>}
                   </li>
                 ))}
@@ -207,23 +213,7 @@ function GiftBoxPage() {
               </Button>
             </div>
 
-            <details className="group border-t border-border px-4 py-3 md:px-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold [&::-webkit-details-marker]:hidden">
-                Single 30 ml bottles · {singlePrice} each
-                <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-primary transition-transform group-open:rotate-180" />
-              </summary>
-              <ul className="mt-2 divide-y divide-border">
-                {fragrances.map((item) => (
-                  <li key={item.p.id} className="flex items-center justify-between gap-2 py-2">
-                    <Link to="/product/$slug" params={{ slug: item.p.slug }} className="text-sm font-semibold hover:text-primary">{item.p.name}</Link>
-                    <Button type="button" size="sm" variant="outline" disabled={!canAddSingle(item)}
-                      aria-label={`Add single ${item.p.name} for ${singlePrice}`} onClick={() => addSingle(item)}>
-                      Add to cart
-                    </Button>
-                  </li>
-                ))}
-              </ul>
-            </details>
+            <SingleFragranceRail bottles={singleBottles} onAdd={addSingle} />
           </section>
         </div>
       </div>
