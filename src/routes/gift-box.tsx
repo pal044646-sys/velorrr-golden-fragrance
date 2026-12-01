@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import giftBoxArtwork from "@/assets/gift-box/gift-box.jpg";
+import { GiftBoxFragranceDetails } from "@/components/site/GiftBoxFragranceDetails";
 import { GiftBoxPreview } from "@/components/site/GiftBoxPreview";
 import { useGiftBoxDrag } from "@/components/site/useGiftBoxDrag";
 import { Button } from "@/components/ui/button";
@@ -121,7 +122,7 @@ function GiftBoxPage() {
           <p className="eyebrow text-primary">3 × 30 ml perfumes</p>
           <h1 className="mt-1 text-4xl leading-[0.96] font-bold md:text-6xl">Build your 3-in-1 Gift Box</h1>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
-            Tap a bottle on the right to place it in the box. Tap a bottle in the box to send it back.
+            Tap a bottle to move it between the strip and the box. Tap a selected name to see its photos and notes.
           </p>
         </header>
 
@@ -184,13 +185,10 @@ function GiftBoxPage() {
             <h2 id="chosen-fragrances" className="bg-offer-band px-4 py-3 text-2xl leading-none font-bold text-offer-foreground md:px-5">Inside your box</h2>
             {chosen.length > 0 && (
               <ol className="divide-y divide-border px-4 md:px-5">
-                {slots.map((item, index) => item && (
-                  <li key={index} className="py-3">
-                    <Link to="/product/$slug" params={{ slug: item.p.slug }} className="text-sm font-extrabold hover:text-primary">
-                      {item.p.name}
-                    </Link>
-                    <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{item.p.short_description}</p>
-                    {available(item) <= 0 && <p className="mt-0.5 text-xs font-bold text-destructive">Unavailable for another box</p>}
+                {chosen.map((item) => (
+                  <li key={item.p.id}>
+                    <GiftBoxFragranceDetails product={item.p} />
+                    {available(item) <= 0 && <p className="pb-3 text-xs font-bold text-destructive">Unavailable for another box</p>}
                   </li>
                 ))}
               </ol>

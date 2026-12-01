@@ -3,7 +3,7 @@ import { CalendarDays, ChevronDown, Clock3, Sparkles, SprayCan, UsersRound } fro
 import type { ReactNode } from "react";
 import pulsePointsImage from "@/assets/product-editorial/pulse-points.jpg";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { productEditorial } from "@/lib/product-editorial";
+import { fragranceLayers, productEditorial } from "@/lib/product-editorial";
 import type { ProductWithVariants } from "@/lib/store.functions";
 
 const heading = "font-display text-3xl font-semibold text-foreground md:text-4xl";
@@ -16,14 +16,6 @@ const concentrationRanges = [
 ];
 
 const pulsePoints = ["Behind the ears", "On your wrist", "On the neck"];
-
-function fragranceLayers(product: ProductWithVariants) {
-  return [
-    { name: "Top", notes: product.top_notes, moment: "The opening of the fragrance" },
-    { name: "Heart", notes: product.heart_notes, moment: "The scent as it settles" },
-    { name: "Base", notes: product.base_notes, moment: "The notes that linger" },
-  ].filter(({ notes }) => notes.trim().length > 0);
-}
 
 export function ProductNotes({ product }: { product: ProductWithVariants }) {
   const layers = fragranceLayers(product);

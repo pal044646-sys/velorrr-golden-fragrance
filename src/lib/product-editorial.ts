@@ -3,6 +3,7 @@ import velvetRoseLifestyle from "@/assets/product-editorial/velvet-rose.jpg";
 import midnightNoirLifestyle from "@/assets/product-editorial/midnight-noir.jpg";
 import goldenAuraLifestyle from "@/assets/product-editorial/golden-aura.jpg";
 import oceanVeilLifestyle from "@/assets/product-editorial/ocean-veil.jpg";
+import type { Product } from "./store.functions";
 
 type ProductEditorial = {
   description: string;
@@ -13,6 +14,14 @@ type ProductEditorial = {
   dateNight: string;
   audience: string;
 };
+
+export function fragranceLayers(product: Pick<Product, "top_notes" | "heart_notes" | "base_notes">) {
+  return [
+    { name: "Top", notes: product.top_notes, moment: "The opening of the fragrance" },
+    { name: "Heart", notes: product.heart_notes, moment: "The scent as it settles" },
+    { name: "Base", notes: product.base_notes, moment: "The notes that linger" },
+  ].filter(({ notes }) => notes.trim().length > 0);
+}
 
 export const productEditorial: Partial<Record<string, ProductEditorial>> = {
   "royal-oud": {
