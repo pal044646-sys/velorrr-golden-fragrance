@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { acceptsComboVariant, comboPrice } from "@/lib/offers";
+import { acceptsComboVariant, comboPrice, singleBottlePricing } from "@/lib/offers";
 
 describe("combo offers", () => {
   it("any one fragrance costs ₹799", () => expect(comboPrice("one", [120000])).toBe(79900));
@@ -19,5 +19,15 @@ describe("combo offers", () => {
     expect(acceptsComboVariant("trial", "10 ml", "new-fragrance")).toBe(false);
     expect(acceptsComboVariant("box", "10 ml", "royal-oud")).toBe(false);
     expect(acceptsComboVariant("two", "30 ml", "royal-oud")).toBe(false);
+  });
+  it("distinguishes a ₹550 single 30 ml bottle from the timed ₹349 offer", () => {
+    expect(singleBottlePricing("30 ml", "royal-oud", 0, true)).toEqual({ unitPrice: 55000, cartOffer: false });
+    expect(singleBottlePricing("30 ml", "royal-oud", 0)).toEqual({ unitPrice: 34900, cartOffer: true });
+  });
+  it("keeps other set bottles restricted and uses the stored price for retail bottles", () => {
+    expect(singleBottlePricing("10 ml", "royal-oud", 0, true)).toBeNull();
+    expect(singleBottlePricing("30 ml", "new-fragrance", 0, true)).toBeNull();
+    expect(singleBottlePricing("50 ml", "royal-oud", 249900, true)).toBeNull();
+    expect(singleBottlePricing("50 ml", "royal-oud", 249900)).toEqual({ unitPrice: 249900, cartOffer: false });
   });
 });

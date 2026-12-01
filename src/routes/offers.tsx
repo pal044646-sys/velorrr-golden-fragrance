@@ -1,15 +1,17 @@
 import trialPackArtwork from "@/assets/ittrafa-trial-pack.jpg";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
 import { productsQuery } from "@/lib/queries";
 import { PageHeader } from "@/components/site/PageShell";
-import { COMBOS, COMBO_TYPES, FIXED_COMBO_PRICES, acceptsComboVariant, comboPrice, type ComboType } from "@/lib/offers";
+import { BOX_DEFAULT_FRAGRANCES, COMBOS, COMBO_TYPES, FIXED_COMBO_PRICES, acceptsComboVariant, comboPrice, type ComboType } from "@/lib/offers";
 import { formatINR } from "@/lib/pricing";
 import { resolveImage } from "@/lib/product-images";
 import { makeComboCartLine, useCart } from "@/lib/cart";
 import { Reviews } from "@/components/site/Reviews";
+import { GiftBoxPreview } from "@/components/site/GiftBoxPreview";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/offers")({
   head: () => ({
@@ -34,6 +36,7 @@ function Offers() {
       <PageHeader eyebrow="December Sale" title="Perfume Offers & Gift Sets" intro="Discover your next signature scent with the Trial Pack, 30 ml Combo Box, or Full Collection." />
       <div className="grid gap-8 lg:grid-cols-3">
         {COMBO_TYPES.map((type) => {
+          if (type === "box") return <GiftBoxOffer key={type} />;
           const items = products.flatMap((p) => {
             const v = p.product_variants.find((variant) => acceptsComboVariant(type, variant.size_label, p.slug));
             return v ? [{ p, v }] : [];
@@ -45,6 +48,26 @@ function Offers() {
         <Reviews />
       </div>
     </div>
+  );
+}
+
+function GiftBoxOffer() {
+  return (
+    <section id="box" className="scroll-mt-32 flex flex-col border border-highlight/40 bg-card">
+      <Link to="/gift-box" aria-label="See the 3-in-1 Gift Box">
+        <GiftBoxPreview slots={BOX_DEFAULT_FRAGRANCES} />
+      </Link>
+      <div className="flex flex-1 flex-col p-6">
+        <h2 className="font-display text-3xl">{COMBOS.box.title}</h2>
+        <p className="mt-1 text-sm text-muted-foreground">{COMBOS.box.blurb}</p>
+        <p className="mt-3 font-display text-3xl text-highlight">{formatINR(FIXED_COMBO_PRICES.box!)}</p>
+        <div className="mt-auto pt-4">
+          <Button asChild size="lg" className="w-full font-bold">
+            <Link to="/gift-box">Build your gift box</Link>
+          </Button>
+        </div>
+      </div>
+    </section>
   );
 }
 

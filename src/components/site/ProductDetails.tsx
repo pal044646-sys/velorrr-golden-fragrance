@@ -158,7 +158,7 @@ export function ProductDetails({
               </Button>
             </div>
 
-            <Link to="/offers" className="group flex items-center overflow-hidden rounded-md border border-primary/40 bg-highlight-soft text-foreground hover:border-primary">
+            <Link to="/gift-box" className="group flex items-center overflow-hidden rounded-md border border-primary/40 bg-highlight-soft text-foreground hover:border-primary">
               <span className="flex w-20 shrink-0 flex-col items-center self-stretch justify-center border-r border-primary/20 px-1 py-3 text-primary sm:w-24">
                 {giftBoxDiscount > 0 ? (
                   <>

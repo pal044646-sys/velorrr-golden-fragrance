@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { COMBOS, comboPrice, type ComboType } from "./offers";
+import { CART_OFFER_REGULAR_PRICE, COMBOS, comboPrice, isCartOfferVariant, type ComboType } from "./offers";
 import { getCartOffer } from "./checkout.functions";
 import { resolveImage } from "./product-images";
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
@@ -14,9 +14,27 @@ export type CartLine = {
   image: string;
   quantity: number;
   stock: number;
+  regular30ml?: true;
   /** Set for combo-offer lines; variantId is then a synthetic key. */
   combo?: { type: ComboType; variantIds: string[] };
 };
+
+export function cartLineKey(line: CartLine) {
+  return line.regular30ml ? `regular-30ml-${line.variantId}` : line.variantId;
+}
+
+export function isTimedCartOfferLine(line: CartLine) {
+  return !line.combo && !line.regular30ml && isCartOfferVariant(line.sizeLabel, line.slug);
+}
+
+export function cartQuantityForVariant(lines: CartLine[], variantId: string) {
+  return lines.reduce((quantity, line) => {
+    const includesVariant = line.combo
+      ? line.combo.variantIds.includes(variantId)
+      : line.variantId === variantId;
+    return quantity + (includesVariant ? line.quantity : 0);
+  }, 0);
+}
 
 type ComboSelection = {
   p: { slug: string; name: string; image_url: string };
@@ -29,13 +47,16 @@ export function makeComboCartLine(type: ComboType, items: ComboSelection[], imag
   if (price === null || items.some(({ v }) => v.stock <= 0)) return null;
   const first = items[0];
   const ids = items.map(({ v }) => v.id).sort();
+  const referenceUnitPrice = type === "box"
+    ? items.length * CART_OFFER_REGULAR_PRICE
+    : prices.every((value) => value > 0) ? prices.reduce((sum, value) => sum + value, 0) : undefined;
   return {
     variantId: `combo-${type}-${ids.join("-")}`,
     slug: first.p.slug,
     name: `${COMBOS[type].title}: ${items.map(({ p }) => p.name).join(", ")}`,
     sizeLabel: first.v.size_label,
     unitPrice: price,
-    referenceUnitPrice: prices.every((value) => value > 0) ? prices.reduce((sum, value) => sum + value, 0) : undefined,
+    referenceUnitPrice,
     image: image ?? resolveImage(first.p.image_url),
     quantity: 1,
     stock: Math.min(10, ...items.map(({ v }) => v.stock)),
@@ -108,10 +129,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
       setOpen,
       add: (line) =>
         setLines((prev) => {
-          const existing = prev.find((l) => l.variantId === line.variantId);
-          if (existing)
+          const key = cartLineKey(line);
+          if (prev.some((l) => cartLineKey(l) === key))
             return prev.map((l) =>
-              l.variantId === line.variantId
+              cartLineKey(l) === key
                 ? { ...l, ...line, quantity: Math.min(l.quantity + line.quantity, line.stock, 10) }
                 : l,
             );
@@ -119,9 +140,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
         }),
       setQuantity: (id, q) =>
         setLines((prev) =>
-          prev.map((l) => (l.variantId === id ? { ...l, quantity: Math.max(1, Math.min(q, l.stock, 10)) } : l)),
+          prev.map((l) => (cartLineKey(l) === id ? { ...l, quantity: Math.max(1, Math.min(q, l.stock, 10)) } : l)),
         ),
-      remove: (id) => setLines((prev) => prev.filter((l) => l.variantId !== id)),
+      remove: (id) => setLines((prev) => prev.filter((l) => cartLineKey(l) !== id)),
       clear: () => setLines([]),
     }),
     [lines, open],

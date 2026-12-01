@@ -1,6 +1,7 @@
 import trialPackArtwork from "@/assets/ittrafa-trial-pack.jpg";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { GiftBoxPreview } from "@/components/site/GiftBoxPreview";
 import { Button } from "@/components/ui/button";
 import {
   Carousel,
@@ -9,29 +10,22 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 import { makeComboCartLine, useCart } from "@/lib/cart";
-import { COLLECTION_SLUGS, FIXED_COMBO_PRICES, acceptsComboVariant } from "@/lib/offers";
+import { BOX_DEFAULT_FRAGRANCES, COLLECTION_SLUGS, FIXED_COMBO_PRICES, acceptsComboVariant } from "@/lib/offers";
 import { formatINR } from "@/lib/pricing";
-import { resolveImage } from "@/lib/product-images";
 import type { ProductWithVariants } from "@/lib/store.functions";
 
 const slides = [
   {
     type: "box",
     title: "Buy all 3 in one pack",
-    description: "Velvet Rose, Royal Oud and Midnight Noir together in one box.",
+    description: "Start with Velvet Rose, Royal Oud and Midnight Noir, or pick your own three.",
     size: "3 × 30 ml",
-    fragrances: [
-      { slug: "velvet-rose", name: "Velvet Rose" },
-      { slug: "royal-oud", name: "Royal Oud" },
-      { slug: "midnight-noir", name: "Midnight Noir" },
-    ],
   },
   {
     type: "trial",
     title: "Trial Pack",
     description: "All five Ittrafa fragrances in pencil-shaped spray bottles.",
     size: "5 × 10 ml",
-    fragrances: null,
   },
 ] as const;
 
@@ -39,6 +33,12 @@ export function FragranceSetSlides({ products }: { products: ProductWithVariants
   const [api, setApi] = useState<CarouselApi>();
   const [activeSlide, setActiveSlide] = useState(0);
   const cart = useCart();
+  const trialItems = COLLECTION_SLUGS.flatMap((slug) => {
+    const p = products.find((product) => product.slug === slug);
+    const v = p?.product_variants.find((variant) => acceptsComboVariant("trial", variant.size_label, slug));
+    return p && v ? [{ p, v }] : [];
+  });
+  const trialLine = makeComboCartLine("trial", trialItems, trialPackArtwork);
 
   useEffect(() => {
     if (!api) return;
@@ -69,20 +69,7 @@ export function FragranceSetSlides({ products }: { products: ProductWithVariants
         className="mx-auto max-w-5xl"
       >
         <CarouselContent>
-          {slides.map(({ type, title, description, size, fragrances }) => {
-            const slugs = fragrances?.map(({ slug }) => slug) ?? COLLECTION_SLUGS;
-            const items = slugs.flatMap((slug) => {
-              const p = products.find((product) => product.slug === slug);
-              const v = p?.product_variants.find((variant) =>
-                acceptsComboVariant(type, variant.size_label, slug),
-              );
-              return p && v ? [{ p, v }] : [];
-            });
-            const line = makeComboCartLine(
-              type,
-              items,
-              type === "trial" ? trialPackArtwork : undefined,
-            );
+          {slides.map(({ type, title, description, size }) => {
             return (
               <CarouselItem
                 key={title}
@@ -90,28 +77,17 @@ export function FragranceSetSlides({ products }: { products: ProductWithVariants
                 className="flex basis-[88%] md:basis-1/2"
               >
                 <article className="flex w-full min-w-0 flex-col overflow-hidden rounded-sm bg-card text-card-foreground">
-                  {fragrances ? (
-                    <div className="grid aspect-[3/2] grid-cols-3 grid-rows-1 gap-px overflow-hidden bg-media">
-                      {fragrances.map(({ slug, name }) => (
-                        <img
-                          key={slug}
-                          src={resolveImage("asset:" + slug)}
-                          alt={`Ittrafa ${name} bottle`}
-                          width={1122}
-                          height={1402}
-                          className="h-full min-h-0 w-full object-cover"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      ))}
-                    </div>
+                  {type === "box" ? (
+                    <Link to="/gift-box" aria-label="See the 3-in-1 Gift Box" className="block">
+                      <GiftBoxPreview slots={BOX_DEFAULT_FRAGRANCES} />
+                    </Link>
                   ) : (
                     <img
                       src={trialPackArtwork}
                       alt="Five pencil-shaped Ittrafa perfume bottles in a burgundy box"
                       width={1536}
                       height={1024}
-                      className="aspect-[3/2] w-full bg-media object-contain"
+                      className="aspect-[4/3] w-full bg-media object-contain"
                       loading="lazy"
                       decoding="async"
                     />
@@ -120,7 +96,9 @@ export function FragranceSetSlides({ products }: { products: ProductWithVariants
                     <p className="text-[11px] font-bold uppercase tracking-widest text-highlight">
                       Limited Offer · {size}
                     </p>
-                    <h3 className="mt-1 font-display text-3xl">{title}</h3>
+                    <h3 className="mt-1 font-display text-3xl">
+                      {type === "box" ? <Link to="/gift-box" className="hover:text-primary">{title}</Link> : title}
+                    </h3>
                     <p className="mt-1 text-sm text-muted-foreground">{description}</p>
                     <p className="mt-3 text-xl font-bold">{formatINR(FIXED_COMBO_PRICES[type]!)}</p>
                     <div className="mt-auto pt-3">
@@ -133,18 +111,24 @@ export function FragranceSetSlides({ products }: { products: ProductWithVariants
                           Claim through support
                         </Link>
                       </p>
-                      <Button
-                        size="lg"
-                        className="w-full font-bold"
-                        disabled={!line}
-                        onClick={() => {
-                          if (!line) return;
-                          cart.add(line);
-                          cart.setOpen(true);
-                        }}
-                      >
-                        {line ? "Add to cart" : "Out of stock"}
-                      </Button>
+                      {type === "box" ? (
+                        <Button asChild size="lg" className="w-full font-bold">
+                          <Link to="/gift-box">Build your gift box</Link>
+                        </Button>
+                      ) : (
+                        <Button
+                          size="lg"
+                          className="w-full font-bold"
+                          disabled={!trialLine}
+                          onClick={() => {
+                            if (!trialLine) return;
+                            cart.add(trialLine);
+                            cart.setOpen(true);
+                          }}
+                        >
+                          {trialLine ? "Add to cart" : "Out of stock"}
+                        </Button>
+                      )}
                     </div>
                   </div>
                 </article>

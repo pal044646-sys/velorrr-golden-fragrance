@@ -10,6 +10,12 @@ export const COLLECTION_SLUGS: readonly string[] = [
   "ocean-veil",
 ];
 
+export const BOX_DEFAULT_FRAGRANCES = [
+  { slug: "velvet-rose", name: "Velvet Rose" },
+  { slug: "royal-oud", name: "Royal Oud" },
+  { slug: "midnight-noir", name: "Midnight Noir" },
+] as const;
+
 export const SAMPLE_SIZE = "3 ml";
 export const SAMPLE_REGULAR_PRICE = 50000;
 export const CART_OFFER_SIZE = "30 ml";
@@ -27,6 +33,17 @@ export function isRetailSize(size: string) {
 
 export function isCartOfferVariant(size: string, slug: string) {
   return size === CART_OFFER_SIZE && COLLECTION_SLUGS.includes(slug);
+}
+
+export function singleBottlePricing(size: string, slug: string, price: number, regular30ml = false) {
+  if (isCartOfferVariant(size, slug)) {
+    return {
+      unitPrice: regular30ml ? CART_OFFER_REGULAR_PRICE : CART_OFFER_PRICE,
+      cartOffer: !regular30ml,
+    };
+  }
+  if (regular30ml || isBundleSize(size)) return null;
+  return { unitPrice: price, cartOffer: false };
 }
 
 export function acceptsComboVariant(type: ComboType, size: string, slug: string) {

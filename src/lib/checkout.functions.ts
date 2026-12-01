@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { computeTotals } from "./pricing";
-import { CART_OFFER_PRICE, COMBOS, COMBO_TYPES, acceptsComboVariant, comboPrice, isBundleSize, isCartOfferVariant } from "./offers";
+import { COMBOS, COMBO_TYPES, acceptsComboVariant, comboPrice, singleBottlePricing } from "./offers";
 
 export const getCartOffer = createServerFn({ method: "POST" }).handler(async () => {
   const { startCartOffer } = await import("./cart-offer.server");
@@ -21,7 +21,11 @@ const checkoutSchema = z
       pincode: z.string().trim().regex(/^\d{6}$/, "Enter a 6-digit PIN code"),
     }),
     items: z
-      .array(z.object({ variantId: z.string().uuid(), quantity: z.number().int().min(1).max(10) }))
+      .array(z.object({
+        variantId: z.string().uuid(),
+        quantity: z.number().int().min(1).max(10),
+        regular30ml: z.literal(true).optional(),
+      }))
       .max(20)
       .default([]),
     combos: z
@@ -68,22 +72,21 @@ export const createCheckout = createServerFn({ method: "POST" })
     }
 
     type V = NonNullable<typeof variants>[number];
-    const singleItems = data.items.map((i) => {
-      const v = variants!.find((x) => x.id === i.variantId)!;
-      return { v, quantity: i.quantity, cartOffer: isCartOfferVariant(v.size_label, v.products.slug) };
-    });
-    if (singleItems.some(({ v, cartOffer }) => isBundleSize(v.size_label) && !cartOffer)) {
-      return { ok: false as const, error: "That bottle is only available in its set." };
+    const lines: { v: V; quantity: number; unit: number; label?: string }[] = [];
+    let requiresCartOffer = false;
+    for (const { variantId, quantity, regular30ml } of data.items) {
+      const v = variants!.find((x) => x.id === variantId)!;
+      const pricing = singleBottlePricing(v.size_label, v.products.slug, v.price_paise, regular30ml);
+      if (!pricing) return { ok: false as const, error: "That bottle is unavailable as a single fragrance." };
+      requiresCartOffer ||= pricing.cartOffer;
+      lines.push({ v, quantity, unit: pricing.unitPrice });
     }
-    if (singleItems.some((item) => item.cartOffer)) {
+    if (requiresCartOffer) {
       const { hasActiveCartOffer } = await import("./cart-offer.server");
       if (!(await hasActiveCartOffer())) {
         return { ok: false as const, error: "The 30 ml cart offer has expired. Remove the offer items to check out." };
       }
     }
-    const lines: { v: V; quantity: number; unit: number; label?: string }[] = singleItems.map(
-      ({ v, quantity, cartOffer }) => ({ v, quantity, unit: cartOffer ? CART_OFFER_PRICE : v.price_paise }),
-    );
     for (const c of data.combos) {
       const vs = c.variantIds.map((id) => variants!.find((x) => x.id === id)!);
       if (new Set(vs.map((v) => v.product_id)).size !== vs.length)

@@ -2,8 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
-import { useCart, useCartOfferCountdown } from "@/lib/cart";
-import { isCartOfferVariant } from "@/lib/offers";
+import { cartLineKey, isTimedCartOfferLine, useCart, useCartOfferCountdown } from "@/lib/cart";
 import { settingsQuery } from "@/lib/queries";
 import { computeTotals, formatINR } from "@/lib/pricing";
 import { createCheckout, reportPaymentIssue, verifyPayment } from "@/lib/checkout.functions";
@@ -41,7 +40,7 @@ function CartPage() {
   const [form, setForm] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
-  const hasCartOffer = cart.lines.some((line) => !line.combo && isCartOfferVariant(line.sizeLabel, line.slug));
+  const hasCartOffer = cart.lines.some(isTimedCartOfferLine);
   const { seconds, unavailable } = useCartOfferCountdown(hasCartOffer);
   const checkingOffer = hasCartOffer && seconds === null && !unavailable;
   const offerBlocked = hasCartOffer && (seconds === null || seconds === 0);
@@ -55,7 +54,11 @@ function CartPage() {
       const res = await createCheckout({
         data: {
           customer: { address_line2: "", ...form },
-          items: cart.lines.filter((l) => !l.combo).map((l) => ({ variantId: l.variantId, quantity: l.quantity })),
+          items: cart.lines.filter((l) => !l.combo).map((l) => ({
+            variantId: l.variantId,
+            quantity: l.quantity,
+            regular30ml: l.regular30ml,
+          })),
           combos: cart.lines.filter((l) => l.combo).map((l) => ({ type: l.combo!.type, variantIds: l.combo!.variantIds, quantity: l.quantity })),
         },
       });
@@ -124,13 +127,13 @@ function CartPage() {
       <aside className="h-fit space-y-4 border border-border bg-card p-6">
         <h2 className="font-display text-2xl">Your bag</h2>
         {cart.lines.map((l) => (
-          <div key={l.variantId} className="flex gap-3 text-sm">
+          <div key={cartLineKey(l)} className="flex gap-3 text-sm">
             <img src={l.image} alt={l.name} className="h-16 w-14 object-cover" />
             <div className="flex-1">
               <p>{l.name} · {l.sizeLabel}</p>
               <div className="mt-1 flex items-center gap-3">
-                <QtyStepper value={l.quantity} max={l.stock} onChange={(n) => cart.setQuantity(l.variantId, n)} />
-                <button className="text-xs text-muted-foreground hover:text-destructive" onClick={() => cart.remove(l.variantId)}>Remove</button>
+                <QtyStepper value={l.quantity} max={l.stock} onChange={(n) => cart.setQuantity(cartLineKey(l), n)} />
+                <button className="text-xs text-muted-foreground hover:text-destructive" onClick={() => cart.remove(cartLineKey(l))}>Remove</button>
               </div>
             </div>
             <p>{formatINR(l.unitPrice * l.quantity)}</p>

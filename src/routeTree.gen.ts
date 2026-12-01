@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as GiftBoxRouteImport } from './routes/gift-box'
 import { Route as GoogleShoppingDotxmlRouteImport } from './routes/google-shopping[.]xml'
 import { Route as OffersRouteImport } from './routes/offers'
 import { Route as OrderStatusRouteImport } from './routes/order-status'
@@ -48,6 +49,11 @@ const ContactRoute = ContactRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GiftBoxRoute = GiftBoxRouteImport.update({
+  id: '/gift-box',
+  path: '/gift-box',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GoogleShoppingDotxmlRoute = GoogleShoppingDotxmlRouteImport.update({
@@ -137,6 +143,7 @@ export interface FileRoutesByFullPath {
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/gift-box': typeof GiftBoxRoute
   '/google-shopping.xml': typeof GoogleShoppingDotxmlRoute
   '/offers': typeof OffersRoute
   '/order-status': typeof OrderStatusRoute
@@ -159,6 +166,7 @@ export interface FileRoutesByTo {
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/gift-box': typeof GiftBoxRoute
   '/google-shopping.xml': typeof GoogleShoppingDotxmlRoute
   '/offers': typeof OffersRoute
   '/order-status': typeof OrderStatusRoute
@@ -181,6 +189,7 @@ export interface FileRoutesById {
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/gift-box': typeof GiftBoxRoute
   '/google-shopping.xml': typeof GoogleShoppingDotxmlRoute
   '/offers': typeof OffersRoute
   '/order-status': typeof OrderStatusRoute
@@ -205,6 +214,7 @@ export interface FileRouteTypes {
     | '/cart'
     | '/contact'
     | '/faq'
+    | '/gift-box'
     | '/google-shopping.xml'
     | '/offers'
     | '/order-status'
@@ -227,6 +237,7 @@ export interface FileRouteTypes {
     | '/cart'
     | '/contact'
     | '/faq'
+    | '/gift-box'
     | '/google-shopping.xml'
     | '/offers'
     | '/order-status'
@@ -248,6 +259,7 @@ export interface FileRouteTypes {
     | '/cart'
     | '/contact'
     | '/faq'
+    | '/gift-box'
     | '/google-shopping.xml'
     | '/offers'
     | '/order-status'
@@ -271,6 +283,7 @@ export interface RootRouteChildren {
   CartRoute: typeof CartRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
+  GiftBoxRoute: typeof GiftBoxRoute
   GoogleShoppingDotxmlRoute: typeof GoogleShoppingDotxmlRoute
   OffersRoute: typeof OffersRoute
   OrderStatusRoute: typeof OrderStatusRoute
@@ -315,6 +328,13 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gift-box': {
+      id: '/gift-box'
+      path: '/gift-box'
+      fullPath: '/gift-box'
+      preLoaderRoute: typeof GiftBoxRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/google-shopping.xml': {
@@ -450,6 +470,7 @@ const rootRouteChildren: RootRouteChildren = {
   CartRoute: CartRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
+  GiftBoxRoute: GiftBoxRoute,
   GoogleShoppingDotxmlRoute: GoogleShoppingDotxmlRoute,
   OffersRoute: OffersRoute,
   OrderStatusRoute: OrderStatusRoute,

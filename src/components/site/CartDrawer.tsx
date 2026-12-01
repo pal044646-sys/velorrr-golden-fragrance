@@ -1,7 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Minus, Plus, Trash2 } from "lucide-react";
-import { useCart, useCartOfferCountdown, type CartLine } from "@/lib/cart";
+import {
+  cartLineKey,
+  cartQuantityForVariant,
+  isTimedCartOfferLine,
+  useCart,
+  useCartOfferCountdown,
+  type CartLine,
+} from "@/lib/cart";
 import {
   CART_OFFER_PRICE,
   CART_OFFER_REGULAR_PRICE,
@@ -75,9 +82,7 @@ export function CartDrawer() {
     );
     return variant ? [{ product, variant }] : [];
   });
-  const hasCartOffer = lines.some(
-    (line) => !line.combo && isCartOfferVariant(line.sizeLabel, line.slug),
-  );
+  const hasCartOffer = lines.some(isTimedCartOfferLine);
   const { seconds, unavailable } = useCartOfferCountdown(
     open && count > 0 && (hasCartOffer || cartOffers.some(({ variant }) => variant.stock > 0)),
   );
@@ -134,7 +139,7 @@ export function CartDrawer() {
               >
                 {pricedLines.map(({ line: l, reference }) => (
                   <li
-                    key={l.variantId}
+                    key={cartLineKey(l)}
                     className="flex gap-4 py-3 max-[360px]:gap-2.5 max-[360px]:py-2.5"
                   >
                     {l.sizeLabel === SAMPLE_SIZE ? (
@@ -183,11 +188,11 @@ export function CartDrawer() {
                         <QtyStepper
                           value={l.quantity}
                           max={l.stock}
-                          onChange={(n) => setQuantity(l.variantId, n)}
+                          onChange={(n) => setQuantity(cartLineKey(l), n)}
                         />
                         <button
                           aria-label={`Remove ${l.name}`}
-                          onClick={() => remove(l.variantId)}
+                          onClick={() => remove(cartLineKey(l))}
                           className="p-2 text-muted-foreground hover:text-destructive"
                         >
                           <Trash2 className="h-4 w-4" />
@@ -219,14 +224,11 @@ export function CartDrawer() {
                     className="flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:thin]"
                   >
                     {cartOffers.map(({ product, variant }) => {
-                      const bundled = lines.reduce(
-                        (quantity, line) =>
-                          quantity +
-                          (line.combo?.variantIds.includes(variant.id) ? line.quantity : 0),
-                        0,
-                      );
-                      const limit = Math.min(10, Math.max(0, variant.stock - bundled));
-                      const inCart = lines.find((l) => l.variantId === variant.id)?.quantity ?? 0;
+                      const inCart = lines.find(
+                        (line) => line.variantId === variant.id && isTimedCartOfferLine(line),
+                      )?.quantity ?? 0;
+                      const reserved = cartQuantityForVariant(lines, variant.id) - inCart;
+                      const limit = Math.min(10, Math.max(0, variant.stock - reserved));
                       const image = resolveImage(product.image_url);
                       return (
                         <li
@@ -364,12 +366,13 @@ export function CartDrawer() {
 function cartReferencePrice(line: CartLine, prices: ReadonlyMap<string, number>): number {
   if (!line.combo) {
     if (line.sizeLabel === SAMPLE_SIZE) return SAMPLE_REGULAR_PRICE;
-    if (line.unitPrice === CART_OFFER_PRICE && isCartOfferVariant(line.sizeLabel, line.slug)) {
+    if (line.unitPrice === CART_OFFER_PRICE && isTimedCartOfferLine(line)) {
       return CART_OFFER_REGULAR_PRICE;
     }
     return 0;
   }
   if (line.referenceUnitPrice !== undefined) return line.referenceUnitPrice;
+  if (line.combo.type === "box") return line.combo.variantIds.length * CART_OFFER_REGULAR_PRICE;
   const basePrices = line.combo.variantIds.map((id) => prices.get(id) ?? 0);
   return basePrices.every((price) => price > 0)
     ? basePrices.reduce((sum, price) => sum + price, 0)
