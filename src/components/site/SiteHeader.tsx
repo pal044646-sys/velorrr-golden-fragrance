@@ -26,7 +26,7 @@ export function MobileShopNav() {
   return (
     <nav
       aria-label="Quick shopping links"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] text-foreground shadow-[0_-4px_20px_rgb(36_19_24/0.06)] md:hidden"
+      className="mobile-shop-nav fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] text-foreground shadow-[0_-4px_20px_rgb(36_19_24/0.06)] md:hidden"
     >
       <div className="grid h-[var(--mobile-nav-height)] grid-cols-4 px-2">
         {QUICK_LINKS.map(({ to, label, icon: Icon }) => (

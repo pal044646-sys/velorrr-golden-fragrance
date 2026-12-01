@@ -53,25 +53,41 @@ export const getSettings = createServerFn({ method: "GET" }).handler(async () =>
 const reviewSchema = z.object({
   name: z.string().trim().min(1).max(60),
   city: z.string().trim().max(60).nullable().default(null),
-  product: z.enum(["Royal Oud", "Velvet Rose", "Midnight Noir", "Golden Aura", "Ocean Veil"]).nullable().default(null),
+  product: z.string().trim().min(1).max(120).nullable().default(null),
   rating: z.number().int().min(1).max(5),
   text: z.string().trim().min(5).max(600).refine((t) => !/(https?:\/\/|www\.)/i.test(t), "Links are not allowed"),
 });
 
-export const listReviews = createServerFn({ method: "GET" }).handler(async () => {
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { data } = await supabaseAdmin
-    .from("customer_reviews")
-    .select("id, name, city, product, rating, text")
-    .order("created_at", { ascending: false })
-    .limit(30);
-  return data ?? [];
-});
+const reviewFilter = z.object({ product: z.string().trim().min(1).max(120).optional() });
+
+export const listReviews = createServerFn({ method: "GET" })
+  .inputValidator((data: unknown) => reviewFilter.parse(data ?? {}))
+  .handler(async ({ data: filter }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const query = supabaseAdmin
+      .from("customer_reviews")
+      .select("id, name, city, product, rating, text")
+      .order("created_at", { ascending: false })
+      .limit(30);
+    const { data, error } = await (filter.product ? query.eq("product", filter.product) : query);
+    if (error) throw new Error("Could not load reviews");
+    return data ?? [];
+  });
 
 export const submitReview = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => reviewSchema.parse(d))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    if (data.product) {
+      const { data: product, error } = await supabaseAdmin
+        .from("products")
+        .select("id")
+        .eq("name", data.product)
+        .eq("active", true)
+        .limit(1)
+        .maybeSingle();
+      if (error || !product) return { ok: false };
+    }
     const { error } = await supabaseAdmin.from("customer_reviews").insert({ ...data, city: data.city || null });
     return { ok: !error };
   });

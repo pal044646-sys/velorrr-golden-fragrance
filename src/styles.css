@@ -133,6 +133,10 @@
   --secondary: var(--background);
 }
 
+body:has([data-product-purchase-bar]) .mobile-shop-nav {
+  display: none;
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
