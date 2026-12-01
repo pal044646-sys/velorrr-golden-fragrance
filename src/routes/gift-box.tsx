@@ -1,6 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import closedGiftBoxArtwork from "@/assets/gift-box/closed-gift-box.jpg";
 import giftBoxArtwork from "@/assets/gift-box/gift-box.jpg";
 import { GiftBoxFragranceDetails } from "@/components/site/GiftBoxFragranceDetails";
 import { GiftBoxPreview } from "@/components/site/GiftBoxPreview";
@@ -212,10 +213,29 @@ function GiftBoxPage() {
                 Add gift box to cart
               </Button>
             </div>
-
-            <SingleFragranceRail bottles={singleBottles} onAdd={addSingle} />
           </section>
         </div>
+        <figure id="gift-box-catalog" aria-labelledby="gift-box-catalog-title" className="mt-5 grid overflow-hidden rounded-md border border-border bg-offer-band text-offer-foreground md:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:mt-8">
+          <img
+            src={closedGiftBoxArtwork}
+            alt="Closed red Ittrafa gift box with gold lettering and a satin ribbon"
+            width={1200}
+            height={800}
+            loading="lazy"
+            decoding="async"
+            className="block aspect-[3/2] w-full object-cover md:aspect-[16/10]"
+          />
+          <figcaption className="grid place-items-center px-5 py-6 text-center md:p-8">
+            <h2 id="gift-box-catalog-title" className="font-display text-4xl leading-none font-semibold text-balance lg:text-6xl">
+              The Art of Fragrance
+            </h2>
+          </figcaption>
+        </figure>
+        {singleBottles.length > 0 && (
+          <div id="single-bottles" className="mt-5 min-w-0 scroll-mt-28 overflow-hidden rounded-md border-x border-b border-border lg:mt-8">
+            <SingleFragranceRail bottles={singleBottles} onAdd={addSingle} />
+          </div>
+        )}
       </div>
 
       {drag.dragging && draggedBottle && (
