@@ -1,20 +1,28 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ChevronRight, Gift, Star } from "lucide-react";
+import { ChevronRight, Clock3, Gift, Star, UsersRound } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { QtyStepper } from "@/components/site/CartDrawer";
 import { SignatureProductCard } from "@/components/site/ProductCard";
-import { ProductDescription, ProductFaqs, ProductNotes, ProductUse } from "@/components/site/ProductInformation";
+import { ProductCatalog, ProductDescription, ProductFaqs, ProductNotes, ProductUse } from "@/components/site/ProductInformation";
 import { Reviews } from "@/components/site/Reviews";
 import { StructuredData } from "@/components/site/StructuredData";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/cart";
+import { CART_OFFER_REGULAR_PRICE, COMBOS, FIXED_COMBO_PRICES } from "@/lib/offers";
 import { formatINR } from "@/lib/pricing";
+import { productEditorial } from "@/lib/product-editorial";
 import { productGallery, resolveImage } from "@/lib/product-images";
 import { reviewsQuery } from "@/lib/queries";
 import { SITE_ORIGIN, siteUrl } from "@/lib/site-url";
 import type { ProductWithVariants } from "@/lib/store.functions";
+
+const giftBoxCount = COMBOS.box.count;
+const giftBoxRegularPrice = giftBoxCount * CART_OFFER_REGULAR_PRICE;
+const giftBoxPrice = FIXED_COMBO_PRICES.box;
+const giftBoxSaving = giftBoxPrice === undefined ? 0 : giftBoxRegularPrice - giftBoxPrice;
+const giftBoxDiscount = Math.floor(giftBoxSaving * 100 / giftBoxRegularPrice);
 
 export function ProductDetails({
   product,
@@ -25,17 +33,21 @@ export function ProductDetails({
 }) {
   const cart = useCart();
   const navigate = useNavigate();
-  const { data: reviews } = useQuery(reviewsQuery(product.name));
+  const { data: reviewData } = useQuery(reviewsQuery(product.name));
   const [selectedId, setSelectedId] = useState(product.product_variants[0]?.id);
   const [quantity, setQuantity] = useState(1);
   const images = productGallery(product);
+  const editorial = productEditorial[product.slug];
+  const photos = [...new Set(images)].map((src, index) => ({
+    src,
+    alt: index === 0 ? `Ittrafa ${product.name} perfume bottle` : `Ittrafa ${product.name} product photo ${index + 1}`,
+  }));
+  if (editorial) photos.push({ src: editorial.image, alt: editorial.imageAlt });
   const variant = product.product_variants.find((item) => item.id === selectedId)
     ?? product.product_variants[0];
   const canBuy = !!variant && variant.stock > 0;
   const url = siteUrl("/product/" + encodeURIComponent(product.slug));
-  const average = reviews?.length
-    ? (reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length).toFixed(1)
-    : null;
+  const reviewSummary = reviewData?.summary;
   const purchaseText = variant && canBuy
     ? `Add to cart · ${formatINR(variant.price_paise * quantity)}`
     : "Out of stock";
@@ -97,14 +109,14 @@ export function ProductDetails({
             <h1 className="mt-1 font-display text-4xl font-semibold leading-tight md:text-6xl">{product.name}</h1>
             <a href="#product-reviews" className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
               <Star aria-hidden="true" className="size-4 fill-current" />
-              {average && reviews
-                ? `${average} (${reviews.length} ${reviews.length === 1 ? "review" : "reviews"})`
+              {reviewSummary && reviewSummary.average !== null
+                ? `${reviewSummary.average.toFixed(2)} (${reviewSummary.total} ${reviewSummary.total === 1 ? "review" : "reviews"})`
                 : "Customer reviews"}
             </a>
           </header>
 
           <div className="md:col-start-1 md:row-span-2 md:row-start-1">
-            <ProductGallery name={product.name} images={images} />
+            <ProductGallery name={product.name} images={images} performance={product.performance} unisex={!!editorial} />
           </div>
 
           <div className="space-y-5 px-4 md:col-start-2 md:row-start-2 md:px-0">
@@ -146,27 +158,45 @@ export function ProductDetails({
               </Button>
             </div>
 
-            <Link to="/offers" className="flex items-center gap-3 rounded-md border border-border bg-campaign p-4 text-foreground hover:border-primary">
-              <Gift aria-hidden="true" className="size-5 shrink-0 text-primary" />
-              <span className="min-w-0 flex-1">
-                <span className="block font-semibold">Explore perfume gift sets</span>
-                <span className="mt-0.5 block text-xs text-muted-foreground">3 × 30 ml Combo Box and 5 × 10 ml Trial Pack</span>
+            <Link to="/offers" className="group flex items-center overflow-hidden rounded-md border border-primary/40 bg-highlight-soft text-foreground hover:border-primary">
+              <span className="flex w-20 shrink-0 flex-col items-center self-stretch justify-center border-r border-primary/20 px-1 py-3 text-primary sm:w-24">
+                {giftBoxDiscount > 0 ? (
+                  <>
+                    <span className="text-2xl leading-none font-extrabold tabular-nums sm:text-3xl">{giftBoxDiscount}%</span>
+                    <span className="mt-1 text-[11px] leading-none font-bold tracking-wider">OFF</span>
+                  </>
+                ) : <Gift aria-hidden="true" className="size-6" />}
               </span>
-              <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-primary" />
+              <span className="min-w-0 flex-1 px-3 py-3">
+                <span className="block leading-tight font-bold group-hover:text-primary">Explore perfume gift sets</span>
+                {giftBoxPrice !== undefined && (
+                  <span className="mt-1 block text-xs font-semibold text-foreground">
+                    {giftBoxCount} × 30 ml for {formatINR(giftBoxPrice, 0)}
+                    {giftBoxSaving > 0 && <span className="text-primary"> · Save {formatINR(giftBoxSaving, 0)}</span>}
+                  </span>
+                )}
+                {giftBoxSaving > 0 && (
+                  <span className="mt-0.5 block text-[11px] text-muted-foreground">
+                    Compared with {formatINR(giftBoxRegularPrice, 0)} at regular bottle prices
+                  </span>
+                )}
+              </span>
+              <ChevronRight aria-hidden="true" className="mr-2 size-4 shrink-0 text-primary sm:mr-3" />
             </Link>
           </div>
         </div>
 
         <ProductNotes product={product} />
         <ProductDescription product={product} />
-        <Reviews productName={product.name} />
+        <ProductCatalog product={product} />
+        <Reviews productName={product.name} photos={photos} />
         <ProductUse product={product} />
         <ProductFaqs product={product} />
 
         {related.length > 0 && (
           <section aria-labelledby="product-recommendations" className="px-4 py-8 md:px-7 md:py-10">
             <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-              <h2 id="product-recommendations" className="font-display text-3xl font-semibold md:text-4xl">You may also like</h2>
+              <h2 id="product-recommendations" className="font-sans text-2xl font-extrabold md:text-4xl">YOU MAY ALSO LIKE</h2>
               <Link to="/shop" className="text-sm font-semibold text-primary hover:underline">Shop all perfumes</Link>
             </div>
             <div
@@ -196,8 +226,14 @@ export function ProductDetails({
   );
 }
 
-function ProductGallery({ name, images }: { name: string; images: string[] }) {
+function ProductGallery({ name, images, performance, unisex }: {
+  name: string;
+  images: string[];
+  performance: string;
+  unisex: boolean;
+}) {
   const [active, setActive] = useState(0);
+  const wearTime = performance.trim();
 
   return (
     <div>
@@ -211,6 +247,16 @@ function ProductGallery({ name, images }: { name: string; images: string[] }) {
           className="aspect-[4/5] max-h-[52svh] w-full object-contain md:max-h-none"
         />
       </div>
+      {(wearTime || unisex) && (
+        <div className="border-b border-border bg-highlight-soft px-4 py-2.5 md:mt-2 md:rounded-md md:border">
+          <p className="flex items-center gap-2 text-xs font-bold tracking-wide text-primary">
+            {wearTime
+              ? <Clock3 aria-hidden="true" className="size-4" />
+              : <UsersRound aria-hidden="true" className="size-4" />}
+            {wearTime || "Unisex fragrance"}
+          </p>
+        </div>
+      )}
       {images.length > 1 && (
         <div className="mt-3 flex gap-2 overflow-x-auto px-4 pb-1 md:px-0">
           {images.map((image, index) => (

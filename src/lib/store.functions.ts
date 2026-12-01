@@ -58,20 +58,49 @@ const reviewSchema = z.object({
   text: z.string().trim().min(5).max(600).refine((t) => !/(https?:\/\/|www\.)/i.test(t), "Links are not allowed"),
 });
 
-const reviewFilter = z.object({ product: z.string().trim().min(1).max(120).optional() });
+const reviewFilter = z.object({
+  product: z.string().trim().min(1).max(120).optional(),
+  includeSummary: z.boolean().optional(),
+});
 
 export const listReviews = createServerFn({ method: "GET" })
   .inputValidator((data: unknown) => reviewFilter.parse(data ?? {}))
-  .handler(async ({ data: filter }) => {
+  .handler(async ({ data: { product, includeSummary } }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const query = supabaseAdmin
       .from("customer_reviews")
       .select("id, name, city, product, rating, text")
       .order("created_at", { ascending: false })
       .limit(30);
-    const { data, error } = await (filter.product ? query.eq("product", filter.product) : query);
-    if (error) throw new Error("Could not load reviews");
-    return data ?? [];
+
+    const [recent, breakdown] = await Promise.all([
+      product ? query.eq("product", product) : query,
+      product && includeSummary ? Promise.all([5, 4, 3, 2, 1].map(async (rating) => {
+        const { count, error } = await supabaseAdmin
+          .from("customer_reviews")
+          .select("rating", { count: "exact", head: true })
+          .eq("product", product)
+          .eq("rating", rating);
+        if (error || count === null) throw new Error("Could not load rating counts");
+        return { rating, count };
+      })) : null,
+    ]);
+
+    if (recent.error) throw new Error("Could not load reviews");
+    const reviews = recent.data ?? [];
+    if (!breakdown) return reviews;
+
+    const total = breakdown.reduce((sum, row) => sum + row.count, 0);
+    return {
+      reviews,
+      summary: {
+        breakdown,
+        total,
+        average: total > 0
+          ? breakdown.reduce((sum, { rating, count }) => sum + rating * count, 0) / total
+          : null,
+      },
+    };
   });
 
 export const submitReview = createServerFn({ method: "POST" })

@@ -1,7 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { ChevronDown, Ear, Hand, UserRound } from "lucide-react";
+import { CalendarDays, ChevronDown, Clock3, Sparkles, SprayCan, UsersRound } from "lucide-react";
 import type { ReactNode } from "react";
+import pulsePointsImage from "@/assets/product-editorial/pulse-points.jpg";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { productEditorial } from "@/lib/product-editorial";
 import type { ProductWithVariants } from "@/lib/store.functions";
 
 const heading = "font-display text-3xl font-semibold text-foreground md:text-4xl";
@@ -13,19 +15,18 @@ const concentrationRanges = [
   { name: "Eau de cologne", range: "3–8%" },
 ];
 
-const pulsePoints = [
-  { label: "Wrists", icon: Hand },
-  { label: "Neck", icon: UserRound },
-  { label: "Behind the ears", icon: Ear },
-];
+const pulsePoints = ["Behind the ears", "On your wrist", "On the neck"];
 
-export function ProductNotes({ product }: { product: ProductWithVariants }) {
-  const layers = [
+function fragranceLayers(product: ProductWithVariants) {
+  return [
     { name: "Top", notes: product.top_notes, moment: "The opening of the fragrance" },
     { name: "Heart", notes: product.heart_notes, moment: "The scent as it settles" },
     { name: "Base", notes: product.base_notes, moment: "The notes that linger" },
   ].filter(({ notes }) => notes.trim().length > 0);
+}
 
+export function ProductNotes({ product }: { product: ProductWithVariants }) {
+  const layers = fragranceLayers(product);
   if (layers.length === 0) return null;
 
   return (
@@ -57,32 +58,41 @@ export function ProductNotes({ product }: { product: ProductWithVariants }) {
 }
 
 export function ProductDescription({ product }: { product: ProductWithVariants }) {
-  const description = product.description.includes("[Placeholder description:")
-    ? product.short_description
-    : product.description.trim() || product.short_description;
+  const editorial = productEditorial[product.slug];
+  const storedDescription = product.description.trim();
+  const description = storedDescription && !storedDescription.includes("[Placeholder description:")
+    ? storedDescription
+    : editorial?.description ?? product.short_description;
 
   const features = [
-    { label: "Fragrance family", value: product.family },
-    { label: "Character", value: product.character },
-    { label: "Occasion", value: product.occasion },
-    { label: "Concentration", value: product.concentration },
-    { label: "Performance", value: product.performance },
+    { label: "Fragrance family", value: product.family, icon: Sparkles },
+    { label: "Made for", value: editorial ? "Unisex" : "", icon: UsersRound },
+    { label: "Occasion", value: product.occasion, icon: CalendarDays },
+    { label: "Concentration", value: product.concentration, icon: SprayCan },
+    { label: "Wear time", value: product.performance, icon: Clock3 },
   ].filter(({ value }) => value.trim().length > 0);
 
   return (
     <section aria-labelledby="product-description" className="px-4 py-8 md:px-7 md:py-10">
       <h2 id="product-description" className={heading}>Product description</h2>
       <p className="mt-3 max-w-3xl whitespace-pre-line leading-relaxed text-foreground/85">{description}</p>
+      {features.length > 0 && (
+        <dl className="mt-5 grid max-w-3xl grid-cols-[repeat(auto-fit,minmax(6.25rem,1fr))] gap-2">
+          {features.map(({ label, value, icon: Icon }) => (
+            <div key={label} className="flex flex-col items-center rounded-md border border-border bg-card px-2 py-3 text-center sm:p-4">
+              <Icon aria-hidden="true" className="mb-2 size-6 text-primary sm:size-7" />
+              <dt className="text-xs font-semibold text-muted-foreground">{label}</dt>
+              <dd className="mt-1 text-xs font-bold text-foreground sm:text-sm">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
       <div className="mt-5 max-w-3xl">
-        {features.length > 0 && (
+        {product.character.trim() && (
           <Disclosure title="Key features">
-            <dl className="grid grid-cols-2 gap-x-4 gap-y-4">
-              {features.map(({ label, value }) => (
-                <div key={label}>
-                  <dt className="text-xs font-semibold text-primary">{label}</dt>
-                  <dd className="mt-1 text-sm text-foreground">{value}</dd>
-                </div>
-              ))}
+            <dl>
+              <dt className="text-xs font-semibold text-primary">Character</dt>
+              <dd className="mt-1 text-sm text-foreground">{product.character}</dd>
             </dl>
           </Disclosure>
         )}
@@ -100,25 +110,71 @@ export function ProductDescription({ product }: { product: ProductWithVariants }
   );
 }
 
+export function ProductCatalog({ product }: { product: ProductWithVariants }) {
+  const editorial = productEditorial[product.slug];
+  if (!editorial) return null;
+
+  const layers = fragranceLayers(product);
+
+  return (
+    <section aria-labelledby="product-catalog" className="overflow-hidden border-y border-border">
+      <div className="grid grid-cols-[minmax(0,5fr)_minmax(0,6fr)] bg-offer-band text-offer-foreground">
+        <div className="flex flex-col justify-center px-4 py-6 sm:px-8 md:px-10 lg:px-14">
+          <p className="eyebrow text-offer-foreground/90">{product.name}</p>
+          <h2 id="product-catalog" className="mt-2 text-2xl leading-[1.05] font-bold sm:text-4xl lg:text-6xl">
+            {editorial.headline}
+          </h2>
+          <p className="mt-3 text-xs font-semibold text-offer-foreground/90 sm:text-sm">
+            {product.family} · Unisex
+          </p>
+        </div>
+        <div className="relative aspect-[4/3] bg-media">
+          <img
+            src={editorial.image}
+            alt={editorial.imageAlt}
+            width={1120}
+            height={840}
+            loading="lazy"
+            className="absolute inset-0 size-full object-cover"
+          />
+        </div>
+      </div>
+      {layers.length > 0 && (
+        <dl aria-label="Fragrance profile" className="grid auto-cols-fr grid-flow-col divide-x divide-border bg-campaign px-2 py-4 md:px-7 md:py-6">
+          {layers.map(({ name, notes }) => (
+            <div key={name} className="min-w-0 px-2 sm:px-4">
+              <dt className="text-xs font-bold uppercase tracking-wider text-primary">{name}</dt>
+              <dd className="mt-1 text-xs leading-snug font-semibold sm:text-base">{notes}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </section>
+  );
+}
+
 export function ProductUse({ product }: { product: ProductWithVariants }) {
   return (
     <section aria-labelledby="how-to-use" className="border-b border-border bg-campaign px-4 py-8 md:px-7 md:py-10">
       <h2 id="how-to-use" className={heading}>How to use</h2>
-      {product.usage.trim() ? (
-        <p className="mt-3 max-w-3xl whitespace-pre-line leading-relaxed text-foreground/85">{product.usage}</p>
-      ) : (
-        <>
-          <p className="mt-2 leading-relaxed text-foreground/85">Spray lightly on clean skin at a pulse point and let the fragrance settle.</p>
-          <ul className="mt-4 grid max-w-3xl grid-cols-3 gap-2 sm:gap-4">
-            {pulsePoints.map(({ label, icon: Icon }) => (
-              <li key={label} className="flex min-w-0 flex-col items-center gap-2 rounded-md border border-border bg-card px-2 py-4 text-center sm:p-5">
-                <Icon aria-hidden="true" className="size-6 text-primary" />
-                <span className="text-xs font-bold sm:text-sm">{label}</span>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
+      <p className="mt-3 max-w-3xl whitespace-pre-line leading-relaxed text-foreground/85">
+        {product.usage.trim() || "Spray lightly on clean skin at a pulse point and let the fragrance settle."}
+      </p>
+      <figure className="mt-5 max-w-3xl overflow-hidden rounded-md border border-border">
+        <img
+          src={pulsePointsImage}
+          alt="Applying Ittrafa perfume behind the ear, on the inner wrist and on the side of the neck"
+          width={1440}
+          height={480}
+          loading="lazy"
+          className="block aspect-[3/1] w-full"
+        />
+        <figcaption className="grid grid-cols-3 divide-x divide-primary-foreground/30 bg-primary text-center text-primary-foreground">
+          {pulsePoints.map((label) => (
+            <span key={label} className="px-1 py-2.5 text-xs font-bold sm:text-sm">{label}</span>
+          ))}
+        </figcaption>
+      </figure>
       <div className="mt-7 max-w-3xl">
         <h3 className="font-display text-2xl font-semibold">Perfume concentration guide</h3>
         <dl className="mt-3 grid grid-cols-2 overflow-hidden rounded-md border border-border bg-card md:grid-cols-4">
@@ -147,6 +203,8 @@ export function ProductUse({ product }: { product: ProductWithVariants }) {
 
 export function ProductFaqs({ product }: { product: ProductWithVariants }) {
   const sizes = product.product_variants.map((variant) => variant.size_label);
+  const editorial = productEditorial[product.slug];
+  const layers = fragranceLayers(product);
   return (
     <section aria-labelledby="product-faqs" className="border-b border-border px-4 py-8 md:px-7 md:py-10">
       <h2 id="product-faqs" className={heading}>FAQs</h2>
@@ -154,21 +212,30 @@ export function ProductFaqs({ product }: { product: ProductWithVariants }) {
         <Disclosure title={`What does ${product.name} smell like?`}>
           <p>{product.short_description}</p>
         </Disclosure>
-        {(product.top_notes || product.heart_notes || product.base_notes) && (
+        {layers.length > 0 && (
           <Disclosure title={`What are the notes in ${product.name}?`}>
             <dl className="grid gap-2 sm:grid-cols-3">
-              {[
-                ["Top", product.top_notes],
-                ["Heart", product.heart_notes],
-                ["Base", product.base_notes],
-              ].filter(([, notes]) => notes.trim()).map(([label, notes]) => (
-                <div key={label}>
-                  <dt className="font-semibold">{label}</dt>
+              {layers.map(({ name, notes }) => (
+                <div key={name}>
+                  <dt className="font-semibold">{name}</dt>
                   <dd>{notes}</dd>
                 </div>
               ))}
             </dl>
           </Disclosure>
+        )}
+        {editorial && (
+          <>
+            <Disclosure title={`Is ${product.name} a sweet fragrance?`}>
+              <p>{editorial.sweetness}</p>
+            </Disclosure>
+            <Disclosure title={`Is ${product.name} good for date night?`}>
+              <p>{editorial.dateNight}</p>
+            </Disclosure>
+            <Disclosure title={`Who can enjoy ${product.name}?`}>
+              <p>{editorial.audience}</p>
+            </Disclosure>
+          </>
         )}
         {sizes.length > 0 && (
           <Disclosure title="Which bottle sizes can I choose?">

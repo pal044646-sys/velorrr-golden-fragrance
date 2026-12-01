@@ -13,6 +13,9 @@ export const settingsQuery = () =>
 export const reviewsQuery = (product?: string) =>
   queryOptions({
     queryKey: ["reviews", product ?? null],
-    queryFn: () => listReviews({ data: { product } }),
+    queryFn: async () => {
+      const result = await listReviews({ data: { product, includeSummary: !!product } });
+      return Array.isArray(result) ? { reviews: result, summary: null } : result;
+    },
     staleTime: 60_000,
   });
