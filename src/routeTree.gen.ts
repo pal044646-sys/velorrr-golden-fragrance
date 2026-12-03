@@ -10,19 +10,24 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AccountRouteImport } from './routes/account'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as GiftBoxRouteImport } from './routes/gift-box'
 import { Route as GoogleShoppingDotxmlRouteImport } from './routes/google-shopping[.]xml'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as OffersRouteImport } from './routes/offers'
 import { Route as OrderStatusRouteImport } from './routes/order-status'
 import { Route as OurStoryRouteImport } from './routes/our-story'
 import { Route as PerfumeGiftsRouteImport } from './routes/perfume-gifts'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ReturnsRouteImport } from './routes/returns'
 import { Route as ShippingPolicyRouteImport } from './routes/shipping-policy'
 import { Route as ShopRouteImport } from './routes/shop'
+import { Route as SignupRouteImport } from './routes/signup'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -34,6 +39,11 @@ import { Route as ApiPublicRazorpayWebhookRouteImport } from './routes/api/publi
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CartRoute = CartRouteImport.update({
@@ -51,6 +61,11 @@ const FaqRoute = FaqRouteImport.update({
   path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GiftBoxRoute = GiftBoxRouteImport.update({
   id: '/gift-box',
   path: '/gift-box',
@@ -59,6 +74,11 @@ const GiftBoxRoute = GiftBoxRouteImport.update({
 const GoogleShoppingDotxmlRoute = GoogleShoppingDotxmlRouteImport.update({
   id: '/google-shopping.xml',
   path: '/google-shopping.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OffersRoute = OffersRouteImport.update({
@@ -86,6 +106,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReturnsRoute = ReturnsRouteImport.update({
   id: '/returns',
   path: '/returns',
@@ -99,6 +124,11 @@ const ShippingPolicyRoute = ShippingPolicyRouteImport.update({
 const ShopRoute = ShopRouteImport.update({
   id: '/shop',
   path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -140,19 +170,24 @@ const ApiPublicRazorpayWebhookRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/gift-box': typeof GiftBoxRoute
   '/google-shopping.xml': typeof GoogleShoppingDotxmlRoute
+  '/login': typeof LoginRoute
   '/offers': typeof OffersRoute
   '/order-status': typeof OrderStatusRoute
   '/our-story': typeof OurStoryRoute
   '/perfume-gifts': typeof PerfumeGiftsRoute
   '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/returns': typeof ReturnsRoute
   '/shipping-policy': typeof ShippingPolicyRoute
   '/shop': typeof ShopRoute
+  '/signup': typeof SignupRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRouteWithChildren
   '/terms': typeof TermsRoute
@@ -163,19 +198,24 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/gift-box': typeof GiftBoxRoute
   '/google-shopping.xml': typeof GoogleShoppingDotxmlRoute
+  '/login': typeof LoginRoute
   '/offers': typeof OffersRoute
   '/order-status': typeof OrderStatusRoute
   '/our-story': typeof OurStoryRoute
   '/perfume-gifts': typeof PerfumeGiftsRoute
   '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/returns': typeof ReturnsRoute
   '/shipping-policy': typeof ShippingPolicyRoute
   '/shop': typeof ShopRoute
+  '/signup': typeof SignupRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/product/$slug': typeof ProductSlugRoute
@@ -186,19 +226,24 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/gift-box': typeof GiftBoxRoute
   '/google-shopping.xml': typeof GoogleShoppingDotxmlRoute
+  '/login': typeof LoginRoute
   '/offers': typeof OffersRoute
   '/order-status': typeof OrderStatusRoute
   '/our-story': typeof OurStoryRoute
   '/perfume-gifts': typeof PerfumeGiftsRoute
   '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/returns': typeof ReturnsRoute
   '/shipping-policy': typeof ShippingPolicyRoute
   '/shop': typeof ShopRoute
+  '/signup': typeof SignupRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRouteWithChildren
   '/terms': typeof TermsRoute
@@ -211,19 +256,24 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/account'
     | '/cart'
     | '/contact'
     | '/faq'
+    | '/forgot-password'
     | '/gift-box'
     | '/google-shopping.xml'
+    | '/login'
     | '/offers'
     | '/order-status'
     | '/our-story'
     | '/perfume-gifts'
     | '/privacy'
+    | '/reset-password'
     | '/returns'
     | '/shipping-policy'
     | '/shop'
+    | '/signup'
     | '/sitemap.xml'
     | '/support'
     | '/terms'
@@ -234,19 +284,24 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/account'
     | '/cart'
     | '/contact'
     | '/faq'
+    | '/forgot-password'
     | '/gift-box'
     | '/google-shopping.xml'
+    | '/login'
     | '/offers'
     | '/order-status'
     | '/our-story'
     | '/perfume-gifts'
     | '/privacy'
+    | '/reset-password'
     | '/returns'
     | '/shipping-policy'
     | '/shop'
+    | '/signup'
     | '/sitemap.xml'
     | '/terms'
     | '/product/$slug'
@@ -256,19 +311,24 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/account'
     | '/cart'
     | '/contact'
     | '/faq'
+    | '/forgot-password'
     | '/gift-box'
     | '/google-shopping.xml'
+    | '/login'
     | '/offers'
     | '/order-status'
     | '/our-story'
     | '/perfume-gifts'
     | '/privacy'
+    | '/reset-password'
     | '/returns'
     | '/shipping-policy'
     | '/shop'
+    | '/signup'
     | '/sitemap.xml'
     | '/support'
     | '/terms'
@@ -280,19 +340,24 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccountRoute: typeof AccountRoute
   CartRoute: typeof CartRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
   GiftBoxRoute: typeof GiftBoxRoute
   GoogleShoppingDotxmlRoute: typeof GoogleShoppingDotxmlRoute
+  LoginRoute: typeof LoginRoute
   OffersRoute: typeof OffersRoute
   OrderStatusRoute: typeof OrderStatusRoute
   OurStoryRoute: typeof OurStoryRoute
   PerfumeGiftsRoute: typeof PerfumeGiftsRoute
   PrivacyRoute: typeof PrivacyRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ReturnsRoute: typeof ReturnsRoute
   ShippingPolicyRoute: typeof ShippingPolicyRoute
   ShopRoute: typeof ShopRoute
+  SignupRoute: typeof SignupRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SupportRoute: typeof SupportRouteWithChildren
   TermsRoute: typeof TermsRoute
@@ -307,6 +372,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cart': {
@@ -330,6 +402,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/gift-box': {
       id: '/gift-box'
       path: '/gift-box'
@@ -342,6 +421,13 @@ declare module '@tanstack/react-router' {
       path: '/google-shopping.xml'
       fullPath: '/google-shopping.xml'
       preLoaderRoute: typeof GoogleShoppingDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/offers': {
@@ -379,6 +465,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/returns': {
       id: '/returns'
       path: '/returns'
@@ -398,6 +491,13 @@ declare module '@tanstack/react-router' {
       path: '/shop'
       fullPath: '/shop'
       preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -467,19 +567,24 @@ const SupportRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccountRoute: AccountRoute,
   CartRoute: CartRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
   GiftBoxRoute: GiftBoxRoute,
   GoogleShoppingDotxmlRoute: GoogleShoppingDotxmlRoute,
+  LoginRoute: LoginRoute,
   OffersRoute: OffersRoute,
   OrderStatusRoute: OrderStatusRoute,
   OurStoryRoute: OurStoryRoute,
   PerfumeGiftsRoute: PerfumeGiftsRoute,
   PrivacyRoute: PrivacyRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ReturnsRoute: ReturnsRoute,
   ShippingPolicyRoute: ShippingPolicyRoute,
   ShopRoute: ShopRoute,
+  SignupRoute: SignupRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SupportRoute: SupportRouteWithChildren,
   TermsRoute: TermsRoute,

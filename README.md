@@ -31,6 +31,8 @@ Use the same Supabase project for the browser and Worker. Apply the SQL migratio
 
 Configure the Razorpay webhook at `https://ittrafa.in/api/public/razorpay-webhook` for `payment.captured`, `order.paid`, and `payment.failed`. Set its signing secret on the Worker. Verify successful and failed payments, retries, stock updates, and delayed webhook delivery in test mode before enabling live payments.
 
+Before publishing customer signup, apply migration `0008_remove_first_signup_admin` to remove automatic admin assignment without changing existing roles. In Supabase Auth, allow the storefront's exact `/account` and `/reset-password` redirect URLs and confirm that confirmation and recovery emails arrive. Customer profiles store the display name in Supabase Auth user metadata. Order tracking still uses the order number and private access code.
+
 ## Deploy on Cloudflare Workers
 
 1. Add `ittrafa.in` as an active Cloudflare zone in the account that owns the Worker. The root `wrangler.jsonc` binds the Worker to the apex domain as a Custom Domain. Resolve any conflicting records before binding it and retain existing mail records.

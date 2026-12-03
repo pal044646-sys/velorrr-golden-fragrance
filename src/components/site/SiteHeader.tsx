@@ -1,6 +1,6 @@
 import { Logo } from "@/components/site/Logo";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { House, LayoutGrid, Menu, PackageCheck, Search, ShoppingBag, Tag, X } from "lucide-react";
+import { House, LayoutGrid, Menu, PackageCheck, Search, ShoppingBag, Tag, UserRound, X } from "lucide-react";
 import { useState } from "react";
 import { useCart } from "@/lib/cart";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -99,6 +99,11 @@ export function SiteHeader() {
                   </SheetClose>
                 ))}
                 <SheetClose asChild>
+                  <Link to="/account" className="text-sm font-bold text-muted-foreground hover:text-highlight">
+                    My account
+                  </Link>
+                </SheetClose>
+                <SheetClose asChild>
                   <Link to="/order-status" className="text-sm font-bold text-muted-foreground hover:text-highlight">
                     Track your order
                   </Link>
@@ -129,6 +134,9 @@ export function SiteHeader() {
         </nav>
 
         <div className="col-start-3 row-start-1 ml-auto flex items-center md:gap-1">
+          <Link to="/account" aria-label="My account" className="hidden p-2 hover:opacity-75 md:block">
+            <UserRound aria-hidden="true" className="size-5" />
+          </Link>
           <button aria-label={searchOpen ? "Close search" : "Search"} aria-expanded={searchOpen} onClick={() => setSearchOpen((s) => !s)} className="p-2 hover:opacity-75 max-md:grid max-md:size-11 max-md:place-items-center">
             {searchOpen ? <X className="h-5 w-5" /> : <Search className="h-5 w-5" />}
           </button>
