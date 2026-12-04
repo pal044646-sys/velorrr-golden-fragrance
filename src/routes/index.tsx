@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import decemberHero from "@/assets/ittrafa-december-royal-oud.jpg";
+import brandLogo from "@/assets/ittrafa-logo.jpg";
 import { productsQuery } from "@/lib/queries";
 import { StructuredData } from "@/components/site/StructuredData";
 import { siteUrl } from "@/lib/site-url";
@@ -10,6 +11,9 @@ import { SignatureProductCard } from "@/components/site/ProductCard";
 import { Reviews } from "@/components/site/Reviews";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight } from "lucide-react";
+
+const homeUrl = siteUrl("/");
+const storeId = `${homeUrl}#store`;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -32,10 +36,24 @@ function Home() {
     <>
       <StructuredData data={{
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        name: "Ittrafa",
-        alternateName: ["इत्राफा", "Itrafa", "Ittrafa Perfumes"],
-        url: siteUrl("/"),
+        "@graph": [
+          {
+            "@type": "WebSite",
+            name: "Ittrafa",
+            alternateName: ["इत्राफा", "Itrafa", "Ittrafa Perfumes"],
+            url: homeUrl,
+            publisher: { "@id": storeId },
+          },
+          {
+            "@type": "OnlineStore",
+            "@id": storeId,
+            name: "Ittrafa",
+            alternateName: "इत्राफा",
+            url: homeUrl,
+            logo: new URL(brandLogo, homeUrl).href,
+            description: "Indian perfume brand offering oud, floral and fresh fragrances, and perfume gift sets.",
+          },
+        ],
       }} />
       <section className="bg-campaign text-foreground">
         <div className="mx-auto flex max-w-7xl flex-col items-start gap-5 px-5 py-8 md:flex-row md:items-end md:justify-between md:px-8 md:py-12">
