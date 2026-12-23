@@ -3,6 +3,16 @@ import { Plus } from "lucide-react";
 
 const questions = [
   {
+    question: "What’s the difference between the Combo Pack and the Duo Pack?",
+    answer: (
+      <>
+        Choose three 30 ml fragrances for ₹900 with the 3-in-1 Combo Pack or two different
+        full-size fragrances for ₹1,499 with the Duo Pack.{" "}
+        <Link to="/offers" className="font-semibold text-primary underline">Shop both packs</Link>.
+      </>
+    ),
+  },
+  {
     question: "How do I track an order?",
     answer: (
       <>

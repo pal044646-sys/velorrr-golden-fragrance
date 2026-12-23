@@ -51,10 +51,8 @@ function PerfumeGifts() {
         <section className="space-y-2">
           <h2>Family perfume gift sets</h2>
           <p>
-            The Trial Pack includes all five Ittrafa fragrances in 10 ml sprays, so everyone can
-            try a different scent. The 30 ml Combo Box brings together Velvet Rose, Royal Oud and
-            Midnight Noir in three 30 ml bottles.{" "}
-            <Link to="/offers">Shop the perfume gift sets</Link>.
+            Choose three 30 ml fragrances for ₹900 with the 3-in-1 Combo Pack or two full-size fragrances for ₹1,499 with the Duo Pack.{" "}
+            <Link to="/offers">Shop both packs</Link>.
           </p>
         </section>
         <section className="space-y-2">

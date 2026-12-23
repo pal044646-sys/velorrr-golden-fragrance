@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { acceptsComboVariant, comboPrice, singleBottlePricing } from "@/lib/offers";
+import { COMBO_TYPES, acceptsComboVariant, comboPrice, singleBottlePricing } from "@/lib/offers";
 
 describe("combo offers", () => {
   it("any one fragrance costs ₹799", () => expect(comboPrice("one", [120000])).toBe(79900));
@@ -8,15 +8,15 @@ describe("combo offers", () => {
   it("all five: cheapest one is free", () =>
     expect(comboPrice("five", [100000, 120000, 130000, 140000, 150000])).toBe(540000));
   it("rejects wrong item counts", () => expect(comboPrice("two", [100000])).toBeNull());
-  it("prices the three-bottle box and five-bottle trial pack as whole sets", () => {
+  it("requires exactly three bottles for the ₹900 combo pack", () => {
     expect(comboPrice("box", [0, 0, 0])).toBe(90000);
-    expect(comboPrice("trial", [0, 0, 0, 0, 0])).toBe(59900);
-    expect(comboPrice("trial", [0, 0, 0])).toBeNull();
+    expect(comboPrice("box", [0, 0])).toBeNull();
+    expect(comboPrice("box", [0, 0, 0, 0])).toBeNull();
   });
   it("keeps set-only sizes out of the old offers and enforces the new set sizes", () => {
     expect(acceptsComboVariant("box", "30 ml", "royal-oud")).toBe(true);
-    expect(acceptsComboVariant("trial", "10 ml", "royal-oud")).toBe(true);
-    expect(acceptsComboVariant("trial", "10 ml", "new-fragrance")).toBe(false);
+    expect(COMBO_TYPES).not.toContain("trial");
+    for (const type of COMBO_TYPES) expect(acceptsComboVariant(type, "10 ml", "royal-oud")).toBe(false);
     expect(acceptsComboVariant("box", "10 ml", "royal-oud")).toBe(false);
     expect(acceptsComboVariant("two", "30 ml", "royal-oud")).toBe(false);
   });

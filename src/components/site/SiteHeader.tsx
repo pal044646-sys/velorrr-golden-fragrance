@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useCart } from "@/lib/cart";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
-const SALE_ANNOUNCEMENT = "TRIAL PACK LIMITED OFFER | FIRST TIME OFFER | FREE SHIPPING FOR LIMITED TIME";
+const SALE_ANNOUNCEMENT = "3-IN-1 COMBO PACK ₹900 | DUO PACK ₹1,499 | FREE SHIPPING FOR LIMITED TIME";
 
 const NAV = [
   { to: "/shop", label: "Shop" },

@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { CART_OFFER_REGULAR_PRICE, COMBOS, comboPrice, isCartOfferVariant, type ComboType } from "./offers";
+import { CART_OFFER_REGULAR_PRICE, COMBOS, COMBO_TYPES, comboPrice, isCartOfferVariant, type ComboType } from "./offers";
 import { getCartOffer } from "./checkout.functions";
 import { resolveImage } from "./product-images";
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
@@ -110,7 +110,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const raw = localStorage.getItem(KEY) ?? localStorage.getItem(LEGACY_KEY);
-      if (raw) setLines(JSON.parse(raw));
+      if (raw) {
+        const saved: CartLine[] = JSON.parse(raw);
+        setLines(saved.filter((line) => !line.combo || COMBO_TYPES.includes(line.combo.type)));
+      }
     } catch {}
     setLoaded(true);
   }, []);

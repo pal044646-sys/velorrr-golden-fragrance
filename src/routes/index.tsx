@@ -5,7 +5,8 @@ import brandLogo from "@/assets/ittrafa-logo.jpg";
 import { productsQuery } from "@/lib/queries";
 import { StructuredData } from "@/components/site/StructuredData";
 import { siteUrl } from "@/lib/site-url";
-import { FragranceSetSlides } from "@/components/site/FragranceSetSlides";
+import { ComboCard } from "@/components/site/ComboCard";
+import { GiftBoxOffer } from "@/components/site/GiftBoxOffer";
 import { FaqList } from "@/components/site/FaqList";
 import { SignatureProductCard } from "@/components/site/ProductCard";
 import { Reviews } from "@/components/site/Reviews";
@@ -60,10 +61,10 @@ function Home() {
           <div>
             <p className="eyebrow font-bold">December Sale</p>
             <h1 className="mt-3 font-sans text-4xl font-extrabold leading-none tracking-tight sm:text-6xl lg:text-7xl">Make an entrance.</h1>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">Try all five Ittrafa fragrances for ₹599 or pick up the 3-in-1 Combo for ₹900.</p>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">Choose three 30 ml fragrances for ₹900 with the Combo Pack or two full-size fragrances for ₹1,499 with the Duo Pack.</p>
           </div>
           <Button asChild size="lg" className="h-11 shrink-0 rounded-full px-6 font-bold">
-            <Link to="/offers">Shop December offers <ArrowUpRight aria-hidden="true" /></Link>
+            <Link to="/" hash="packs">Shop both packs <ArrowUpRight aria-hidden="true" /></Link>
           </Button>
         </div>
       </section>
@@ -77,7 +78,12 @@ function Home() {
           className="aspect-[5/6] w-full object-cover sm:aspect-[16/9]"
         />
       </section>
-      <FragranceSetSlides products={products} />
+      <div className="bg-offer-band px-4 py-8 md:py-12">
+        <div id="packs" className="mx-auto grid max-w-6xl scroll-mt-32 gap-6 md:grid-cols-2">
+          <GiftBoxOffer />
+          <ComboCard type="two" products={products} />
+        </div>
+      </div>
       <section id="collection" className="mx-auto max-w-7xl scroll-mt-32 px-3 py-8 sm:px-5 md:px-8 md:py-12">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
           <h2 className="font-display text-3xl md:text-5xl">Five signatures</h2>
