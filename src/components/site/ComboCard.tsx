@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { DuoCatalog } from "./DuoCatalog";
 import { toast } from "sonner";
 import { COMBOS, FIXED_COMBO_PRICES, acceptsComboVariant, comboPrice, type ComboType } from "@/lib/offers";
 import { formatINR } from "@/lib/pricing";
@@ -28,14 +29,16 @@ export function ComboCard({ type, products }: {
   const toggle = (id: string) =>
     setPicked((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : cur.length < combo.count ? [...cur, id] : cur));
 
-  const add = () => {
-    const line = makeComboCartLine(type, chosen);
+  const add = (selection: typeof items) => {
+    const line = makeComboCartLine(type, selection);
     if (soldOut || !line) return;
     cart.add(line);
     toast.success("Combo added to your bag");
     cart.setOpen(true);
     if (!isAll) setPicked([]);
   };
+
+  if (type === "two") return <DuoCatalog items={items} onAdd={add} />;
 
   return (
     <section id={type} className="scroll-mt-32 flex flex-col border border-highlight/40 bg-card p-5 text-card-foreground sm:p-6">
@@ -74,11 +77,11 @@ export function ComboCard({ type, products }: {
           )}
         </div>
         <button
-          onClick={add}
+          onClick={() => add(chosen)}
           disabled={price === null || soldOut || chosen.some((item) => item.v.stock <= 0)}
           className="bg-primary px-5 py-3 text-[11px] uppercase tracking-[0.25em] text-primary-foreground disabled:opacity-40"
         >
-          {type === "two" ? "Add Duo Pack" : "Add combo"}
+          Add combo
         </button>
       </div>
     </section>
