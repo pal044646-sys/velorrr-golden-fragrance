@@ -54,7 +54,7 @@ export function acceptsComboVariant(type: ComboType, size: string, slug: string)
 export const COMBOS: Record<ComboType, { title: string; count: number; blurb: string }> = {
   one: { title: "Single Signature", count: 1, blurb: "Any one fragrance for ₹799" },
   two: { title: "Duo Pack", count: 2, blurb: "Any two fragrances for ₹1,499" },
-  box: { title: "3-in-1 Combo Pack", count: 3, blurb: "Choose three 30 ml fragrances" },
+  box: { title: "30 ml Combo Box", count: 3, blurb: "Choose three 30 ml fragrances" },
   five: {
     title: "The Full Collection",
     count: 5,

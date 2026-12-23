@@ -80,7 +80,7 @@ function Home() {
       </section>
       <div className="bg-offer-band px-4 py-8 md:py-12">
         <div id="packs" className="mx-auto grid max-w-6xl scroll-mt-32 gap-6 md:grid-cols-2">
-          <GiftBoxOffer />
+          <GiftBoxOffer home />
           <ComboCard type="two" products={products} />
         </div>
       </div>

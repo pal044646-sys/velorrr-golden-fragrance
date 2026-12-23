@@ -20,7 +20,7 @@ import type { ProductWithVariants, Variant } from "@/lib/store.functions";
 const boxCount = COMBOS.box.count;
 const boxPrice = FIXED_COMBO_PRICES.box!;
 const bottleOrder = ["midnight-noir", "ocean-veil", "royal-oud", "velvet-rose", "golden-aura"];
-const title = "Build Your 3-in-1 Perfume Combo Pack | Ittrafa";
+const title = "Build Your 3-in-1 Perfume Gift Box | Ittrafa";
 const description = "Build an Ittrafa gift box with any three of our five fragrances in 30 ml bottles for ₹900.";
 
 export const Route = createFileRoute("/gift-box")({
@@ -123,11 +123,11 @@ function GiftBoxPage() {
           <span aria-hidden="true">/</span>
           <Link to="/offers" className="hover:text-primary">Offers</Link>
           <span aria-hidden="true">/</span>
-          <span aria-current="page" className="font-semibold text-foreground">3-in-1 Combo Pack</span>
+          <span aria-current="page" className="font-semibold text-foreground">3-in-1 Gift Box</span>
         </nav>
         <header className="border-t border-border py-5 md:pt-8 md:pb-7">
           <p className="eyebrow text-primary">3 × 30 ml perfumes</p>
-          <h1 className="mt-1 text-4xl leading-[0.96] font-bold md:text-6xl">Build your 3-in-1 Combo Pack</h1>
+          <h1 className="mt-1 text-4xl leading-[0.96] font-bold md:text-6xl">Build your 3-in-1 Gift Box</h1>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
             Tap a bottle to move it between the strip and the box. Tap a selected name to see its photos and notes.
           </p>
@@ -210,7 +210,7 @@ function GiftBoxPage() {
               </div>
               {boxLimitReached && <p role="status" className="mt-2 text-xs font-semibold">You have reached the limit for this box.</p>}
               <Button variant="buy" size="lg" className="mt-3 hidden w-full md:inline-flex" disabled={!canAddBox} onClick={addBox}>
-                Add Combo Pack to cart
+                Add gift box to cart
               </Button>
             </div>
           </section>
@@ -248,14 +248,14 @@ function GiftBoxPage() {
         />
       )}
 
-      <aside data-product-purchase-bar aria-label="Purchase your Combo Pack" className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card px-4 pb-[env(safe-area-inset-bottom)] shadow-md md:hidden">
+      <aside data-product-purchase-bar aria-label="Purchase your gift box" className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card px-4 pb-[env(safe-area-inset-bottom)] shadow-md md:hidden">
         <div className="flex h-[var(--mobile-nav-height)] items-center justify-between gap-3">
           <div className="shrink-0">
             <p className="text-lg leading-tight font-extrabold">{formatINR(boxPrice, 0)}</p>
             <p className="text-[11px] font-semibold text-muted-foreground">{chosen.length} of {boxCount} picked</p>
           </div>
           <Button variant="buy" size="lg" className="flex-1 font-bold" disabled={!canAddBox} onClick={addBox}>
-            Add Combo Pack to cart
+            Add gift box to cart
           </Button>
         </div>
       </aside>
