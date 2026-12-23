@@ -23,12 +23,6 @@ export function GiftBoxOffer({ home = false }: { home?: boolean }) {
           </p>
           <p className="mt-3 text-xl font-bold">{formatINR(FIXED_COMBO_PRICES.box!)}</p>
           <div className="mt-auto pt-3">
-            <p className="mb-3 border-t border-border pt-3 text-xs leading-relaxed text-muted-foreground">
-              Buy this pack and save ₹300 on your next Full Collection.{" "}
-              <Link to="/support" className="font-semibold text-highlight underline underline-offset-2">
-                Claim through support
-              </Link>
-            </p>
             <Button asChild size="lg" className="w-full font-bold">
               <Link to="/gift-box">Build your gift box</Link>
             </Button>
