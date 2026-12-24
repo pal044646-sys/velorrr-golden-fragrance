@@ -7,6 +7,7 @@ import { StructuredData } from "@/components/site/StructuredData";
 import { siteUrl, SOCIAL_PROFILES } from "@/lib/site-url";
 import { ComboCard } from "@/components/site/ComboCard";
 import { GiftBoxOffer } from "@/components/site/GiftBoxOffer";
+import { NewYearGifting } from "@/components/site/NewYearGifting";
 import { FaqList } from "@/components/site/FaqList";
 import { SignatureProductCard } from "@/components/site/ProductCard";
 import { Reviews } from "@/components/site/Reviews";
@@ -79,6 +80,7 @@ function Home() {
           className="aspect-[5/6] w-full object-cover sm:aspect-[16/9]"
         />
       </section>
+      <NewYearGifting products={products} />
       <div className="bg-offer-band px-4 py-8 md:py-12">
         <div id="packs" className="mx-auto grid max-w-6xl scroll-mt-32 gap-6 md:grid-cols-2">
           <GiftBoxOffer home />
