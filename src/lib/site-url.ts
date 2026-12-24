@@ -1,4 +1,8 @@
 export const SITE_ORIGIN = "https://ittrafa.in";
+export const SOCIAL_PROFILES = {
+  Instagram: "https://www.instagram.com/ittrafa_perfume/",
+  Facebook: "https://www.facebook.com/profile.php?id=61596973453645",
+} as const;
 
 export const PUBLIC_PAGES = ["/", "/shop", "/offers", "/gift-box", "/perfume-gifts", "/our-story", "/contact", "/faq"];
 

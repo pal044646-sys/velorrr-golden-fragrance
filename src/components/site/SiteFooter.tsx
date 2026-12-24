@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { settingsQuery } from "@/lib/queries";
+import { SOCIAL_PROFILES } from "@/lib/site-url";
 import { Logo } from "./Logo";
 
 export function SiteFooter() {
@@ -39,9 +40,9 @@ export function SiteFooter() {
             {s?.support_email && <li>{s.support_email}</li>}
             {s?.phone && <li>{s.phone}</li>}
             {s?.address && <li className="text-muted-foreground">{s.address}</li>}
-            <li className="flex gap-4 pt-2">
-              {s?.instagram_url && <a href={s.instagram_url} target="_blank" rel="noreferrer" className="hover:text-highlight">Instagram</a>}
-              {s?.facebook_url && <a href={s.facebook_url} target="_blank" rel="noreferrer" className="hover:text-highlight">Facebook</a>}
+            <li className="flex flex-wrap gap-x-4">
+              <a href={s?.instagram_url?.trim() || SOCIAL_PROFILES.Instagram} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-highlight hover:underline">Instagram</a>
+              <a href={s?.facebook_url?.trim() || SOCIAL_PROFILES.Facebook} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-highlight hover:underline">Facebook</a>
             </li>
           </ul>
         </div>

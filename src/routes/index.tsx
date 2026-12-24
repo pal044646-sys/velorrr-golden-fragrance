@@ -4,7 +4,7 @@ import decemberHero from "@/assets/ittrafa-december-royal-oud.jpg";
 import brandLogo from "@/assets/ittrafa-logo.jpg";
 import { productsQuery } from "@/lib/queries";
 import { StructuredData } from "@/components/site/StructuredData";
-import { siteUrl } from "@/lib/site-url";
+import { siteUrl, SOCIAL_PROFILES } from "@/lib/site-url";
 import { ComboCard } from "@/components/site/ComboCard";
 import { GiftBoxOffer } from "@/components/site/GiftBoxOffer";
 import { FaqList } from "@/components/site/FaqList";
@@ -52,6 +52,7 @@ function Home() {
             alternateName: "इत्राफा",
             url: homeUrl,
             logo: new URL(brandLogo, homeUrl).href,
+            sameAs: Object.values(SOCIAL_PROFILES),
             description: "Indian perfume brand offering oud, floral and fresh fragrances, and perfume gift sets.",
           },
         ],
