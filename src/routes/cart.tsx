@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useCustomerSession } from "@/lib/customer-session";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -36,6 +37,7 @@ type Result = { kind: "success" | "failed" | "cancelled" | "pending"; orderNumbe
 
 function CartPage() {
   const cart = useCart();
+  const customer = useCustomerSession();
   const { data: s } = useQuery(settingsQuery());
   const [form, setForm] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
@@ -105,7 +107,7 @@ function CartPage() {
     <div className="mx-auto grid max-w-6xl gap-12 px-5 py-14 md:grid-cols-[1fr_380px] md:px-8">
       <form onSubmit={pay} className="space-y-5">
         <h1 className="font-display text-4xl">Checkout</h1>
-        <p className="text-sm text-muted-foreground">Guest checkout — no account needed.</p>
+        <p className="text-sm text-muted-foreground">{customer ? "This order will appear in your account." : <>Guest checkout · <Link to="/account" className="underline">Sign in for rewards</Link></>}</p>
         <div className="grid gap-4 sm:grid-cols-2">
           {FIELDS.map(([k, label]) => (
             <div key={k} className={k.startsWith("address") ? "sm:col-span-2" : ""}>

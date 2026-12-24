@@ -92,6 +92,8 @@ export type Database = {
       orders: {
         Row: {
           access_code: string
+          customer_id: string | null
+          reward_number: number | null
           address_line1: string
           address_line2: string
           city: string
@@ -117,6 +119,8 @@ export type Database = {
         }
         Insert: {
           access_code?: string
+          customer_id?: string | null
+          reward_number?: number | null
           address_line1: string
           address_line2?: string
           city: string
@@ -142,6 +146,8 @@ export type Database = {
         }
         Update: {
           access_code?: string
+          customer_id?: string | null
+          reward_number?: number | null
           address_line1?: string
           address_line2?: string
           city?: string
@@ -416,6 +422,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      customer_balance: {
+        Args: { _customer: string }
+        Returns: { spent: number; redeemed: number }[]
+      }
+      claim_bottle: {
+        Args: { _customer: string; _variant: string; _ship_to: string; _expected: number }
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

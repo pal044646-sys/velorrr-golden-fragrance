@@ -1,6 +1,6 @@
 import { Logo } from "@/components/site/Logo";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { House, LayoutGrid, Menu, PackageCheck, Search, ShoppingBag, Tag, UserRound, X } from "lucide-react";
+import { House, LayoutGrid, Menu, Search, ShoppingBag, Tag, UserRound, X } from "lucide-react";
 import { useState } from "react";
 import { useCart } from "@/lib/cart";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -19,7 +19,7 @@ const QUICK_LINKS = [
   { to: "/", label: "Home", icon: House },
   { to: "/shop", label: "Shop", icon: LayoutGrid },
   { to: "/offers", label: "Offers", icon: Tag },
-  { to: "/order-status", label: "Track order", icon: PackageCheck },
+  { to: "/account", label: "Account", icon: UserRound },
 ] as const;
 
 export function MobileShopNav() {

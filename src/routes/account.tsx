@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import type { User } from "@supabase/supabase-js";
+import { CustomerAuthForm } from "@/components/site/CustomerAuthForm";
+import { OrderHistory } from "@/components/site/OrderHistory";
 import { PageHeader } from "@/components/site/PageShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,17 +16,15 @@ export const Route = createFileRoute("/account")({
 
 function Account() {
   const user = useCustomerSession();
+  if (user === null) return <CustomerAuthForm mode="login" />;
   return (
     <section className="pb-12">
       <PageHeader title="My account" />
-      <div className="mx-auto max-w-md space-y-4 px-5">
-        {user === undefined ? <p role="status">Checking your session…</p> : user ? (
-          <Profile key={user.id} user={user} />
+      <div className="mx-auto max-w-xl space-y-4 px-5">
+        {user === undefined ? (
+          <p role="status">Checking your session…</p>
         ) : (
-          <div className="flex flex-wrap gap-3">
-            <Button asChild><Link to="/login">Sign in</Link></Button>
-            <Button asChild variant="outline"><Link to="/signup">Create an account</Link></Button>
-          </div>
+          <Profile key={user.id} user={user} />
         )}
       </div>
     </section>
@@ -50,9 +50,10 @@ function Profile({ user }: { user: User }) {
         setError("Enter your name.");
         return;
       }
-      const { error } = action === "signout"
-        ? await supabase.auth.signOut({ scope: "local" })
-        : await supabase.auth.updateUser({ data: { full_name: fullName } });
+      const { error } =
+        action === "signout"
+          ? await supabase.auth.signOut({ scope: "local" })
+          : await supabase.auth.updateUser({ data: { full_name: fullName } });
       if (error) throw error;
       setMessage("Profile saved.");
     } catch (error) {
@@ -70,15 +71,31 @@ function Profile({ user }: { user: User }) {
           Full name
           <Input name="fullName" defaultValue={name} autoComplete="name" required maxLength={100} />
         </label>
-        <div className="text-sm"><span className="font-semibold">Email</span><p>{user.email}</p></div>
-        {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-        {message && <p role="status" className="text-sm">{message}</p>}
+        <div className="text-sm">
+          <span className="font-semibold">{user.email ? "Email" : "Phone"}</span>
+          <p>{user.email || user.phone}</p>
+        </div>
+        {error && (
+          <p role="alert" className="text-sm text-destructive">
+            {error}
+          </p>
+        )}
+        {message && (
+          <p role="status" className="text-sm">
+            {message}
+          </p>
+        )}
         <div className="flex flex-wrap gap-3">
           <Button disabled={busy}>Save profile</Button>
-          <Button disabled={busy} variant="outline" type="submit" value="signout" formNoValidate>Sign out</Button>
+          <Button disabled={busy} variant="outline" type="submit" value="signout" formNoValidate>
+            Sign out
+          </Button>
         </div>
       </form>
-      <Link to="/order-status" className="inline-block text-sm text-primary underline">Track an order</Link>
+      <Link to="/order-status" className="inline-block text-sm text-primary underline">
+        Track an order
+      </Link>
+      <OrderHistory />
     </>
   );
 }
